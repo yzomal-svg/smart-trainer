@@ -1498,6 +1498,7 @@ body.proj .p-main{display:grid;gap:12px}
 .pg-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#94a3d8}.pg-foot b{font-family:var(--f-dis);font-size:28px;color:#fff}.pg-foot .r-btn{margin-inline-start:auto}
 .p-kitbtn{margin-inline-start:6px;border:1px solid var(--line);background:#fff;border-radius:999px;min-width:40px;min-height:34px;font-size:17px;cursor:pointer}
 .p-kitbtn.on{background:var(--navy);border-color:var(--navy)}
+.p-kitfiles{display:block;text-align:center;text-decoration:none}
 </style>
 </head>
 <body class="m">
@@ -4255,7 +4256,7 @@ async function Join(rawCode) {
     const list = myKit();
     return `<section class="p-card">${mod}<h2>🎒 ${esc(plain(KIT.title))}</h2><p class="p-soft">${esc(KIT.lead)}</p>${role === "other" || !role ? `<p class="p-soft">اخترت «غير ذلك»؛ هذه حقيبة الإداري، ويمكنك تغيير فئتك من الأعلى.</p>` : ""}
       ${list.map((p, i) => `<details class="p-kit" ${i === 0 ? "open" : ""}><summary><b class="ltr">${i + 1}</b>${esc(p[0])}</summary><div class="p-prompt">${esc(p[1])}</div><button class="m-btn alt" data-copy="k${i}">نسخ الطلب</button></details>`).join("")}
-      <button class="m-btn" data-copy="kall">نسخ الحقيبة كاملة</button>${kitOpen ? `<button class="m-btn alt" data-kitclose>رجوع إلى الجلسة</button>` : ""}</section>`;
+      <button class="m-btn" data-copy="kall">نسخ الحقيبة كاملة</button><a class="m-btn alt p-kitfiles" href="${kitUrl()}" target="_blank" rel="noopener">📁 ملفات التمارين وأدوات ما بعد الدورة</a>${kitOpen ? `<button class="m-btn alt" data-kitclose>رجوع إلى الجلسة</button>` : ""}</section>`;
   }
   function body(it, s, st) {
     if (kitOpen && KIT && g.session.status === "ended") return kitCard("");
@@ -4402,6 +4403,7 @@ async function Join(rawCode) {
     return { id, ...s.tracks[id] };
   }
   const KIT = DECK.kit || null;
+  const kitUrl = () => `${location.protocol.startsWith("http") ? location.pathname.replace(/[^/]*$/, "") : "https://yzomal-svg.github.io/smart-trainer/"}kit/#${role && role !== "other" ? role : "common"}`;
   let kitOpen = false;
   const myKit = () => KIT.kits[KIT.kits[role] ? role : "admin"];
   const brole = () => (role && role !== "other" ? role : "admin");
