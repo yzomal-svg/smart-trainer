@@ -1599,6 +1599,9 @@ body.proj .p-main{display:grid;gap:12px}
 /* قائمة التحقق الطويلة: بنود أخف */
 .slide[data-type=checklist] .opts.live{gap:12px 22px}
 .slide[data-type=checklist] .opt{padding-block:10px;font-size:24px;min-height:0}
+.card .who{margin-top:auto;padding-top:10px;border-top:1px dashed color-mix(in srgb,currentColor 22%,transparent);font-size:.78em;font-weight:600;color:var(--navy)}
+.card.hl .who{color:#fff}
+.slide .card .who::before{content:"لمن: ";opacity:.7}
 </style>
 </head>
 <body class="m">
@@ -2866,7 +2869,7 @@ const note = (id, o) => { const s = g(id); s.notes = { ...(s.notes || {}), ...o 
 
 /* ───────── الوحدات السبع ───────── */
 D.mods.splice(0, D.mods.length, "الافتتاح", "الوحدة 1: الطلب الاحترافي والتحسين", "الوحدة 2: من الملف إلى التقرير", "الوحدة 3: البيانات والبحث الموثّق",
-  "الوحدة 4: مصادرك تجيب", "الوحدة 5: العرض والرسالة والتصميم", "الوحدة 6: الاستخدام الآمن والمسؤول", "الوحدة 7: المهمة الحقيقية والختام");
+  "الوحدة 4: مختبرات Google", "الوحدة 5: العرض والرسالة والتصميم", "الوحدة 6: الاستخدام الآمن والمسؤول", "الوحدة 7: المهمة الحقيقية والختام");
 
 /* الحقيبة تبقى على جوال المتدرب طوال اليوم وبعده، ولا تأخذ شريحة */
 D.kit = g("kit");
@@ -3028,30 +3031,64 @@ set("ex-gpt", { title: "تمرين: جدول ومعلومة موثّقة", time:
   success: "الرقم في الرسم مطابق للجدول، والمصدران يحتويان المعلومة بتاريخها.",
   model: "أ: رسم وجملة نتيجة (درجات بلا أسماء للمعلم، حضور للطالب، مؤشرات فروع للإداري). ب: معلومة برابطين فُتحا فعلًا، والدليل لقطة السطر لا الرابط." });
 
-/* ═══════════ الوحدة 4 ═══════════ */
-set("sec-gemini", { num: "04", kicker: "الوحدة 4 — دفتر Gemini والمساعدات، والبديل مشروع في Claude أو ChatGPT", title: "مصادرك<br>تجيب", sub: "ابنِ مرجعًا من مصادرك تجيب منه الأداة وحده، وحوّل مهمة متكررة إلى مساعد.",
-  objs: ["يبني دفترًا من ثلاثة مصادر ويتحقق من إحالاته", "يميّز الإجابة من مصادره عن الإجابة من معرفة الأداة", "يكتب تعليمات مساعد بالعناصر السبعة ويختبره بمدخلين"] });
-set("gemini-ui", { title: "ما تحتاجه للبدء" });
-note("gemini-ui", { manage: "تنبيه السن: Gemini لمن هم دون 18 سنة متاح بالإنجليزية فقط، فيستخدمون البديل (مشروع في Claude أو ChatGPT)." });
-const shelf = N({ id: "shelf", type: "cards", mod: 4, kicker: "الفكرة", title: "الأداة تقرأ من رفّك أنت", cols: 3, numbered: true,
+/* ═══════════ الوحدة 4: مختبرات Google ═══════════ */
+set("sec-gemini", { num: "04", kicker: "الوحدة 4 — تعريفية وتطبيقية", title: "مختبرات<br>Google", sub: "أدوات بدأت تجارب ثم صارت منتجات: نتعرّف عليها، ونعرف لمن تفيد، ونجرّب واحدة لعملك.",
+  objs: ["يميّز Gemini عن Gemini Notebook وعن بقية أدوات المختبر", "يختار أداة المختبر المناسبة لدوره: طالب، معلم، إداري، مصمم", "يجرّب أداة واحدة، ويحكم على مخرجها: هل يستخدمها في عمله؟"] });
+note("sec-gemini", { say: "لن نكرر كتابة الطلب؛ تعلمناها. هذه الوحدة خريطة: ما الأداة، ولمن، ومتى.", time: "دقيقة" });
+set("labs", { mod: 4, kicker: "مختبرات Google (labs.google)", banner: "قاعدة الاعتماد: <b>المنتج المستقر لعملك اليومي، والتجربة للاستكشاف</b>؛ بعض التجارب تُدمج أو تُغلق، فاحفظ نسخة من عملك خارجها." });
+note("labs", { manage: "مثالان على أن التجارب تتغير: Whisk دُمجت في Flow في أبريل 2026، وMixboard أُغلقت في سبتمبر 2026.", next: "Gemini أم Gemini Notebook؟" });
+const gvn = N({ id: "gem-vs-nb", type: "compare", mod: 4, kicker: "اسمان متشابهان… وأداتان مختلفتان", title: "Gemini أم Gemini Notebook؟",
+  a: { tag: "Gemini: المساعد العام", quote: "اسأله، أو اطلب كتابة، أو بحثًا في الويب، أو صورة", list: ["يجيب من معرفته العامة ومن الويب", "يناسب الكتابة والأفكار والبحث العميق", "قد يخلط إن لم تعطه مصدرًا"] },
+  b: { tag: "Gemini Notebook: دفترك", quote: "ارفع ملفاتك، واسأله عنها وحدها", list: ["يجيب من الملفات التي رفعتها، ويحيل إلى موضعها", "يحوّلها إلى ملخص صوتي ومرئي ودليل مذاكرة", "كان اسمه NotebookLM حتى يوليو 2026"] },
+  notes: { goal: "إزالة الخلط بين الأداتين.", say: "إن أردت أن تسأل العالم فاسأل Gemini. وإن أردت أن تسأل ملفاتك أنت فافتح Gemini Notebook.", question: "تريد أهم مفاهيم ثلاث محاضرات من مقررك: أيهما تفتح؟", answer: "Gemini Notebook؛ لأن الجواب يجب أن يأتي من المحاضرات نفسها.", manage: "تنبيه السن: Gemini لمن هم دون 18 سنة متاح بالإنجليزية فقط، وFlow لمن 18 سنة فأكثر.", time: "3 دقائق", next: "خريطة المختبر: ماذا فيه؟ ولمن؟" } });
+const lmap = N({ id: "labs-map", type: "cards", mod: 4, kicker: "خريطة المختبر", title: "ماذا في مختبرات Google؟ ولمن؟", cols: 4,
+  cards: [{ h: "📓 Gemini Notebook", p: "يجيب من ملفاتك، ويصنع منها ملخصًا صوتيًا ودليل مذاكرة.", who: "🎓 طالب • 📘 معلم • 💼 إداري", hl: true },
+    { h: "📖 Learn Your Way", p: "يعيد عرض فصل من كتاب أو ملف بمستواك: شرائح وخريطة ذهنية وأسئلة فهم.", who: "🎓 طالب • 📘 معلم" },
+    { h: "🧩 Opal", p: "تطبيق صغير بلا برمجة: تصفه بكلماتك فيُبنى، وتشاركه برابط.", who: "💼 إداري • 📘 معلم" },
+    { h: "📣 Pomelli", p: "يقرأ موقع جهتك، ويصنع منشورات وإعلانات بألوانها وخطوطها.", who: "🎨 مصمم • 💼 إداري" },
+    { h: "🎬 Flow", p: "مقاطع فيديو ومشاهد من وصف أو صورة؛ لمن 18 سنة فأكثر.", who: "🎨 مصمم وصانع محتوى" },
+    { h: "📱 Stitch", p: "يحوّل وصفًا أو رسمًا بيدك إلى تصميم شاشة تطبيق أو موقع.", who: "🎨 مصمم • 💼 إداري" },
+    { h: "🎵 Flow Music", p: "مقطع صوتي أو لحن قصير من وصف؛ المجاني لغير التجاري.", who: "🎨 صانع محتوى" },
+    { h: "🛠️ AI Studio", p: "لمن يريد بناء تطبيق بنماذج Gemini؛ أقرب إلى المطوّرين.", who: "💻 مهتم بالتقنية" }],
+  banner: "<span>قبل أي تجربة:</span> افتح labs.google بحساب Google، وتأكد أن الأداة متاحة في بلدك ولعمرك. <b>لا ترفع إليها ملفًا فيه أسماء أو بيانات عمل سرية.</b>",
+  notes: { goal: "خريطة سريعة: أداة لكل حاجة، ولمن تفيد.", say: "لا نحفظ الأسماء؛ نحفظ الحاجة: أسأل ملفاتي، أفهم فصلًا، أبني أداة صغيرة، أصمم، أصنع مقطعًا.", how: "اقرأ سطر «لمن» في كل بطاقة، واسأل: من في القاعة يحتاج هذه؟", manage: "الإتاحة تتغير؛ راجع labs.google قبل الدورة. صفحات المساعدة تذكر أن Flow وPomelli متاحتان في السعودية، وFlow يدعم العربية ويشترط 18 سنة. Whisk وMixboard لم تعودا متاحتين.", time: "5 دقائق", next: "لكل دور أداتان." } });
+const lroles = N({ id: "labs-roles", type: "cards", mod: 4, kicker: "من يستفيد؟", title: "لكل دور أداتان تبدأ بهما", cols: 4,
+  cards: [{ h: "🎓 الطالب", p: "Gemini Notebook: ارفع محاضرات المقرر، واطلب ملخصًا صوتيًا وأسئلة مراجعة.", ex: "Learn Your Way: افهم فصلًا صعبًا بمستواك." },
+    { h: "📘 المعلم", p: "Gemini Notebook: من وثيقة المنهج إلى أسئلة قصيرة مع موضع كل إجابة.", ex: "Opal: تطبيق صغير يولّد أسئلة مراجعة لطلابك." },
+    { h: "💼 الإداري", p: "Gemini Notebook: اسأل اللوائح والأدلة المنشورة، واطلب المادة وموضعها.", ex: "Opal: أداة تحوّل ملاحظات الاجتماع إلى محضر بقالب جهتك." },
+    { h: "🎨 المصمم وصانع المحتوى", p: "Pomelli: منشورات وإعلانات بهوية جهتك.", ex: "Flow: مقطع قصير للإعلان نفسه.", hl: true }],
+  banner: "<span>القاعدة:</span> ابدأ بأداة واحدة لمهمة تتكرر عندك، <b>وقيّم مخرجها كما تقيّم عمل زميل.</b>",
+  notes: { goal: "ربط الأدوات بعمل كل فئة.", how: "اطلب من كل متدرب أن يختار أداة واحدة من بطاقته؛ سيجرّبها في التمرين.", time: "3 دقائق", next: "سؤال: هل كل أداة في المختبر تصلح أداة عمل أساسية؟" } });
+note("q-labs", { next: "الأداة تقرأ من رفّك أنت." });
+const shelf = N({ id: "shelf", type: "cards", mod: 4, kicker: "داخل Gemini Notebook", title: "الأداة تقرأ من رفّك أنت", cols: 3, numbered: true,
   cards: [{ h: "ترفع مصادرك", p: "لائحة، أو محاضرات، أو دليل." }, { h: "يجيب منها ويحيل إلى الموضع", p: "يقلّل الاختلاق، ولا يلغيه.", hl: true }, { h: "اختبره بسؤال من خارجها", p: "الرد الصحيح: المعلومة غير موجودة في المصادر." }],
   banner: "<span>القاعدة:</span> الإحالة شيء <b>تفتحه وتتأكد منه</b>، لا علامة صحة.",
-  notes: { goal: "الفرق بين المحادثة العامة والدفتر.", how: "عرض حي بدفتر جاهز: سؤال من داخل المصادر، وسؤال من خارجها.", time: "4 دقائق", next: "ماذا تضع في دفترك؟" } });
-const nbook = N({ id: "notebook-what", type: "cards", mod: 4, kicker: "مصادر منشورة أو من الحقيبة فقط", title: "ماذا تضع في دفترك؟", cols: 3,
+  notes: { goal: "كيف يعمل Gemini Notebook، وكيف تختبره.", how: "عرض حي بدفتر جاهز في Gemini Notebook: سؤال من داخل المصادر، وسؤال من خارجها.", time: "3 دقائق", next: "ماذا تضع في Gemini Notebook؟" } });
+const nbook = N({ id: "notebook-what", type: "cards", mod: 4, kicker: "مصادر منشورة أو من الحقيبة فقط", title: "ماذا تضع في Gemini Notebook؟", cols: 3,
   cards: [{ h: "🎓 الطالب", p: "ثلاث محاضرات من مقرر واحد", ex: "«ما أهم 8 مفاهيم للاختبار، وفي أي محاضرة ورد كل منها؟»" }, { h: "📘 المعلم", p: "وثيقة المنهج، ودليل وزارة التعليم لاستخدام الذكاء الاصطناعي التوليدي", ex: "«ما الذي يقوله الدليل عن استخدام الطلاب لهذه الأدوات؟»" },
     { h: "💼 الإداري", p: "لائحة منشورة، وسياسة داخلية غير سرية", ex: "«ما شروط [الإجراء]؟ اذكر المادة وموضعها»" }],
-  notes: { goal: "مصادر مناسبة لكل فئة.", manage: "الملخص الصوتي وبطاقات المراجعة لها حدود يومية في الخطة المجانية (بطاقة الوصول المجاني في الحقيبة).", time: "3 دقائق", next: "اطلب ← احصل ← حسّن." } });
-const assistant = N({ id: "assistant", type: "steps", mod: 4, kicker: "المساعد (Gem) أو المشروع", title: "المساعد: أمر تكتبه مرة واحدة",
-  steps: [{ h: "مهمة تتكرر", p: "رد على استفسار، تحضير درس، مراجعة محاضرة" }, { h: "تعليماته: العناصر السبعة", p: "مكتوبة مرة واحدة" }, { h: "سطر المدخل الثابت", p: "ما ترسله كل مرة، وما تريده بالشكل نفسه" }, { h: "اختبره بمدخلين", p: "الشكل نفسه مرتين = جاهز", hl: true }],
-  prompt: "سأرسل لك في كل مرة [المدخل]، وأريد منك [المخرج] بالشكل نفسه دائمًا.", promptLabel: "السطر الذي يضاف إلى التعليمات",
-  notes: { goal: "تحويل مهمة متكررة إلى مساعد.", say: "إن اختلف الشكل بين التجربتين، فالتعليمات تحتاج شكل مخرج أدق.", time: "4 دقائق", next: "سؤال التحقق." } });
-set("ex-gemini", { title: "تمرين: دفترك ومساعدك", method: "فردي — دفتر Gemini أو مشروع بديل", time: 25,
-  steps: ["أنشئ دفترًا وارفع ثلاثة مصادر لفئتك.", "اسأل سؤالين، وافتح موضع كل إجابة.", "أنشئ مساعدًا لمهمة متكررة بالعناصر السبعة.", "جرّبه بمدخلين، وأرسل الإجابتين والمخرجين."],
-  success: "إجابتان مع موضعهما من المصادر، والمساعد يعطي الشكل نفسه في التجربتين.",
-  model: "دفتر بثلاثة مصادر، ومساعد باسم المهمة (مثال: «مراجع المحاضرة» للطالب، «محضّر الدرس» للمعلم، «ردود الاستفسارات» للإداري).",
-  tracks: { student: { case: "ثلاث محاضرات من مقرر واحد.", prompt: "ما أهم 8 مفاهيم للاختبار، وفي أي محاضرة ورد كل منها؟ اذكر الموضع لكل مفهوم." },
-    teacher: { case: "وثيقة المنهج ودليل وزارة التعليم لاستخدام الذكاء الاصطناعي التوليدي.", prompt: "ما الذي يقوله الدليل عن استخدام الطلاب لهذه الأدوات؟ أجب من المصادر فقط واذكر الموضع." },
-    admin: { case: "لائحة منشورة وسياسة داخلية غير سرية.", prompt: "ما شروط [الإجراء]؟ اذكر المادة وموضعها، واكتب (غير موجود) إن لم تجد." } } });
+  notes: { goal: "مصادر مناسبة لكل فئة.", manage: "الملخص الصوتي وبطاقات المراجعة لها حدود يومية في الخطة المجانية (بطاقة الوصول المجاني في الحقيبة).", time: "3 دقائق", next: "سؤال تطبيقي: من مصادرك فقط." } });
+note("q-sources", { next: "سؤال: أي أداة تبدأ بها؟" });
+const qtool = N({ id: "q-labtool", type: "quiz", mod: 4, qtype: "mcq", time: 30, title: "سؤال تطبيقي: أي أداة من المختبر؟",
+  q: "تريد سلسلة منشورات لحساب مدرستك أو جهتك، بألوانها وخطوطها نفسها. بأي أداة تبدأ؟",
+  options: ["Gemini Notebook", "Pomelli", "Flow Music", "AI Studio"], correct: 1,
+  why: ["يجيب من ملفاتك، لا يصمم منشورات.", "يقرأ موقع الجهة ويصنع منشورات بهويتها.", "للصوت والموسيقى.", "لبناء التطبيقات، وهو أقرب إلى المطورين."],
+  explain: "Pomelli: يقرأ موقع الجهة ويصنع منشورات وإعلانات بألوانها وخطوطها.",
+  notes: { goal: "اختيار الأداة بالحاجة لا بالاسم.", answer: "Pomelli.", time: "دقيقة", next: "تمرين: جولة في المختبر." } });
+set("ex-gemini", { title: "تمرين: جولة في المختبر", method: "فردي — أداة واحدة من المختبر", time: 25,
+  steps: ["افتح labs.google، واختر أداة واحدة من بطاقة دورك.", "نفّذ بها مهمة صغيرة من عملك، بملف من الحقيبة أو منشور للعموم.", "افحص المخرج: ما الذي أعجبك؟ وما الذي ينقصه؟", "املأ الخانات الثلاث على جوالك وأرسلها."],
+  lesson: "ليس الهدف أن تتقن الأداة اليوم؛ الهدف أن تعرف: هل تستحق مكانًا في عملك؟",
+  form: [["أي أداة جرّبت؟ ولأي مهمة؟", "مثال: Gemini Notebook لمراجعة ثلاث محاضرات"], ["ماذا صنعت بها؟", "مثال: ملخص صوتي 6 دقائق و10 أسئلة مراجعة"], ["هل ستستخدمها في عملك؟ ولماذا؟", "مثال: نعم للمراجعة الأسبوعية، لكن أتحقق من الإحالات"]],
+  goal: "تجربة أداة واحدة من المختبر، والحكم على فائدتها لعمل المتدرب.",
+  how: "كل متدرب أداة واحدة. من لم تتح له أداته يستخدم Gemini Notebook.",
+  success: "جرّبت أداة واحدة على مهمة حقيقية، وحكمت على مخرجها بسبب واضح.",
+  model: "جرّبت Gemini Notebook بثلاث محاضرات؛ صنع ملخصًا صوتيًا و10 أسئلة. سأستخدمه للمراجعة الأسبوعية، لكن فتحت موضعين من إحالاته فوجدت أحدهما عامًا، فأتحقق دائمًا.",
+  rubric: [["أداة مناسبة لدوره ومهمته", 3], ["مخرج حقيقي من التجربة", 4], ["حكم واضح بسبب", 3]],
+  tracks: { student: { case: "Gemini Notebook أو Learn Your Way بمحاضرات المقرر في الحقيبة.", prompt: "من هذه المحاضرات فقط: اصنع ملخصًا صوتيًا، و10 أسئلة مراجعة مع موضع إجابة كل سؤال." },
+    teacher: { case: "Gemini Notebook بوثيقة المنهج، أو Opal لأداة أسئلة مراجعة.", prompt: "من هذه الوثيقة فقط: 5 أسئلة قصيرة لدرس [الموضوع] بمستويات مختلفة، مع موضع كل إجابة." },
+    admin: { case: "Gemini Notebook بلائحة منشورة، أو Opal لأداة محاضر الاجتماعات.", prompt: "من هذه اللائحة فقط: ما شروط [الإجراء]؟ اذكر المادة وموضعها، واكتب (غير موجود) إن لم تجد." } },
+  promptsNote: ["🎨 للمهتمين بالتصميم", "Pomelli أو Flow: منشور أو مقطع قصير لإعلان فعالية في جهتك."] });
+note("ex-gemini", { goal: "جولة عملية في المختبر.", manage: "بعد الإغلاق اعرض ثلاث إجابات من ثلاث أدوات مختلفة، واسأل: من سيستخدم أداته الأسبوع القادم؟ ولماذا؟", answer: "أداة + مهمة + مخرج + حكم بسبب.", time: "25 دقيقة", next: "الوحدة 5: العرض والرسالة والتصميم." });
 
 /* ═══════════ الوحدة 5 ═══════════ */
 set("sec-copilot", { num: "05", kicker: "الوحدة 5 — تطبيق Copilot المجاني، وتصلح أي أداة بديلًا", title: "العرض والرسالة<br>والتصميم", sub: "حوّل تقرير الوحدة 2 إلى عرض ورسالة، وصمّم صورة أو إعلانًا أو منشورًا.",
@@ -3172,20 +3209,20 @@ note("closing", { say: "هذا هو الفرق بين من يستخدم الذك
 /* ───────── الانتقالات والأزمنة بعد إعادة الترتيب ───────── */
 const NX = { pre6: "الوحدة 1: الطلب الاحترافي والتحسين.", "q-context": "كلّفه كما تكلّف موظفًا جديدًا.", "q-spot": "شخّص قبل أن تعيد الكتابة.", "order-claude": "أمر التقرير وبطاقة الجودة.",
   "artifact-screen": "تحدي الفرق: صيد الرقم المختلق.", "ex-claude": "الوحدة 3: البيانات والبحث الموثّق.", "q-gpt5": "البحث الموثّق: أربع قواعد.", "scen-ref": "سؤال التحقق: نسبة التغير.",
-  "ex-gpt": "الوحدة 4: مصادرك تجيب.", "ex-gemini": "الوحدة 5: العرض والرسالة والتصميم.", "q-title": "موقف: بريد للإدارة قبل الاجتماع.", "scen-email": "الصورة والملكية الفكرية.",
+  "ex-gpt": "الوحدة 4: مختبرات Google.", "ex-gemini": "الوحدة 5: العرض والرسالة والتصميم.", "q-title": "موقف: بريد للإدارة قبل الاجتماع.", "scen-email": "الصورة والملكية الفكرية.",
   "copilot-word": "تمرين: حزمة التواصل.", "ex-copilot": "الوحدة 6: الاستخدام الآمن والمسؤول.", governance: "قواعد على مقاس دورك.", "roles-rules": "اضبط إعداد الخصوصية.",
   "privacy-set": "الإخفاء في ثلاث خطوات.", "scen-integrity": "موقف: كشف الدرجات.", "scen-privacy": "الخط الأحمر في جهتك.", "cap-2": "لعبة الترتيب: خط الإنتاج (اختيارية)، أو مهمتك الحقيقية الآن.",
   "order-pipeline": "مهمتك الحقيقية الآن.", achieve: "أين تقف؟ (اختيارية)، أو خطة 30 يومًا.", "stance-sign": "ما الذي قد يوقفك؟ (اختيارية)", plan30: "قبل الدورة وبعدها.",
   prepost: "هل أصبحت قادرًا على الإنجاز؟", exit: "نتائج الفرق (اختيارية)، أو الختام.", "teams-board": "سؤال الختام (اختيارية).", "copilot-apps": "قبل التنفيذ: اعرض لي الخطة.",
   "copilot-plan": "Copilot داخل Word وExcel (لمن لديه ترخيص).", "gemini-ex": "المساعد: أمر تكتبه مرة واحدة.", "claude-flow": "لعبة الترتيب.", "q-skill": "النافذة بجانب المحادثة.",
   "gpt-ui": "«حلّل الجدول» ليس سؤالًا.", "gemini-ui": "الأداة تقرأ من رفّك أنت.", "claude-ui": "لماذا الفهم أولًا؟", "sec-base": "ثلاث حقائق قبل أن تكتب.", "sec-claude": "أين يبدأ المبتدئ؟",
-  "sec-gpt": "ما تحتاجه من الخطة المجانية.", "sec-gemini": "ما تحتاجه للبدء.", "sec-copilot": "تطبيق Copilot المجاني.", "sec-project": "الأداة تتغير… والطريقة تبقى.", "q-change": "تمرين: جدول ومعلومة موثّقة." };
-const TM = { "ex-claude": "40 دقيقة", "ex-gpt": "40 دقيقة (20 + 20)", "ex-gemini": "25 دقيقة (15 + 10)", "ex-copilot": "30 دقيقة" };
+  "sec-gpt": "ما تحتاجه من الخطة المجانية.", "sec-gemini": "من تجربة في المختبر… إلى أداة يستخدمها الملايين.", "sec-copilot": "تطبيق Copilot المجاني.", "sec-project": "الأداة تتغير… والطريقة تبقى.", "q-change": "تمرين: جدول ومعلومة موثّقة." };
+const TM = { "ex-claude": "40 دقيقة", "ex-gpt": "40 دقيقة (20 + 20)", "ex-gemini": "25 دقيقة", "ex-copilot": "30 دقيقة" };
 for (const [id, v] of Object.entries(NX)) note(id, { next: v });
 for (const [id, v] of Object.entries(TM)) note(id, { time: v });
 
 /* ═══════════ الترتيب المعتمد ═══════════ */
-const NEW = { "research-connect": rconnect, "research-libs": rlibs, seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook, assistant,
+const NEW = { "gem-vs-nb": gvn, "labs-map": lmap, "labs-roles": lroles, "q-labtool": qtool, "research-connect": rconnect, "research-libs": rlibs, seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook,
   "copilot-free": free, "deck-structure": struct, "image-ip": image, "design-post": designPost, "sec-safe": secSafe };
 const ORDER = [
   // الافتتاح
@@ -3193,7 +3230,7 @@ const ORDER = [
   [1, "sec-base", "facts", "disc-trust", "q-context", "seven", "prompt-compare", "levels", "q-elements", "mistakes", "q-spot", "diagnose", "ex-warm", "ex-improve", "challenge-90"],
   [2, "sec-claude", "claude-ui", "why-understand", "claude-flow", "order-claude", "quality-card", "projects", "q-skill", "artifact-screen", "hunt", "ex-claude"],
   [3, "sec-gpt", "gpt-ui", "ask-question", "chart-answer", "q-gpt5", "search-rules", "research-connect", "research-libs", "order-verify", "scen-ref", "q-change", "ex-gpt"],
-  [4, "sec-gemini", "gemini-ui", "shelf", "notebook-what", "gemini-ex", "assistant", "q-sources", "ex-gemini"],
+  [4, "sec-gemini", "labs", "gem-vs-nb", "labs-map", "labs-roles", "q-labs", "shelf", "notebook-what", "q-sources", "q-labtool", "ex-gemini"],
   [5, "sec-copilot", "copilot-free", "deck-structure", "q-title", "scen-email", "image-ip", "design-post", "copilot-apps", "copilot-plan", "copilot-word", "ex-copilot"],
   [6, "sec-safe", "traffic", "sa-refs", "governance", "roles-rules", "privacy-set", "masking", "scen-integrity", "scen-privacy", "disc-redline"],
   [7, "sec-project", "pipeline", "cap-1", "cap-2", "order-pipeline", "ex-final", "achieve", "stance-sign", "disc-barrier", "plan30", "beforeafter",
@@ -3379,7 +3416,7 @@ const R = {
   stats: (s) => s.live ? `${head(s)}<div class="body" id="sv">${surveyStats(s, null)}</div>${banner(s)}` : `${head(s)}<div class="body"><div class="stats">${s.stats.map((x) => `<div class="stat ${x.hot ? "hot" : ""}"><b class="ltr" data-count="${parseInt(x.v, 10)}" data-suffix="%">${esc(x.v)}</b><span>${esc(x.t)}</span><div class="meter"><i style="width:${x.pct}%"></i></div></div>`).join("")}</div>
     ${s.pills ? `<p style="margin:10px 0 0;font-size:26px;color:var(--soft)">${esc(s.pillsTitle)}</p><div class="split">${s.pills.map((p) => `<div class="pill">${esc(p)}</div>`).join("")}</div>` : ""}</div>${banner(s)}`,
   cards: (s) => `${head(s)}<div class="body"><div class="cards c${s.cols || 3} ${s.cards.some((c) => c.ex) ? "dense" : ""}">${s.cards.map((c, k) => `<div class="card bx ${c.hl ? "hl" : ""}"${bx(k)}>${ring}
-      ${c.icon ? `<div class="ic">${icon(c.icon)}</div>` : s.numbered ? `<div class="num ltr">${k + 1}</div>` : ""}<h3>${esc(c.h)}</h3>${c.p ? `<p>${esc(c.p)}</p>` : ""}${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ""}${c.link ? `<div class="ex lnk">${esc(c.link)}</div>` : ""}</div>`).join("")}</div></div>${banner(s)}`,
+      ${c.icon ? `<div class="ic">${icon(c.icon)}</div>` : s.numbered ? `<div class="num ltr">${k + 1}</div>` : ""}<h3>${esc(c.h)}</h3>${c.p ? `<p>${esc(c.p)}</p>` : ""}${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ""}${c.link ? `<div class="ex lnk">${esc(c.link)}</div>` : ""}${c.who ? `<div class="who">${esc(c.who)}</div>` : ""}</div>`).join("")}</div></div>${banner(s)}`,
   steps: (s) => `${head(s)}<div class="body"><div class="steps ${s.steps.length > 4 ? "many" : ""}" style="grid-template-columns:repeat(${s.steps.length},minmax(0,1fr))">${s.steps.map((x, k) => `<div class="step bx ${x.hl ? "done" : ""}"${bx(k)}>${ring}<span class="n ltr">${String(k + 1).padStart(2, "0")}</span><h3>${esc(x.h)}</h3>${x.p ? `<p>${esc(x.p)}</p>` : ""}</div>`).join("")}</div>
     ${s.prompt ? promptBox(s.prompt, s.promptLabel) : ""}</div>${banner(s)}`,
   compare: (s) => `${head(s)}<div class="body"><div class="compare">${[s.a, s.b].map((x, k) => `<div class="side bx ${k ? "strong" : "weak"}"${bx(k)}>${ring}<span class="tag">${esc(x.tag)}</span>
@@ -3678,7 +3715,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v10";
+const MARK = "deck:ai-zero-to-done:v11";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
