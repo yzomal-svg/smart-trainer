@@ -1537,6 +1537,20 @@ body.proj .p-main{display:grid;gap:12px}
 .ra-ic{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#fff;font-size:32px;flex:none;box-shadow:0 4px 14px -6px rgba(229,72,138,.5)}
 .ralso b{display:block;font-size:28px;color:#b0175e;font-family:var(--f-dis)}
 .ralso div span{font-size:23px;color:var(--ink)}
+/* نموذج التمرين بخانات موجّهة */
+.p-form{display:grid;gap:12px}
+.p-ef{display:grid;gap:6px;background:#f6f7fc;border:1.5px solid #e3e6f3;border-radius:14px;padding:10px 12px;transition:border-color .2s,background .2s}
+.p-ef b{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy,#0b1f4b)}
+.p-ef b span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0b1f4b;color:#fff;font-size:13px;flex:none}
+.p-ef textarea{width:100%;border:0;background:transparent;font:inherit;font-size:16px;resize:vertical;min-height:52px;outline:none;padding:0}
+.p-ef.ok{border-color:#16a34a;background:#f0fbf4}
+.p-ef.ok b span{background:#16a34a}
+.ex-side-p{display:flex;flex-direction:column;gap:10px}
+.ex-side-p>b{font-size:20px;color:var(--navy,#0b1f4b)}
+.ex-side-p{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-side-p>b{grid-column:1/-1}
+.ex-side-p .prompt{font-size:17px;line-height:1.5;padding:12px 14px;margin:0}
+.ex-side-p .prompt .lbl{font-size:15px;margin-bottom:4px}
 </style>
 </head>
 <body class="m">
@@ -2872,13 +2886,18 @@ set("diagnose", { kicker: "تشخيص المخرج", title: "شخّص قبل أ�
   banner: "<span>ثلاث قواعد:</span> جملة واحدة لعيب واحد • بعد ثلاث جولات ابدأ محادثة جديدة بأمر محسّن • <b>احفظ النسخة المحسّنة لا الأولى</b>" });
 note("diagnose", { goal: "سمِّ العيب، وردّه إلى عنصره، واكتب جملة تحسين.", say: "المخرج لا يتحسّن بتغيير الأداة، بل بطريقة الطلب.", question: "آخر رد ضعيف جاءك: أي هذه الستة كان؟", time: "5 دقائق", next: "اصنع توجيهك." });
 set("ex-warm", { title: "اصنع توجيهك بالعناصر السبعة", time: 15 });
-note("ex-warm", { time: "15 دقيقة", next: "جرّب الأمر في أداتك، وشخّص، وحسّن مرتين." });
-const improve = N({ id: "ex-improve", type: "exercise", mod: 1, title: "جرّب، وشخّص، وحسّن مرتين", method: "فردي على الجوال", time: 20,
-  steps: ["الصق أمرك في أداتك واحفظ المخرج الأول.", "سمِّ عيبًا واحدًا فيه، وردّه إلى عنصره.", "اكتب جملة تحسين واحدة، ثم جولة ثانية.", "أرسل النسختين، واكتب بالتحديد ما الذي تحسّن."],
-  goal: "التحسين بالتشخيص لا بإعادة المحاولة.", how: "ممنوع «أعد المحاولة» و«اجعله أفضل».",
-  success: "في الأمر 6 عناصر من 7 على الأقل، وتسمّي بالتحديد ما تحسّن بين النسختين.",
-  model: "مثال: «العيب: أضاف أرقامًا ليست في الملف (المدخلات). جملة التحسين: اعتمد على الملف فقط واكتب (غير موجود) إن لم تجد. ما تحسّن: اختفت ثلاثة أرقام مختلقة، وظهرت فجوة بيانات حقيقية».",
-  notes: { goal: "مهارة التشخيص والتحسين.", manage: "تجوّل وامنع «أعد المحاولة». اختر نسختين متباينتين واعرضهما.", answer: "عيب مسمّى + عنصره + جملة تحسين + فرق ظاهر.", time: "20 دقيقة", next: "تحدي الفرق (اختياري) أو الوحدة 2." } });
+note("ex-warm", { time: "15 دقيقة", next: "حسّن الرد بجملة واحدة." });
+const improve = N({ id: "ex-improve", type: "exercise", mod: 1, title: "حسّن الرد بجملة واحدة", method: "فردي على الجوال", time: 20, promptsSide: true,
+  steps: ["الصق في أداتك أمرك من التمرين السابق (أو أي أمر من حقيبتك 🎒)، واقرأ الرد.", "اختر أكثر شيء لم يعجبك فيه: عام؟ طويل؟ أضاف معلومات من عنده؟", "انسخ جملة التحسين التي تناسبها من الجمل الجاهزة، وأرسلها للأداة في المحادثة نفسها.", "قارن الردّين، ثم املأ الخانات الثلاث على جوالك وأرسلها."],
+  prompts: [{ h: "🎯 الرد عام ولا يخصني", t: "أنا [من أنت]، وسأستخدم هذا في [أين]، ويقرؤه [من]. أعد كتابته على هذا الأساس." },
+    { h: "📄 أضاف معلومات من عنده", t: "اعتمد على ما أرسلته لك فقط، واكتب (غير موجود) إن لم تجد المعلومة." },
+    { h: "📏 أطول أو أقصر من اللازم", t: "أعد كتابته في [عدد] نقاط فقط، كل نقطة سطر واحد." },
+    { h: "❓ لم يفهم المطلوب", t: "قبل أن تعيد المحاولة: اكتب ما فهمته في ثلاث نقاط، واسألني عما ينقصك." }],
+  form: [["ما الذي لم يعجبك في الرد الأول؟", "مثال: أضاف أرقامًا ليست في الملف"], ["ما جملة التحسين التي أرسلتها؟", "مثال: اعتمد على ما أرسلته لك فقط…"], ["ماذا تغيّر في الرد الثاني؟", "مثال: اختفت الأرقام التي اخترعها"]],
+  goal: "التحسين بتسمية المشكلة، لا بإعادة المحاولة.", how: "ممنوع «أعد المحاولة» و«اجعله أفضل»: الأداة لا تعرف ما الذي لم يعجبك.",
+  success: "سمّيت مشكلة واحدة، وأرسلت لها جملة تحسين، وظهر فرق واضح في الرد الثاني.",
+  model: "لم يعجبني: أضاف ثلاثة أرقام ليست في الملف. جملة التحسين: «اعتمد على ما أرسلته لك فقط، واكتب (غير موجود) إن لم تجد». ما تغيّر: اختفت الأرقام المخترعة، وظهر «غير موجود» في موضعين، فعرفت ما ينقص ملفي.",
+  notes: { goal: "مهارة التحسين بتسمية المشكلة.", say: "أقوى جملة تقولها للأداة ليست «حسّنه»، بل «هذه هي المشكلة تحديدًا».", how: "على جوالاتهم أربع جمل تحسين جاهزة للنسخ، تقابل أشهر أربع مشكلات في لوحة التشخيص. من انتهى مبكرًا يجرب جولة ثالثة بمشكلة أخرى.", manage: "تجوّل وامنع «أعد المحاولة». بعد الإغلاق اعرض إجابتين: واحدة تغيّر فيها الرد بوضوح، وواحدة لم يتغير فيها شيء، واسأل القاعة: لماذا؟", answer: "مشكلة واحدة مسمّاة + جملة تحسين مناسبة لها + فرق ظاهر بين الردّين.", time: "20 دقيقة", next: "تحدي الفرق (اختياري) أو الوحدة 2." } });
 const ninety = N({ id: "challenge-90", type: "exercise", mod: 1, title: "تحدي الفرق: أمر في 90 ثانية (اختيارية)", method: "تحدي فرق", time: 2,
   steps: ["على الشاشة أمر ضعيف: «اكتب خطة للأسبوع القادم».", "أعد بناءه بالعناصر السبعة في 90 ثانية.", "أرسل الأمر من جوال واحد في الفريق.", "فريق آخر يعدّ العناصر الموجودة: درجة لكل عنصر."],
   goal: "سرعة استدعاء العناصر السبعة.", how: "شغّل مؤقت دقيقة ونصف من جهازك.", success: "أمر فيه العناصر السبعة بوضوح.",
@@ -3419,8 +3438,8 @@ function activity(s, d, ui) {
   if (s.type === "exercise") {
     const showAnswers = (st === "closed" || st === "revealed") && d.results;
     return `<div class="act-head"><span class="badge">تمرين تطبيقي</span><span class="badge poll">${esc(s.method)}</span><span class="badge" style="background:var(--navy)">⏱ ${esc(s.time)} دقيقة</span></div><h2 style="margin-bottom:22px">${esc(s.title)}</h2>
-      ${showAnswers ? `<div class="answers" data-live="open"></div>` : `<div class="ex-grid ${s.prompts ? "compact" : ""}"><div style="display:flex;flex-direction:column;gap:${s.prompts ? 12 : 18}px"><ol class="ex-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts ? s.prompts.map((p) => promptBox(p.t, p.h)).join("") : ""}</div>
-      <div class="ex-meta">${s.case ? `<div class="excase"><b>الحالة</b>${esc(s.case)}</div>` : ""}${s.tracks ? tracksBox(s) : ""}${s.builder ? builderBox() : ""}<div class="criteria"><b>معيار النجاح</b>${esc(s.success)}</div>${s.rubric && !ui.model ? rubric(s) : ""}${ui.model ? `<div class="model pop-in"><b>النموذج المتوقع</b>${esc(s.model)}</div>` : ""}<p class="note-sm">أرسل نتيجتك من جوالك عند الانتهاء.</p></div></div>`}
+      ${showAnswers ? `<div class="answers" data-live="open"></div>` : `<div class="ex-grid ${s.prompts && !s.promptsSide ? "compact" : ""}"><div style="display:flex;flex-direction:column;gap:${s.prompts && !s.promptsSide ? 12 : 18}px"><ol class="ex-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts && !s.promptsSide ? s.prompts.map((p) => promptBox(p.t, p.h)).join("") : ""}</div>
+      <div class="ex-meta">${s.promptsSide ? `<div class="ex-side-p"><b>جمل تحسين جاهزة (على جوالك للنسخ)</b>${s.prompts.map((p) => promptBox(p.t, p.h)).join("")}</div>` : ""}${s.case ? `<div class="excase"><b>الحالة</b>${esc(s.case)}</div>` : ""}${s.tracks ? tracksBox(s) : ""}${s.builder ? builderBox() : ""}<div class="criteria"><b>معيار النجاح</b>${esc(s.success)}</div>${s.rubric && !ui.model ? rubric(s) : ""}${ui.model ? `<div class="model pop-in"><b>النموذج المتوقع</b>${esc(s.model)}</div>` : ""}<p class="note-sm">أرسل نتيجتك من جوالك عند الانتهاء.</p></div></div>`}
       ${statusBar(d)}`;
   }
   if (s.type === "order") {
@@ -4323,7 +4342,7 @@ async function Join(rawCode) {
   let sv = {}, bd = {};
   function setAuto() { const q = (byId.intake?.qs || []).find((x) => x.fromRole); if (q && role && q.fromRole[role] !== undefined) { sv[q.id] = q.fromRole[role]; sv._auto = true; } else if (role === "other" && q) { sv[q.id] = q.opts.length - 1; sv._auto = true; } }
   setAuto();
-  let g = null, sending = false, err = "", sel = [], text = "", lastItem = null, lastReveal = false, feedback = 0, fresh = true;
+  let g = null, sending = false, err = "", sel = [], text = "", ef = [], lastItem = null, lastReveal = false, feedback = 0, fresh = true;
   const L = live(() => call("guest_state", { p_token: token }), {
     interval: 3000, channelOf: (d) => chan(d.session.id),
     onData: (d) => { g = d; syncTrack(); react(); paint(); },
@@ -4338,7 +4357,7 @@ async function Join(rawCode) {
   }
   function react() {
     const id = g.item?.id || null;
-    if (id !== lastItem) { sel = []; text = ""; err = ""; lastItem = id; lastReveal = false; fresh = true; watchSince = Date.now(); vibrate(20); }
+    if (id !== lastItem) { sel = []; text = ""; ef = []; err = ""; lastItem = id; lastReveal = false; fresh = true; watchSince = Date.now(); vibrate(20); }
     if (g.reveal && !lastReveal) { lastReveal = true; if (g.my_answer?.is_correct === true) vibrate([60, 40, 60]); else if (g.my_answer?.is_correct === false) vibrate(250); }
   }
   const send = async (fn, flash) => { sending = true; err = ""; paint(); try { await fn(); FEEL.success(); if (flash) flashSent(flash); L.send("sync"); await L.refresh(); } catch (e) { err = msg(e); vibrate([40, 40, 40]); } sending = false; paint(); };
@@ -4410,7 +4429,7 @@ async function Join(rawCode) {
       return `${mine ? sentCard("تم إرسال نتيجتك", "وصلت إلى المدرب، وقد يعرضها على الشاشة.", "التمرين وطلبك تحت للرجوع إليهما") : ""}<section class="p-card">${mod}<h2>${esc(s.title)}</h2>${tr ? `<div class="p-mine" style="--c:${RD.roleOf(tr.id).color}"><b>${RD.roleOf(tr.id).icon} حالتك (${esc(RD.roleOf(tr.id).label)})</b><p>${esc(tr.case)}</p></div><p class="p-lbl">طلبك الجاهز للنسخ${tr.prompt.includes("[") ? " — أكمل ما بين الأقواس" : ""}:</p><div class="p-prompt">${esc(tr.prompt)}</div><button class="m-btn alt" data-copy="t">نسخ الطلب</button>
         <details class="p-other"><summary>طلبات الفئات الأخرى</summary>${Object.entries(s.tracks).filter(([id]) => id !== tr.id).map(([id, x]) => `<p><b>${RD.roleOf(id).icon} ${esc(RD.roleOf(id).label)}:</b> ${esc(x.case)}</p><div class="p-prompt">${esc(x.prompt)}</div><button class="m-btn alt" data-copy="o${id}">نسخ</button>`).join("")}</details>` : ""}<ol class="p-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts ? s.prompts.map((p, i) => `<div class="p-prompt"><b>${esc(p.h)}</b><br>${esc(p.t)}</div><button class="m-btn alt" data-copy="x${i}">نسخ</button>`).join("") : ""}
         ${s.case ? `<p class="p-case"><b>الحالة:</b> ${esc(s.case)}</p>` : ""}<p class="p-crit"><b>معيار النجاح:</b> ${esc(s.success)}</p>${s.rubric ? `<ul class="p-rub">${s.rubric.map((r) => `<li><span>${esc(r[0])}</span><b class="ltr">${r[1]}</b></li>`).join("")}</ul>` : ""}
-        ${mine ? "" : open ? `<textarea name="tx" rows="5" maxlength="1500" placeholder="اكتب نتيجتك أو الصق طلبك النهائي">${esc(text)}</textarea><button class="m-btn" data-send="open" ${sending ? "disabled" : ""}>إرسال النتيجة</button>` : `<p class="p-soft">سيفتح المدرب الإرسال عند انتهاء التمرين.</p>`}</section>`;
+        ${mine ? "" : open ? `${s.form ? `<div class="p-form">${s.form.map(([l, ph], i) => `<label class="p-ef ${(ef[i] || "").trim() ? "ok" : ""}"><b><span class="ltr">${i + 1}</span>${esc(l)}</b><textarea name="ef${i}" rows="2" maxlength="600" placeholder="${esc(ph)}">${esc(ef[i] || "")}</textarea></label>`).join("")}</div>` : `<textarea name="tx" rows="5" maxlength="1500" placeholder="اكتب نتيجتك أو الصق طلبك النهائي">${esc(text)}</textarea>`}<button class="m-btn" data-send="open" ${sending ? "disabled" : ""}>إرسال النتيجة</button>` : `<p class="p-soft">سيفتح المدرب الإرسال عند انتهاء التمرين.</p>`}</section>`;
     }
     const opts = RD.optionsOf(s), multi = (s.type === "quiz" && s.qtype === "multi") || s.type === "checklist";
     if (mine) {
@@ -4561,6 +4580,7 @@ async function Join(rawCode) {
     const c = app.querySelector(".p-cd");
     if (c) { const off = new Date(c.dataset.now).getTime() - Date.now(), end = new Date(c.dataset.deadline).getTime(); const tick = () => { const l = Math.max(0, Math.ceil((end - Date.now() - off) / 1000)); c.textContent = `⏱ ${l} ث`; c.classList.toggle("low", l <= 5); }; tick(); cd = setInterval(tick, 300); }
     app.querySelectorAll("[name=tx],[name=fc]").forEach((el) => el.addEventListener("input", () => { text = el.value; }));
+    app.querySelectorAll("[name^=ef]").forEach((el) => el.addEventListener("input", () => { ef[Number(el.name.slice(2))] = el.value; el.closest(".p-ef").classList.toggle("ok", !!el.value.trim()); }));
     app.querySelector("[name=ew]")?.addEventListener("input", (e) => { ev.wish = e.target.value; });
     app.querySelectorAll("[name^=b_]").forEach((el) => el.addEventListener("input", () => {
       const k = el.name.slice(2), before = filled(); bd[k] = el.value;
@@ -4619,7 +4639,7 @@ async function Join(rawCode) {
       } else if (k === "survey") { const ans = Object.fromEntries(s.qs.map((q) => [q.id, q.multi ? [...(sv[q.id] || [])].sort((a, c) => a - c) : sv[q.id]])); send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: ans }));
       } else if (k === "eval") { const ans = {}; evQs(s).forEach((q) => { ans[q.id] = ev[q.id]; }); if ((ev.wish || "").trim()) ans.wish = ev.wish.trim(); send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: ans }));
       } else if (k === "build") { const v = compose(); if (v) send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: v }));
-      } else if (k === "open") { if (text.trim()) send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: text.trim() }).then(() => { text = ""; })); }
+      } else if (k === "open") { if (s.form) { const miss = s.form.findIndex((f, i) => !(ef[i] || "").trim()); if (miss >= 0) { err = `أكمل الخانة ${miss + 1}: ${s.form[miss][0]}`; vibrate([40, 40, 40]); paint(); return; } text = s.form.map((f, i) => `${f[0]}\n${ef[i].trim()}`).join("\n\n"); } if (text.trim()) send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: text.trim() }).then(() => { text = ""; })); }
       else if (k === "contrib") { if (text.trim()) send(() => call("guest_contribute", { p_token: token, p_item: it.id, p_text: text.trim() }).then(() => { text = ""; }), "تم الإرسال"); }
       else if (k === "fb") send(() => call("guest_feedback", { p_token: token, p_rating: feedback, p_comment: text.trim() }));
     };
