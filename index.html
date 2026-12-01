@@ -1586,6 +1586,9 @@ body.proj .p-main{display:grid;gap:12px}
 .r-tnote{margin:6px 0 0;font-size:12.5px}
 .r-teams button.warn{background:#b42318;color:#fff}
 .tavg{color:rgba(255,255,255,.75);font-size:24px;margin:-6px 0 18px}
+.card .ex.lnk::before{content:"الرابط: "}
+.card .ex.lnk{direction:rtl;overflow-wrap:anywhere;font-size:.82em}
+.step p{white-space:pre-line}
 </style>
 </head>
 <body class="m">
@@ -2988,10 +2991,28 @@ const chart = N({ id: "chart-answer", type: "steps", mod: 3, kicker: "ثلاث �
     { h: "اطلب رسمًا عنوانه الجواب", p: "بدل عنوان «مبيعات الفروع» اطلب عنوانًا يقول النتيجة: «تراجع 15% في الفرع (ب)». يفهمه القارئ من نظرة.", hl: true }],
   banner: "<span>تحقّق من رقم بنفسك:</span> الفرع (ب) نزل من 80 إلى 68؛ النقص 12 من أصل 80، أي تراجع 15%. <b>فإن كتب الرد «12%» فقد خلط الفرق بالنسبة.</b>",
   notes: { goal: "رسم يجيب عن سؤال، وتحقق من رقم واحد على الأقل.", say: "الأداة تحسب بسرعة، لكنها قد تقرأ عمودًا خطأ أو تخلط بين الفرق والنسبة. ثلاث جمل تحميك: اقرأ الجدول، احسب وأرني كيف، ارسم والجواب في العنوان.", how: "نفّذ الخطوات الثلاث أمامهم على جدول من الحقيبة. في الخطوة الثالثة قارن رسمًا عنوانه «مبيعات الفروع» برسم عنوانه «تراجع 15% في الفرع (ب)»، واسأل: أيهما فهمته أسرع؟", question: "مبيعات نزلت من 200 إلى 150: كم نسبة التراجع؟", answer: "النقص 50 من أصل 200 = 25%، لا 50%.", time: "4 دقائق", next: "أكمل الطلب." } });
-set("search-rules", { kicker: "الجزء ب: البحث الموثّق", title: "البحث الموثّق: أربع قواعد",
-  cards: [{ h: "افتح الرابط", p: "وجود رابط لا يعني أن الصفحة تقول ما نُسب إليها.", hl: true }, { h: "جد المعلومة وتاريخها", p: "في الصفحة نفسها." }, { h: "صنّف المصدر", p: "رسمي، بحث محكّم، صحيفة، مدونة ورأي." }, { h: "مصدران مستقلان", p: "لكل معلومة تبني عليها قرارًا، والرسمي أولًا." }],
+set("search-rules", { kicker: "الجزء ب: البحث الموثّق", title: "البحث الموثّق: أربع قواعد لكل باحث",
+  cards: [{ h: "اسأل المصدر، لا ذاكرة الأداة", p: "اربطها بمكتبة علمية، أو فعّل البحث في الويب، واطلب رابطًا لكل معلومة." },
+    { h: "اطلب النص ومكانه", p: "بحروفه، مع الكتاب والمؤلف والجزء والصفحة. وحاشية المحقق ليست كلام المؤلف." },
+    { h: "افتح الرابط وابحث فيه", p: "ابحث في الصفحة عن العبارة نفسها: وجود رابط لا يعني أن الصفحة تقول ذلك.", hl: true },
+    { h: "موقع لا تعرفه؟", p: "من كاتبه؟ ومتى نُشر؟ وعمّن نقل؟ ارجع إلى الأصل الذي نقل عنه، وابحث عن مصدر ثانٍ مستقل." }],
   banner: "<span>الأمانة العلمية:</span> قد تذكر الأداة مرجعًا لا وجود له. <b>لا يدخل مرجع عملك قبل أن تفتحه بنفسك.</b>" });
-note("search-rules", { how: "عرض حي جُهّز مسبقًا: مصدر لا يحمل الرقم المنسوب إليه.", time: "4 دقائق", next: "لعبة الترتيب: خطوات التحقق." });
+note("search-rules", { say: "الأداة بلا مصدر تجيب من ذاكرتها، وذاكرتها قد تخلط أو تخترع. القاعدة الأولى تحل نصف المشكلة: اجعلها تبحث في مصدر، ثم افتح أنت ما وجدته.", how: "عرض حي جُهّز مسبقًا: مصدر لا يحمل الرقم المنسوب إليه. افتح الرابط، واضغط Ctrl+F وابحث عن الرقم أمامهم.", question: "جاءك رابط من موقع لا تعرفه: ما أول سؤال تسأله؟", answer: "من كتبه؟ وعمّن نقل؟ ثم أرجع إلى الأصل.", time: "4 دقائق", next: "اربط Claude بالمكتبات العلمية." });
+const rconnect = N({ id: "research-connect", type: "steps", mod: 3, kicker: "للباحثين: موصّلات المكتبات", title: "اربط Claude بالمكتبة الشاملة في دقيقتين",
+  steps: [{ h: "افتح الموصّلات", p: "من متصفح الحاسب اضغط بالترتيب:\nCustomize\nثم Connectors\nثم الزر +\nثم Add custom connector" },
+    { h: "الاسم والرابط", p: "الاسم: المكتبة الشاملة، والرابط:\nhttps://mcp.shamela.ws\nثم اضغط Add" },
+    { h: "فعّله في المحادثة", p: "في محادثة جديدة اضغط + بجانب مربع الكتابة، ثم Connectors، وفعّل المكتبة." },
+    { h: "اسأل واطلب المكان", p: "انسخ الأمر تحت، وافتح الصفحة التي يذكرها قبل أن تنقل منها.", hl: true }],
+  prompt: "ابحث في المكتبة الشاملة عن [المسألة]. انقل النص بحروفه، واذكر الكتاب والمؤلف والجزء والصفحة، وميّز كلام المؤلف من حاشية المحقق. إن لم تجد فقل: لم أجد، ولا تُكمل من عندك.",
+  promptLabel: "أمر البحث الموثّق",
+  notes: { goal: "أن يخرج الباحث وقد ربط مكتبة علمية بأداته، أو عرف كيف يربطها.", say: "بدل أن تسأل الأداة من ذاكرتها، اجعلها تبحث داخل المكتبة نفسها، وتنقل لك النص والصفحة. هذه الخطوات من دليل الربط الرسمي للمكتبة الشاملة.", how: "اربطها أمامهم من حسابك، ثم أرسل الأمر بمسألة يعرفونها، وافتح الصفحة التي ذكرها.", manage: "الحساب المجاني يسمح بموصّل مخصص واحد، فليختر الباحث مكتبته الأهم. الإضافة من متصفح الحاسب؛ وبعدها يعمل الموصّل في الجوال أيضًا.", example: "«@المكتبة الشاملة ما الحالات التي تقع فيها اللام في جواب الشرط؟»", time: "5 دقائق", next: "مكتبات أخرى تربطها بالطريقة نفسها." } });
+const rlibs = N({ id: "research-libs", type: "cards", mod: 3, kicker: "للباحثين: بالطريقة نفسها", title: "مكتبات علمية تربطها بأداتك", cols: 4,
+  cards: [{ h: "📚 المكتبة الشاملة", p: "خدمة رسمية مجانية للقراءة: بحث في نصوصها، وفتح الصفحة، والتحقق من الاقتباس.", link: "https://mcp.shamela.ws", hl: true },
+    { h: "🏛️ خزانة المعارف", p: "أكثر من تسعة ملايين صفحة مفهرسة بالآية والحديث والراوي والجذر والمصطلح.", link: "https://mcp.khizanat-almaarif.com/mcp" },
+    { h: "📖 الجامع", p: "مكتبة للدراسة الشرعية: ابحث عن الكتاب والموضع، ثم اقرأ الصفحة المحيطة.", link: "من صفحة الجهة نفسها" },
+    { h: "🔬 الأبحاث المحكّمة", p: "للباحث في غير العلوم الشرعية: موصّلات للأبحاث المحكّمة، مثل Consensus، من دليل الموصّلات.", link: "دليل الموصّلات داخل Claude" }],
+  banner: "<span>قبل أن تثق:</span> الموصّل يفتح لك الكتاب، لكنه لا يحكم على صحة القول. <b>انقل بحروفه، وانسبه إلى قائله، وافتح الصفحة بنفسك.</b>",
+  notes: { goal: "خريطة مصادر موثوقة يربطها الباحث بحسب تخصصه.", say: "الربط واحد في كل المكتبات: اسم ورابط. الفرق في ما تحويه كل مكتبة.", how: "اسأل: من يبحث في الفقه؟ في الحديث؟ في التربية أو الإدارة؟ ووجّه كل فئة إلى البطاقة المناسبة.", manage: "روابط الموصّلات قد تتغير؛ تحقق منها في صفحة كل جهة قبل الدورة. لا تنسب إلى مكتبة حكمًا على حديث أو قول لم يرد في نصها.", time: "3 دقائق", next: "لعبة الترتيب: خطوات التحقق." } });
 set("ex-gpt", { title: "تمرين: جدول ومعلومة موثّقة", time: 40,
   steps: ["أ: اطلب وصف أعمدة جدول فئتك، ثم اسأل سؤالًا له جواب.", "أ: اطلب رسمًا عنوانه النتيجة، وطابق رقمًا منه مع الجدول.", "ب: اطلب معلومة حديثة تخص فئتك بروابط.", "ب: افتح مصدرين، وأرسل لقطة السطر الذي فيه المعلومة."],
   success: "الرقم في الرسم مطابق للجدول، والمصدران يحتويان المعلومة بتاريخها.",
@@ -3154,14 +3175,14 @@ for (const [id, v] of Object.entries(NX)) note(id, { next: v });
 for (const [id, v] of Object.entries(TM)) note(id, { time: v });
 
 /* ═══════════ الترتيب المعتمد ═══════════ */
-const NEW = { seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook, assistant,
+const NEW = { "research-connect": rconnect, "research-libs": rlibs, seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook, assistant,
   "copilot-free": free, "deck-structure": struct, "image-ip": image, "design-post": designPost, "sec-safe": secSafe };
 const ORDER = [
   // الافتتاح
   [0, "cover", "intake", "survey-detail", "cloud-open", "tracks", "outputs", "rules", "pre1", "pre2", "pre3", "pre4", "pre5", "pre6"],
   [1, "sec-base", "facts", "disc-trust", "q-context", "seven", "prompt-compare", "levels", "q-elements", "mistakes", "q-spot", "diagnose", "ex-warm", "ex-improve", "challenge-90"],
   [2, "sec-claude", "claude-ui", "why-understand", "claude-flow", "order-claude", "quality-card", "projects", "q-skill", "artifact-screen", "hunt", "ex-claude"],
-  [3, "sec-gpt", "gpt-ui", "ask-question", "chart-answer", "q-gpt5", "search-rules", "order-verify", "scen-ref", "q-change", "ex-gpt"],
+  [3, "sec-gpt", "gpt-ui", "ask-question", "chart-answer", "q-gpt5", "search-rules", "research-connect", "research-libs", "order-verify", "scen-ref", "q-change", "ex-gpt"],
   [4, "sec-gemini", "gemini-ui", "shelf", "notebook-what", "gemini-ex", "assistant", "q-sources", "ex-gemini"],
   [5, "sec-copilot", "copilot-free", "deck-structure", "q-title", "scen-email", "image-ip", "design-post", "copilot-apps", "copilot-plan", "copilot-word", "ex-copilot"],
   [6, "sec-safe", "traffic", "sa-refs", "governance", "roles-rules", "privacy-set", "masking", "scen-integrity", "scen-privacy", "disc-redline"],
@@ -3223,7 +3244,7 @@ const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.bul
 
 
 const LRI = "⁦", PDI = "⁩";
-const isolate = (html) => html.replace(/>([^<]+)</g, (m, t) => ">" + t.replace(/[A-Za-z][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*(?:[ /•+&-]+[A-Za-z0-9][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*)*/g, (w) => LRI + w + PDI) + "<");
+const isolate = (html) => html.replace(/>([^<]+)</g, (m, t) => ">" + t.replace(/https?:\/\/[^\s«»،<]*[^\s«»،<.]|[A-Za-z][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*(?:[ /•+&-]+[A-Za-z0-9][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*)*/g, (w) => LRI + w + PDI) + "<");
 const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 const D = window.DECK;
@@ -3348,7 +3369,7 @@ const R = {
   stats: (s) => s.live ? `${head(s)}<div class="body" id="sv">${surveyStats(s, null)}</div>${banner(s)}` : `${head(s)}<div class="body"><div class="stats">${s.stats.map((x) => `<div class="stat ${x.hot ? "hot" : ""}"><b class="ltr" data-count="${parseInt(x.v, 10)}" data-suffix="%">${esc(x.v)}</b><span>${esc(x.t)}</span><div class="meter"><i style="width:${x.pct}%"></i></div></div>`).join("")}</div>
     ${s.pills ? `<p style="margin:10px 0 0;font-size:26px;color:var(--soft)">${esc(s.pillsTitle)}</p><div class="split">${s.pills.map((p) => `<div class="pill">${esc(p)}</div>`).join("")}</div>` : ""}</div>${banner(s)}`,
   cards: (s) => `${head(s)}<div class="body"><div class="cards c${s.cols || 3} ${s.cards.some((c) => c.ex) ? "dense" : ""}">${s.cards.map((c, k) => `<div class="card bx ${c.hl ? "hl" : ""}"${bx(k)}>${ring}
-      ${c.icon ? `<div class="ic">${icon(c.icon)}</div>` : s.numbered ? `<div class="num ltr">${k + 1}</div>` : ""}<h3>${esc(c.h)}</h3>${c.p ? `<p>${esc(c.p)}</p>` : ""}${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ""}</div>`).join("")}</div></div>${banner(s)}`,
+      ${c.icon ? `<div class="ic">${icon(c.icon)}</div>` : s.numbered ? `<div class="num ltr">${k + 1}</div>` : ""}<h3>${esc(c.h)}</h3>${c.p ? `<p>${esc(c.p)}</p>` : ""}${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ""}${c.link ? `<div class="ex lnk">${esc(c.link)}</div>` : ""}</div>`).join("")}</div></div>${banner(s)}`,
   steps: (s) => `${head(s)}<div class="body"><div class="steps ${s.steps.length > 4 ? "many" : ""}" style="grid-template-columns:repeat(${s.steps.length},minmax(0,1fr))">${s.steps.map((x, k) => `<div class="step bx ${x.hl ? "done" : ""}"${bx(k)}>${ring}<span class="n ltr">${String(k + 1).padStart(2, "0")}</span><h3>${esc(x.h)}</h3>${x.p ? `<p>${esc(x.p)}</p>` : ""}</div>`).join("")}</div>
     ${s.prompt ? promptBox(s.prompt, s.promptLabel) : ""}</div>${banner(s)}`,
   compare: (s) => `${head(s)}<div class="body"><div class="compare">${[s.a, s.b].map((x, k) => `<div class="side bx ${k ? "strong" : "weak"}"${bx(k)}>${ring}<span class="tag">${esc(x.tag)}</span>
@@ -3647,7 +3668,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v9";
+const MARK = "deck:ai-zero-to-done:v10";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
