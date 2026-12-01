@@ -1573,6 +1573,19 @@ body.proj .p-main{display:grid;gap:12px}
 .excase.lesson b{color:#a25b00}
 .p-lesson{margin:0;background:#fff7e6;border:1.5px solid #f5c76b;border-radius:12px;padding:10px 12px;font-size:14.5px;color:#5a3b00}
 .p-lesson b{color:#a25b00}
+/* الحقيبة: نبضة حتى يفتحها المتدرب أول مرة */
+.p-kitbtn.new{position:relative;animation:kitPulse 1.6s ease-in-out infinite}
+.p-kitbtn.new::after{content:"";position:absolute;top:-2px;inset-inline-end:-2px;width:11px;height:11px;border-radius:50%;background:#e5005a;border:2px solid #fff}
+@keyframes kitPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,0,90,.45)}50%{box-shadow:0 0 0 8px rgba(229,0,90,0)}}
+/* الفرق */
+.p-teamnote{margin:0;border-inline-start:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:10px;padding:9px 12px;font-size:14.5px}
+.ans-team{border-top:8px solid var(--c)}
+.ans-tm{display:block;color:var(--c);font-size:.8em;margin-bottom:6px}
+.r-tm{display:inline-block;background:#eef1f8;border-radius:8px;padding:1px 7px;font-size:12px;color:#0b1f4b}
+.r-warn{margin:8px 0 0;color:#b42318;font-size:13px}
+.r-tnote{margin:6px 0 0;font-size:12.5px}
+.r-teams button.warn{background:#b42318;color:#fff}
+.tavg{color:rgba(255,255,255,.75);font-size:24px;margin:-6px 0 18px}
 </style>
 </head>
 <body class="m">
@@ -2872,8 +2885,9 @@ set("outputs", { kicker: "ما ستخرج به اليوم", title: "بنهاية
 note("outputs", { goal: "وعد اليوم بمخرجات ملموسة.", how: "إنجاز من كل وحدة يصنعه المتدرب بنفسه ويرسله إلى المنصة. والبند السادس للمهتمين بالتصميم وصناعة المحتوى.", say: "ومعكم أيضًا: حقيبة من 18 ملفًا، و32 أمرًا جاهزًا (8 لفئتكم و8 للتصميم والمحتوى)، وخطة 30 يومًا تحوّل اليوم إلى عادة. وسنحكم على نجاح اليوم بما ترسلونه إلى المنصة، لا بما تسمعونه.", time: "دقيقتان", next: "قواعد اليوم." });
 set("rules", { kicker: "قواعد اليوم", title: "أربع قواعد تحمي وقتك وجودة مخرجاتك",
   cards: [{ h: "انسخ ولا تكتب", p: "الطلبات تُنسخ من المنصة بزر النسخ، ثم تعدّل ما بين القوسين." }, { h: "ارفع الآمن فقط", p: "ملفات الحقيبة، أو المنشور للعموم، أو محتواك أنت. لا أسماء ولا درجات ولا ملفات عمل سرية." },
-    { h: "العمل الثنائي مسموح", p: "من لا حساب له أو لا جهاز مناسب يعمل مع زميل." }, { h: "كل مخرج إلى المنصة", p: "نصًا أو صورة شاشة.", hl: true }] });
-note("rules", { say: "القاعدة الثانية أهمها: كل ما ترفعه إلى أداة ذكاء اصطناعي يخرج من جهازك. اليوم نتدرب على ملفات الحقيبة وما هو منشور للعموم ومحتواكم أنتم فقط، وفي الوحدة 6 نتعلم كيف نصنّف أي ملف قبل رفعه بالإشارة الضوئية.", question: "لو أردت أن تجرب على ملف من عملك فيه أسماء، ماذا تفعل؟", answer: "لا ترفعه اليوم؛ استخدم ملف الحقيبة المشابه، أو احذف الأسماء والأرقام أولًا.", time: "دقيقة", next: "الاختبار القبلي: ستة مواقف، لا تُكشف إجاباتها الآن، ولا نقاط للسرعة." });
+    { h: "العمل الثنائي مسموح", p: "من لا حساب له أو لا جهاز مناسب يعمل مع زميل." }, { h: "كل مخرج إلى المنصة", p: "نصًا أو صورة شاشة.", hl: true }],
+  banner: "<span>🎒 حقيبتك على جوالك:</span> اضغط 🎒 أعلى الشاشة الآن: 8 أوامر لفئتك، و8 للتصميم والمحتوى، وملفات الدورة. <b>تبقى معك بعد الدورة.</b>" });
+note("rules", { manage: "قبل الانتقال: (1) اطلب من الجميع الضغط على 🎒 أعلى جوالاتهم الآن والتأكد أنها فُتحت. (2) بعد اكتمال الحضور قسّم الفرق من جهازك: «الشاشة تعرض» ← اكتب العدد ← «قسّم»، ثم اضغط «الفرق» لعرضها على الشاشة 10 ثوانٍ ثم «المحتوى». من يتأخر يُضم تلقائيًا إلى أصغر فريق، ونقاط الفريق متوسط أعضائه فلا يرجّح العدد فريقًا.", say: "القاعدة الثانية أهمها: كل ما ترفعه إلى أداة ذكاء اصطناعي يخرج من جهازك. اليوم نتدرب على ملفات الحقيبة وما هو منشور للعموم ومحتواكم أنتم فقط، وفي الوحدة 6 نتعلم كيف نصنّف أي ملف قبل رفعه بالإشارة الضوئية.", question: "لو أردت أن تجرب على ملف من عملك فيه أسماء، ماذا تفعل؟", answer: "لا ترفعه اليوم؛ استخدم ملف الحقيبة المشابه، أو احذف الأسماء والأرقام أولًا.", time: "دقيقة", next: "الاختبار القبلي: ستة مواقف، لا تُكشف إجاباتها الآن، ولا نقاط للسرعة." });
 
 /* ═══════════ الوحدة 1 ═══════════ */
 set("sec-base", { num: "01", kicker: "الوحدة 1 — 60 دقيقة، منها 35 تطبيق", title: "الطلب الاحترافي<br>والتحسين", sub: "حوّل طلبًا عامًا إلى أمر احترافي، وحسّن المخرج بالتشخيص لا بإعادة الكتابة.",
@@ -2920,11 +2934,11 @@ const improve = N({ id: "ex-improve", type: "exercise", mod: 1, title: "حسّن
   success: "رأيت الفرق بين الردّين، وكتبت ما تغيّر في جملة.",
   model: "صار الرد 3 أسطر بدل فقرتين، وموجّهًا إلى المدير، وفيه موعد بديل يوم الأحد. لم أغيّر الأداة؛ قلت لها ما الذي ينقص.",
   notes: { goal: "تجربة مباشرة: جملة تحسين واحدة تُصلح ردًا ضعيفًا.", say: "لاحظوا: لم نعِد المحاولة ولم نغيّر الأداة. قلنا لها بالتحديد ما الذي ينقص: لمن نكتب، وكم سطرًا، وماذا نقترح.", how: "اعرضه أولًا بنفسك على الشاشة: أرسل الطلب ①، اقرأ الرد بصوت عالٍ، ثم أرسل الجملة ②. بعدها يكررونه على جوالاتهم. من انتهى مبكرًا يطبّق الفكرة على رد تمرينه السابق مستعينًا بلوحة «شخّص قبل أن تعيد الكتابة».", manage: "بعد الإغلاق اعرض ثلاث إجابات واسأل: ما الذي أصلح الرد؟ اربطها باللوحة: الجملة ② أضافت السياق (لمن) والشكل (3 أسطر).", answer: "صار أقصر، وموجّهًا لشخص محدد، وفيه موعد بديل.", time: "15 دقيقة", next: "تحدي الفرق (اختياري) أو الوحدة 2." } });
-const ninety = N({ id: "challenge-90", type: "exercise", mod: 1, title: "تحدي الفرق: أمر في 90 ثانية (اختيارية)", method: "تحدي فرق", time: 2,
-  steps: ["على الشاشة أمر ضعيف: «اكتب خطة للأسبوع القادم».", "أعد بناءه بالعناصر السبعة في 90 ثانية.", "أرسل الأمر من جوال واحد في الفريق.", "فريق آخر يعدّ العناصر الموجودة: درجة لكل عنصر."],
+const ninety = N({ id: "challenge-90", type: "exercise", mod: 1, team: true, title: "تحدي الفرق: أمر في 90 ثانية (اختيارية)", method: "تحدي فرق", time: 2,
+  steps: ["على الشاشة أمر ضعيف: «اكتب خطة للأسبوع القادم».", "أعد بناءه بالعناصر السبعة في 90 ثانية.", "يرسل عضو واحد الأمر عن الفريق؛ يظهر لبقية الفريق على جوالاتهم.", "تظهر الإجابات على الشاشة باسم كل فريق، ونعدّ العناصر معًا: درجة لكل عنصر."],
   goal: "سرعة استدعاء العناصر السبعة.", how: "شغّل مؤقت دقيقة ونصف من جهازك.", success: "أمر فيه العناصر السبعة بوضوح.",
   model: "«أنت منسق نشاط في مدرسة متوسطة. ضع خطة أسبوع لنشاط القراءة، يطّلع عليها قائد المدرسة يوم الأحد. اعتمد على جدول الحصص المرفق فقط. دون أسماء طلاب، وفي حدود حصتين يوميًا. الشكل: جدول أيام × نشاط × مسؤول. المعيار: ينفّذها أي معلم دون سؤال».",
-  notes: { goal: "تحدٍّ اختياري إن بقي وقت.", manage: "اختيارية: تخطَّها إن ضاق الوقت.", time: "3 دقائق", next: "الوحدة 2: من الملف إلى التقرير." } });
+  notes: { goal: "تحدٍّ اختياري إن بقي وقت.", manage: "اختيارية: تخطَّها إن ضاق الوقت. تحتاج الفرق مقسّمة (من شريحة القواعد). افتح الإرسال: يرسل عضو واحد عن كل فريق، ويرى زملاؤه إجابته على جوالاتهم. بعد الإغلاق تظهر الإجابات على الشاشة باسم الفريق ولونه؛ عدّوا العناصر معًا وأعلن الفائز بـ🎉. هذه الدرجات شفهية ولا تُضاف إلى النقاط.", time: "3 دقائق", next: "الوحدة 2: من الملف إلى التقرير." } });
 
 /* ═══════════ الوحدة 2 ═══════════ */
 set("sec-claude", { num: "02", kicker: "الوحدة 2 — Claude، والبديل ChatGPT أو Gemini", title: "من الملف<br>إلى التقرير", sub: "حوّل مستندًا طويلًا إلى تقرير قرار، وتحقق من أرقامه بالمصدر.",
@@ -3545,7 +3559,13 @@ function patch(root, s, d) {
     }
   }
   const open = root.querySelector('[data-live="open"]');
-  if (open && d.results) {
+  if (open && d.team_answers) {
+    /* نشاط الفريق: الإجابة باسم الفريق ولونه، لا باسم المتدرب */
+    open.querySelector(".empty")?.remove();
+    const have = new Set([...open.children].map((e) => e.dataset.t));
+    d.team_answers.forEach((a) => { const k = `${a.team}|${a.text}`; if (!have.has(k)) open.insertAdjacentHTML("beforeend", isolate(`<div class="ans-card ans-team" data-t="${esc(k)}" style="--c:${esc(a.color || "#4d5b73")}"><b class="ans-tm">👥 ${esc(a.team)}</b>${esc(a.text)}</div>`)); });
+    if (!open.children.length) open.innerHTML = '<p class="empty">لم تصل إجابات الفرق بعد.</p>';
+  } else if (open && d.results) {
     const have = new Set([...open.children].map((e) => e.dataset.t));
     Object.entries(d.results.counts || {}).forEach(([t]) => { if (!have.has(t)) open.insertAdjacentHTML("beforeend", isolate(`<div class="ans-card" data-t="${esc(t)}">${esc(t)}</div>`)); });
     if (!open.children.length) open.innerHTML = '<p class="empty">لم تصل نتائج بعد.</p>';
@@ -3625,7 +3645,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v8";
+const MARK = "deck:ai-zero-to-done:v9";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
@@ -3694,7 +3714,7 @@ function msg(e) {
     ["invalid_text", "النص فارغ أو طويل جدًا."], ["forbidden", "لا صلاحية لك على هذه الجلسة."], ["invalid_state", "لا يمكن تنفيذ هذا الآن."], ["not_trainer", "هذا الحساب ليس حساب مدرب."],
     ["Invalid login", "البريد أو كلمة المرور غير صحيحة."], ["invalid_display_key", "انتهت صلاحية رابط الشاشة؛ اختر الجلسة من جديد."], ["Failed to fetch", "لا يوجد اتصال بالإنترنت…"],
     ["project_closed", "انتهت مدة التسليم (30 يومًا من نهاية الجلسة)."], ["project_graded", "صُحّح مشروعك؛ لا يمكن تعديله الآن."], ["invalid_evidence", "اكتب دليل خطوة واحدة على الأقل (حتى 1500 حرف لكل خطوة)."],
-    ["invalid_url", "الرابط يجب أن يبدأ بـ https://"], ["invalid_scores", "درجات غير صحيحة؛ راجع حدود كل معيار."], ["invalid_track", "اختر فئة صحيحة."]];
+    ["invalid_url", "الرابط يجب أن يبدأ بـ https://"], ["invalid_scores", "درجات غير صحيحة؛ راجع حدود كل معيار."], ["invalid_track", "اختر فئة صحيحة."], ["team_done", "أرسل زميل من فريقك إجابة الفريق بالفعل."]];
   for (const [k, v] of map) if (m.includes(k)) return v;
   return "حدث خطأ غير متوقع. حاول مرة أخرى.";
 }
@@ -3763,7 +3783,7 @@ function itemOf(s) {
     case "eval": return A("poll", { prompt: s.title, survey: true });
     case "poll": return A("poll", { prompt: s.q, options: s.options });
     case "cloud": return A(s.mode === "board" ? "brainstorm" : "word_cloud", { prompt: s.q });
-    case "exercise": return A("open_text", { prompt: s.title });
+    case "exercise": return A("open_text", { prompt: s.title, ...(s.team ? { team: true } : {}) });
     case "scenario": return A("mcq", { prompt: s.title, options: s.choices.map((c) => c.t) }, { key_answer: s.choices.findIndex((c) => c.good), explanation: s.choices.find((c) => c.good).out });
     case "checklist": return A("multi_select", { prompt: s.title, options: s.items });
     default: return { ...base, kind: "content", activity_type: null, payload: { slide: s.id, text: "" } };
@@ -4004,7 +4024,7 @@ async function Display() {
   function teams(list, big) {
     const max = Math.max(1, ...list.map((t) => t.points));
     const inner = `<div class="tlist">${list.map((t, i) => `<div class="trow"><span class="tdot" style="background:${esc(t.color)}"></span><span class="tn">${i === 0 && t.points > 0 ? "👑 " : ""}${esc(t.name)}</span><div class="tbar"><i style="width:${(t.points / max) * 100}%;background:${esc(t.color)}"></i></div><b class="ltr">${t.points}</b></div>`).join("")}</div>`;
-    return big ? `<h2 style="color:#fff">الفرق</h2>${list.length ? inner : '<p class="empty">لم تُشكَّل الفرق بعد.</p>'}` : inner;
+    return big ? `<h2 style="color:#fff">الفرق</h2><p class="tavg">النقاط = متوسط نقاط أعضاء الفريق، فالعدد لا يرجّح فريقًا على آخر</p>${list.length ? inner : '<p class="empty">لم تُشكَّل الفرق بعد.</p>'}` : inner;
   }
   async function summary() {
     try {
@@ -4182,7 +4202,7 @@ async function Remote() {
   document.body.className = "m remote";
   await gate("جهاز المدرب");
   const sid = await pickSession("جهاز المدرب", "st-remote-sid");
-  let t = null, busy = false, err = "", notesOpen = true, confirmEnd = false, liveRes = null, view = "main", report = null;
+  let t = null, busy = false, err = "", notesOpen = true, confirmEnd = false, confirmTeams = false, teamN = 0, liveRes = null, view = "main", report = null;
   const builds = {};
   const L = live(() => call("trainer_state", { p_session: sid }), {
     interval: 3500, channelOf: () => chan(sid), onData: (d) => { t = d; paint(); }, onError: (e) => { err = msg(e); paint(); },
@@ -4270,7 +4290,7 @@ async function Remote() {
         ${it?.phase === "pre" && st !== "showing" ? `<p class="r-pre">🔒 إجابات القبلي لا تُكشف الآن؛ تُشرح مع نتائج البعدي في «البداية مقابل الآن».</p>` : ""}
         ${opts ? `<ul class="r-res">${opts.map((o, k) => { const c = t.results?.counts?.[RD.countKey(s, k)] || 0; return `<li class="${right.has(k) ? "ok" : ""}"><span>${KEYS[k]}. ${esc(o.length > 46 ? o.slice(0, 44) + "…" : o)}</span><b class="ltr">${c}</b></li>`; }).join("")}</ul>` : ""}
         ${t.key ? `<p class="r-key">✓ ${esc(describeKey(s))} ${t.correct !== null && t.results?.total ? `• صحيحة ${t.correct}/${t.results.total}` : ""}</p>` : ""}
-        ${t.open_answers?.length ? `<details open><summary>إجابات المتدربين (${t.open_answers.length})</summary><ul class="r-open">${t.open_answers.map((a) => `<li><b>${esc(a.name)}:</b> ${esc(a.text)}</li>`).join("")}</ul></details>` : ""}
+        ${t.open_answers?.length ? `<details open><summary>إجابات المتدربين (${t.open_answers.length})</summary><ul class="r-open">${t.open_answers.map((a) => `<li>${a.team ? `<span class="r-tm">${esc(a.team)}</span> ` : ""}<b>${esc(a.name)}:</b> ${esc(a.text)}</li>`).join("")}</ul></details>` : ""}
         ${t.contributions?.length ? `<details><summary>المشاركات (${t.contributions.length}) — إخفاء غير المناسب</summary><ul class="r-open">${t.contributions.map((c) => `<li class="${c.hidden ? "hid" : ""}"><span>${esc(c.text)}</span><button data-hide="${c.id}" data-h="${c.hidden ? 0 : 1}">${c.hidden ? "إظهار" : "إخفاء"}</button></li>`).join("")}</ul></details>` : ""}
       </section>` : ""}
       ${s?.type === "mock" ? `<section class="r-card"><p class="r-lbl">نوافذ الشرح على الشاشة</p><div class="r-chips">${s.legend.map((l, k) => `<button data-pin="${k}">${k + 1}. ${esc(l[0])}</button>`).join("")}<button data-pin="-1" class="ghost">إغلاق النافذة</button></div></section>` : ""}
@@ -4281,7 +4301,7 @@ async function Remote() {
       <section class="r-card"><p class="r-lbl">الشاشة تعرض</p><div class="r-chips">${[["item", "المحتوى"], ["join", "رمز الانضمام"], ["leaderboard", "الترتيب"], ["teams", "الفرق"]].map(([m, l]) => `<button data-mode="${m}" class="${S.display_mode === m ? "on" : ""}">${l}</button>`).join("")}<button data-confetti>🎉 احتفال</button></div>
         <label class="r-sw"><input type="checkbox" id="names" ${S.show_names_on_display ? "checked" : ""}> إظهار الأسماء على الشاشة</label>
         <label class="r-sw"><input type="checkbox" id="lock" ${S.joins_locked ? "checked" : ""}> إغلاق باب الانضمام</label>
-        <div class="r-teams"><span>تقسيم عشوائي إلى</span><input id="tn" type="number" min="2" max="8" value="${t.teams.length || 4}" inputmode="numeric"><span>فرق</span><button data-a="teams" ${t.participants.length < 2 ? "disabled" : ""}>قسّم</button></div>
+        <div class="r-teams"><span>تقسيم عشوائي إلى</span><input id="tn" type="number" min="2" max="8" value="${teamN || t.teams.length || 4}" inputmode="numeric"><span>فرق</span>${t.teams.length && confirmTeams ? `<button data-a="teams" class="warn">تأكيد: أعد توزيع الجميع</button><button data-a="noteams">تراجع</button>` : `<button data-a="${t.teams.length ? "askteams" : "teams"}" ${t.participants.length < 2 ? "disabled" : ""}>${t.teams.length ? "أعد التقسيم" : "قسّم"}</button>`}</div>${t.teams.length && confirmTeams ? `<p class="r-warn">سيُعاد توزيع الجميع على فرق جديدة، وتبدأ نقاط الفرق من متوسط أعضائها الجدد.</p>` : ""}${t.teams.length ? `<p class="m-soft r-tnote">من يدخل الآن يُضم تلقائيًا إلى أصغر فريق. نقاط الفريق = متوسط نقاط أعضائه.</p>` : ""}
         ${t.teams.length ? `<ul class="r-res">${t.teams.map((x) => `<li><span><i class="tdot" style="background:${esc(x.color)}"></i>${esc(x.name)} (${x.members})</span><b class="ltr">${x.points}</b></li>`).join("")}</ul>` : ""}</section>
       <section class="r-card"><p class="r-lbl">الترتيب</p>${t.leaderboard.length ? `<ol class="r-res">${t.leaderboard.slice(0, 5).map((r) => `<li><span>${r.rank}. ${esc(r.name)}</span><b class="ltr">${r.points}</b></li>`).join("")}</ol>` : `<p class="m-soft">تُحتسب النقاط بعد كشف الإجابات.</p>`}</section>
       <div class="r-end">${S.status === "ended" ? `<button class="r-btn" data-a="report">تقرير الجلسة</button><button class="r-btn ghost" data-a="newsession">الجلسة التالية</button>` : confirmEnd ? `<button class="r-btn danger" data-a="end">تأكيد إنهاء الجلسة</button><button class="r-btn ghost" data-a="noend">تراجع</button>` : `<button class="r-btn ghost" data-a="askend">إنهاء الجلسة</button>`}</div>`);
@@ -4317,7 +4337,9 @@ async function Remote() {
       else if (a === "open") act(() => call("open_item", { p_session: sid, p_live_results: lr }));
       else if (a === "close") act(() => call("close_item", { p_session: sid }));
       else if (a === "reveal") act(() => call("reveal_item", { p_session: sid }));
-      else if (a === "teams") act(() => call("assign_teams", { p_session: sid, p_mode: "by_count", p_n: Math.max(2, Math.min(8, Number($("#tn").value) || 4)) }));
+      else if (a === "askteams") { teamN = Number($("#tn").value) || 0; confirmTeams = true; paint(); }
+      else if (a === "noteams") { confirmTeams = false; paint(); }
+      else if (a === "teams") { confirmTeams = false; act(() => call("assign_teams", { p_session: sid, p_mode: "by_count", p_n: Math.max(2, Math.min(8, Number($("#tn").value) || 4)) })); }
       else if (a === "askend") { confirmEnd = true; paint(); }
       else if (a === "noend") { confirmEnd = false; paint(); }
       else if (a === "end") act(() => call("end_session", { p_session: sid }), () => { confirmEnd = false; });
@@ -4401,7 +4423,7 @@ async function Join(rawCode) {
     const it = g.item, s = it ? byId[it.payload?.slide] : null, st = g.session.item_state;
     const ae = document.activeElement?.name; const caret = document.activeElement?.selectionStart;
     const keepY = window.scrollY;
-    const html = isolate(`<header class="p-top"><div><b>${esc(g.me.name)}</b><button class="p-role" data-rolechip style="--c:${roleLbl().color}">${roleLbl().icon} ${esc(roleLbl().label)}</button>${KIT ? `<button class="p-kitbtn ${kitOpen ? "on" : ""}" data-kitopen aria-label="الحقيبة">🎒</button>` : ""}${g.me.team ? `<span class="p-team" style="background:${esc(g.me.team.color)}">${esc(g.me.team.name)}</span>` : ""}</div><div class="p-pts"><b class="ltr">${g.me.points}</b> نقطة • #<span class="ltr">${g.me.rank}</span></div></header>
+    const html = isolate(`<header class="p-top"><div><b>${esc(g.me.name)}</b><button class="p-role" data-rolechip style="--c:${roleLbl().color}">${roleLbl().icon} ${esc(roleLbl().label)}</button>${KIT ? `<button class="p-kitbtn ${kitOpen ? "on" : ""} ${store.get("st-kit-seen") ? "" : "new"}" data-kitopen aria-label="الحقيبة">🎒</button>` : ""}${g.me.team ? `<span class="p-team" style="background:${esc(g.me.team.color)}">${esc(g.me.team.name)}</span>` : ""}</div><div class="p-pts"><b class="ltr">${g.me.points}</b> نقطة • #<span class="ltr">${g.me.rank}</span></div></header>
       <main class="p-main ${fresh ? "fresh" : ""}">${err ? `<p class="m-err">${esc(err)}</p>` : ""}${body(it, s, st)}</main>`);
     /* لا نعيد الرسم إن لم يتغير شيء: تبقى الحركات مستمرة ولا تقفز كل بضع ثوانٍ */
     const key = html.replace('p-main fresh', 'p-main ');
@@ -4459,7 +4481,8 @@ async function Join(rawCode) {
     if (s.type === "exercise" && s.builder) return builderCard(s, mod, mine, open);
     if (s.type === "exercise") {
       const tr = myTrack(s);
-      return `${mine ? sentCard("تم إرسال نتيجتك", "وصلت إلى المدرب، وقد يعرضها على الشاشة.", "التمرين وطلبك تحت للرجوع إليهما") : ""}<section class="p-card">${mod}<h2>${esc(s.title)}</h2>${tr ? `<div class="p-mine" style="--c:${RD.roleOf(tr.id).color}"><b>${RD.roleOf(tr.id).icon} حالتك (${esc(RD.roleOf(tr.id).label)})</b><p>${esc(tr.case)}</p></div><p class="p-lbl">طلبك الجاهز للنسخ${tr.prompt.includes("[") ? " — أكمل ما بين الأقواس" : ""}:</p><div class="p-prompt">${esc(tr.prompt)}</div><button class="m-btn alt" data-copy="t">نسخ الطلب</button>
+      if (s.team && g.team_answer && !mine) return `${sentCard("وصلت إجابة فريقك", `أرسلها ${g.team_answer.name} عن ${g.me.team?.name || "فريقك"}؛ لا حاجة لإرسال أخرى.`, "إجابة الفريق تحت")}<section class="p-card">${mod}<h2>${esc(s.title)}</h2><p class="p-lbl">إجابة الفريق:</p><div class="p-prompt">${esc(g.team_answer.text)}</div></section>`;
+      return `${mine ? sentCard(s.team && g.me.team ? "تم إرسال إجابة فريقك" : "تم إرسال نتيجتك", "وصلت إلى المدرب، وقد يعرضها على الشاشة.", "التمرين وطلبك تحت للرجوع إليهما") : ""}<section class="p-card">${mod}<h2>${esc(s.title)}</h2>${s.team && g.me.team && !mine ? `<p class="p-teamnote" style="--c:${esc(g.me.team.color)}">👥 إجابة واحدة عن <b>${esc(g.me.team.name)}</b>: يكفي أن يرسلها عضو واحد، ويراها بقية الفريق على جوالاتهم.</p>` : ""}${tr ? `<div class="p-mine" style="--c:${RD.roleOf(tr.id).color}"><b>${RD.roleOf(tr.id).icon} حالتك (${esc(RD.roleOf(tr.id).label)})</b><p>${esc(tr.case)}</p></div><p class="p-lbl">طلبك الجاهز للنسخ${tr.prompt.includes("[") ? " — أكمل ما بين الأقواس" : ""}:</p><div class="p-prompt">${esc(tr.prompt)}</div><button class="m-btn alt" data-copy="t">نسخ الطلب</button>
         <details class="p-other"><summary>طلبات الفئات الأخرى</summary>${Object.entries(s.tracks).filter(([id]) => id !== tr.id).map(([id, x]) => `<p><b>${RD.roleOf(id).icon} ${esc(RD.roleOf(id).label)}:</b> ${esc(x.case)}</p><div class="p-prompt">${esc(x.prompt)}</div><button class="m-btn alt" data-copy="o${id}">نسخ</button>`).join("")}</details>` : ""}<ol class="p-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts ? s.prompts.map((p, i) => `<div class="p-prompt"><b>${esc(p.h)}</b><br>${esc(p.t)}</div><button class="m-btn alt" data-copy="x${i}">نسخ</button>`).join("") : ""}
         ${s.case ? `<p class="p-case"><b>الحالة:</b> ${esc(s.case)}</p>` : ""}${s.lesson ? `<p class="p-lesson"><b>💡 الفكرة:</b> ${esc(s.lesson)}</p>` : ""}<p class="p-crit"><b>معيار النجاح:</b> ${esc(s.success)}</p>${s.rubric ? `<ul class="p-rub">${s.rubric.map((r) => `<li><span>${esc(r[0])}</span><b class="ltr">${r[1]}</b></li>`).join("")}</ul>` : ""}
         ${mine ? "" : open ? `${s.form ? `<div class="p-form">${s.form.map(([l, ph], i) => `<label class="p-ef ${(ef[i] || "").trim() ? "ok" : ""}"><b><span class="ltr">${i + 1}</span>${esc(l)}</b><textarea name="ef${i}" rows="2" maxlength="600" placeholder="${esc(ph)}">${esc(ef[i] || "")}</textarea></label>`).join("")}</div>` : `<textarea name="tx" rows="5" maxlength="1500" placeholder="اكتب نتيجتك أو الصق طلبك النهائي">${esc(text)}</textarea>`}<button class="m-btn" data-send="open" ${sending ? "disabled" : ""}>إرسال النتيجة</button>` : `<p class="p-soft">سيفتح المدرب الإرسال عند انتهاء التمرين.</p>`}</section>`;
@@ -4631,7 +4654,7 @@ async function Join(rawCode) {
       if (b.dataset.clear !== undefined) { sel = []; paint(); return; }
       if (b.dataset.ev) { ev[b.dataset.ev] = Number(b.dataset.v); vibrate(8); const y = window.scrollY; paint(); window.scrollTo(0, y); return; }
       if (b.dataset.rolechip !== undefined) { rolePick = true; kitOpen = false; paint(); window.scrollTo(0, 0); return; }
-      if (b.dataset.kitopen !== undefined) { kitOpen = !kitOpen; rolePick = false; vibrate(8); paint(); window.scrollTo(0, 0); return; }
+      if (b.dataset.kitopen !== undefined) { store.set("st-kit-seen", 1); kitOpen = !kitOpen; rolePick = false; vibrate(8); paint(); window.scrollTo(0, 0); return; }
       if (b.dataset.kitclose !== undefined) { kitOpen = false; paint(); window.scrollTo(0, 0); return; }
       if (b.dataset.rolecancel !== undefined) { rolePick = false; paint(); return; }
       if (b.dataset.role) { setRole(b.dataset.role); vibrate(15); paint(); return; }
