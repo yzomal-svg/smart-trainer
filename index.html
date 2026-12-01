@@ -1422,7 +1422,7 @@ body.rep{background:#0a1230}
 @keyframes mspin{to{transform:rotate(360deg)}}
 
 /* ═══════════ الإصدار الثامن ═══════════ */
-/* الصباح مقابل الآن: مهارةً مهارة */
+/* البداية مقابل الآن: مهارةً مهارة */
 .pp.skills{display:flex;flex-direction:column;gap:22px;align-items:stretch}
 .pps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;flex:1;align-items:end;min-height:520px}
 .ppk{display:flex;flex-direction:column;align-items:center;gap:12px;height:100%}
@@ -1981,7 +1981,7 @@ window.DECK.slides.push(
 { id: "beforeafter", type: "compare", mod: 7, kicker: "النتيجة", title: "قبل الدورة مقابل بعد الدورة", lead: "نقيس التحول في السلوك، لا عدد الشرائح.",
   a: { tag: "قبل", list: ["أسأل الأداة سؤالًا عامًا", "أقبل أول نتيجة", "أنسخ وألصق بين التطبيقات", "لا أعرف متى أتحقق"] },
   b: { tag: "بعد", list: ["أحدد المهمة والسياق", "أختار الأداة المناسبة", "أستخدم الملفات والمصادر", "أراجع المخرج وأكرر العملية"] },
-  notes: { time: "دقيقتان", next: "الآن الاختبار البعدي، ثم نقارن بنتائج الصباح." } },
+  notes: { time: "دقيقتان", next: "الآن الاختبار البعدي، ثم نقارن بنتائج البداية." } },
 
 { id: "post1", type: "quiz", mod: 7, phase: "post", qtype: "mcq", time: 40, title: "بعدي 1",
   q: "تريد رسالة لأولياء الأمور عن موعد اختبار. أي طلب سيعطي أفضل نتيجة؟",
@@ -2012,9 +2012,9 @@ window.DECK.slides.push(
 { id: "post5", type: "quiz", mod: 7, phase: "post", qtype: "tf", time: 25, title: "بعدي 5",
   q: "قبل رفع ملف فيه بيانات شخصية لأداة عامة، يجب إخفاء تلك البيانات أو استخدام بيانات تدريبية.", correct: true,
   explain: "الخصوصية من الأمور التي لا يجوز تفويضها للأداة.",
-  notes: { goal: "قياس بعدي: الخصوصية.", time: "نصف دقيقة", next: "لنرَ الفرق بين الصباح والآن." } },
+  notes: { goal: "قياس بعدي: الخصوصية.", time: "نصف دقيقة", next: "لنرَ الفرق بين البداية والآن." } },
 
-{ id: "prepost", type: "prepost", mod: 7, kicker: "القياس", title: "نتيجة القاعة: الصباح مقابل الآن",
+{ id: "prepost", type: "prepost", mod: 7, kicker: "القياس", title: "نتيجة القاعة: البداية مقابل الآن",
   notes: { goal: "إظهار أثر التدريب بالأرقام.", say: "هذه إجاباتكم أنتم: قبل وبعد.", manage: "تُحسب تلقائيًا من الأسئلة التي ضغطت فيها «تحقق». إن لم تُسجَّل بعض الأسئلة تظهر ملاحظة بذلك.", time: "دقيقتان" } },
 
 { id: "exit", type: "checklist", mod: 7, kicker: "اختبار الخروج", title: "هل أصبحت قادرًا على الإنجاز؟", lead: "لا يكفي أن تقول «فهمت». ضع علامة على ما أنجزته فعلًا اليوم.",
@@ -2254,7 +2254,7 @@ set("gpt-compare", {
   kicker: "العناصر الخمسة نفسها في ChatGPT", title: "المخرج لا يتحسّن بتغيير الأداة… بل بطريقة الطلب",
   b: { tag: "طلب محترف", quote: "أنت مشرف تربوي تكتب لزملائك. اكتب مقالًا من ٤٠٠ كلمة عن الذكاء الاصطناعي في التعليم لمعلمي المرحلة الثانوية، بلغة بسيطة، في ثلاثة أقسام: لماذا يهم، ثلاثة استخدامات عملية، وتحذير واحد. اختم بخطوة يبدأ بها المعلم غدًا." },
   elems: [["الدور", "من يكتب؟ يضبط المستوى والنبرة"], ["المهمة", "ماذا تريد بالضبط؟"], ["السياق", "لمن؟ ولماذا؟"], ["القيود", "الطول، اللغة، ما يُمنع"], ["شكل المخرج", "أقسام، جدول، خاتمة عملية"]],
-  notes: { goal: "تطبيق العناصر الخمسة نفسها في أداة ثانية.", say: "هذه هي العناصر الخمسة التي تعلمناها في الصباح؛ تعمل في كل أداة.", question: "أين الدور في الطلب المحترف؟ وأين القيود؟", time: "4 دقائق", next: "تحدٍّ سريع: ما العنصر الناقص؟" } });
+  notes: { goal: "تطبيق العناصر الخمسة نفسها في أداة ثانية.", say: "هذه هي العناصر الخمسة التي تعلمناها في الوحدة الأولى؛ تعمل في كل أداة.", question: "أين الدور في الطلب المحترف؟ وأين القيود؟", time: "4 دقائق", next: "تحدٍّ سريع: ما العنصر الناقص؟" } });
 
 set("q-gpt5", {
   qtype: "mcq", time: 30, title: "أكمل الطلب",
@@ -2583,13 +2583,13 @@ const seven = (v) => (typeof v === "string" ? v.replace(/العناصر الخم
 for (let i = 0; i < S.length; i++) if (!KEEP.has(S[i].id)) S[i] = seven(S[i]);
 
 /* ───────── الاختبار القبلي والبعدي: ستة أزواج متوازية ───────── */
-const PRE_NOTE = "لا تكشف الإجابة الآن: تُكشف مع نتائج البعدي في شريحة «الصباح مقابل الآن». افتح الإجابة، ثم أغلقها عند اكتمال الإجابات.";
+const PRE_NOTE = "لا تكشف الإجابة الآن: تُكشف مع نتائج البعدي في شريحة «البداية مقابل الآن». افتح الإجابة، ثم أغلقها عند اكتمال الإجابات.";
 const POST_NOTE = "افتح الإجابة، ثم أغلق واكشفها. كل سؤال هنا نظير سؤال قبلي يقيس المهارة نفسها في موقف مختلف.";
 const Q = (phase, n, skill, q, options, correct, explain, why) => ({
   id: `${phase}${n}`, type: "quiz", mod: phase === "pre" ? 0 : 7, phase, skill, qtype: "mcq", time: null,
   badge: `${phase === "pre" ? "قبلي" : "بعدي"} ${n}/6 • ${D.skills[skill - 1]}`, title: `${phase === "pre" ? "قبلي" : "بعدي"} ${n}`,
   q, options, correct, explain, why,
-  notes: { goal: `قياس ${phase === "pre" ? "قبلي" : "بعدي"}: ${D.skills[skill - 1]}.`, manage: phase === "pre" ? PRE_NOTE : POST_NOTE, answer: options[correct], time: "دقيقة", next: n < 6 ? "السؤال التالي." : phase === "pre" ? "الآن نعرض خارطة اليوم." : "نعرض «الصباح مقابل الآن» مهارةً مهارة." } });
+  notes: { goal: `قياس ${phase === "pre" ? "قبلي" : "بعدي"}: ${D.skills[skill - 1]}.`, manage: phase === "pre" ? PRE_NOTE : POST_NOTE, answer: options[correct], time: "دقيقة", next: n < 6 ? "السؤال التالي." : phase === "pre" ? "الآن نعرض خارطة اليوم." : "نعرض «البداية مقابل الآن» مهارةً مهارة." } });
 
 const PRE = [
   Q("pre", 1, 1, "كتب موظف: «لخّص المرفق في نقاط لمديري، دون أسماء». أي إضافة تحسّن المخرج أكثر؟",
@@ -2645,8 +2645,8 @@ const POST = [
 ];
 S.splice(at("pre1"), S.slice(at("pre1")).findIndex((s) => s.id === "pre5") + 1, ...PRE);
 S.splice(at("post1"), S.slice(at("post1")).findIndex((s) => s.id === "post5") + 1, ...POST);
-Object.assign(g("prepost"), { title: "الصباح مقابل الآن: مهارةً مهارة",
-  notes: { goal: "إظهار التقدم في كل مهارة، لا في المجموع فقط.", say: "كل عمود يقارن سؤال الصباح بنظيره الآن في المهارة نفسها.", how: "اقرأ المهارة الأقل تقدمًا بصوت عالٍ، واسأل: ما الذي جعلها أصعب؟", manage: "الآن فقط اشرح إجابات الصباح: كل سؤال قبلي له نظير بعدي كُشف قبل قليل.", time: "3 دقائق", next: "بطاقة الإنجاز." } });
+Object.assign(g("prepost"), { title: "البداية مقابل الآن: مهارةً مهارة",
+  notes: { goal: "إظهار التقدم في كل مهارة، لا في المجموع فقط.", say: "كل عمود يقارن سؤال البداية بنظيره الآن في المهارة نفسها.", how: "اقرأ المهارة الأقل تقدمًا بصوت عالٍ، واسأل: ما الذي جعلها أصعب؟", manage: "الآن فقط اشرح إجابات الاختبار القبلي: كل سؤال قبلي له نظير بعدي كُشف قبل قليل.", time: "3 دقائق", next: "بطاقة الإنجاز." } });
 
 /* ───────── العناصر السبعة: سؤال «أي العناصر غائب؟» يحل محل سؤال تذكر العناصر ───────── */
 const SEVEN = D.elems.map((e) => e[0]);
@@ -3045,9 +3045,9 @@ set("disc-redline", { title: "الخط الأحمر في جهتك", time: 3 });
 note("disc-redline", { manage: "سؤال مفتوح قصير للقاعة، لا نقاش فرق.", time: "3 دقائق", next: "الوحدة 7: المهمة الحقيقية." });
 
 /* ═══════════ الوحدة 7 والختام ═══════════ */
-set("sec-project", { mod: 7, num: "07", kicker: "الوحدة 7 — 45 دقيقة، منها 35 تطبيق", title: "المهمة<br>الحقيقية", sub: "اختر مهمتك من سحابة الصباح، وأنجزها بالمسار الكامل مختصرًا.",
+set("sec-project", { mod: 7, num: "07", kicker: "الوحدة 7 — 45 دقيقة، منها 35 تطبيق", title: "المهمة<br>الحقيقية", sub: "اختر مهمتك من سحابة الافتتاح، وأنجزها بالمسار الكامل مختصرًا.",
   objs: ["يختار الأداة بأربعة أسئلة عن القدرة", "يطبّق الخطوات التسع على جزء من مهمة حقيقية", "يقيّم مشروعه ببطاقة الإنجاز", "يقيس تقدمه ويخرج بخطة 30 يومًا"] });
-note("sec-project", { how: "اعرض سحابة الصباح من جديد: «اختر مهمتك من هنا».", time: "دقيقتان" });
+note("sec-project", { how: "اعرض سحابة الافتتاح من جديد: «اختر مهمتك من هنا».", time: "دقيقتان" });
 set("pipeline", { mod: 7, kicker: "الأداة تتغير… والطريقة تبقى", title: "أربعة أسئلة للأداة، وتسع خطوات للمهمة",
   lead: "مصادري فقط؟ ← دفتر • معلومة حديثة؟ ← بحث بروابط • ملف طويل أو جدول؟ ← أداة تقرأ الملف أو تحسب • عرض أو رسالة؟ ← أداة تكتب الهيكل",
   steps: [{ h: "مشكلة حقيقية" }, { h: "النتيجة ومعيارها" }, { h: "الأداة بالأسئلة الأربعة" }, { h: "مدخلات مسموحة" }, { h: "الأمر بالعناصر السبعة" }, { h: "المسودة الأولى" }, { h: "التحقق", hl: true }, { h: "التحسين" }, { h: "التسليم والتصريح" }] });
@@ -3059,7 +3059,7 @@ set("cap-2", { mod: 7, badge: "🧭 أي أداة أفتح الآن؟ 2/2" });
 note("cap-2", { next: "مهمتك الحقيقية الآن." });
 set("order-pipeline", { mod: 7 }); note("order-pipeline", { manage: "اختيارية: تخطَّها إن ضاق الوقت." });
 set("ex-final", { mod: 7, title: "مهمتك الحقيقية الآن", method: "فردي — جزء واحد من مهمة حقيقية", time: 30,
-  steps: ["اختر مهمتك من سحابة الصباح أو من عملك هذا الأسبوع.", "حدّد النتيجة ومعيار قبولها، واختر الأداة بالأسئلة الأربعة.", "طبّق الخطوات التسع على جزء واحد منها.", "أرسل المخرج، ثم املأ بطاقة الإنجاز."],
+  steps: ["اختر مهمتك من سحابة الافتتاح أو من عملك هذا الأسبوع.", "حدّد النتيجة ومعيار قبولها، واختر الأداة بالأسئلة الأربعة.", "طبّق الخطوات التسع على جزء واحد منها.", "أرسل المخرج، ثم املأ بطاقة الإنجاز."],
   success: "جزء منجز من مهمة حقيقية، مع تحقق موثّق وجولة تحسين.",
   model: "الطالب: خطة مشروع تخرج بمصادر متحقق منها. المعلم: اختبار وحدة بمستويات ومفتاح إجابة. الإداري: تقرير شهري من بيانات مُخفاة ينتهي بقرار مطلوب. والمشروع الكامل يُسلَّم في الأسبوع الرابع من خطة الثلاثين." });
 note("ex-final", { manage: "ساعد من اختار مهمة أكبر من الوقت على اختيار جزء منها.", time: "30 دقيقة", next: "بطاقة الإنجاز." });
@@ -3207,7 +3207,7 @@ function mockClaude() {
       <span class="am-nav">${ic("chat")}المحادثات</span><span class="am-nav${pin(1)}">${ic("folder")}المشاريع</span><span class="am-nav">${ic("grid")}Artifacts</span>
       <small>الأخيرة</small><span class="am-rec">تقرير الأنشطة الأسبوعي</span><span class="am-rec">حقيبة الدورة</span><span class="am-rec">خطة الفصل الثاني</span>
       <div class="am-user"><i>ي</i><span>ياسر<small>الخطة الاحترافية</small></span></div></aside>
-    <main class="am-main"><div class="am-greet"><span class="cl-mark"></span><b>مساء الخير، ياسر</b></div>
+    <main class="am-main"><div class="am-greet"><span class="cl-mark"></span><b>أهلًا، ياسر</b></div>
       <div class="am-comp"><p>كيف يمكنني مساعدتك اليوم؟</p>
         <div class="am-row"><span class="am-btn${pin(2)}">${ICO.plus}</span><span class="am-btn">${ICO.tune}</span><span class="am-sp"></span><span class="am-model${pin(3)}">Sonnet 5.5 ▾</span><span class="am-send">${ICO.up}</span></div></div>
       <div class="am-chips"><span>${ic("edit")}اكتب</span><span>${ic("book")}تعلّم</span><span>${ic("code")}برمج</span><span>${ic("bulb")}أفكار</span></div></main></div></div>`;
@@ -3972,14 +3972,14 @@ async function Display() {
       const pp = $("#pp"); if (!pp) return;
       const got = Object.fromEntries((r.skills || []).map((x) => [x.skill, x]));
       const sk = (r.skills || []).length ? (DECK.skills || []).map((_, i) => got[i + 1] || { skill: i + 1, pre_pct: null, post_pct: null }) : [];
-      /* مهارةً مهارة: عمودان لكل مهارة (الصباح • الآن)، والمجموع في الطرف */
+      /* مهارةً مهارة: عمودان لكل مهارة (البداية • الآن)، والمجموع في الطرف */
       if (sk.length) {
         const cell = (v) => (v === null || v === undefined ? "—" : `${v}%`);
         pp.className = "pp skills";
         pp.innerHTML = isolate(`<div class="pps">${sk.map((x) => { const g = x.pre_pct !== null && x.post_pct !== null ? x.post_pct - x.pre_pct : null;
           return `<div class="ppk"><div class="ppk-bars"><i class="pre" style="height:${x.pre_pct || 0}%"><b class="ltr">${cell(x.pre_pct)}</b></i><i class="post" style="height:${x.post_pct || 0}%"><b class="ltr">${cell(x.post_pct)}</b></i></div>
             <span class="ppk-n">${esc(DECK.skills[x.skill - 1])}</span><em class="ltr ${g === null ? "" : g > 0 ? "up" : g < 0 ? "down" : ""}">${g === null ? "" : (g > 0 ? "+" : "") + g}</em></div>`; }).join("")}</div>
-          <div class="ppleg"><span><i class="pre"></i>الصباح (${r.pre_n})</span><span><i class="post"></i>الآن (${r.post_n})</span><span class="tot">المجموع: <b class="ltr">${cell(r.pre_pct)}</b> ← <b class="ltr">${cell(r.post_pct)}</b></span></div>`);
+          <div class="ppleg"><span><i class="pre"></i>البداية (${r.pre_n})</span><span><i class="post"></i>الآن (${r.post_n})</span><span class="tot">المجموع: <b class="ltr">${cell(r.pre_pct)}</b> ← <b class="ltr">${cell(r.post_pct)}</b></span></div>`);
       } else pp.innerHTML = isolate(col(r.pre_pct, r.pre_n, "قبل التدريب", "pre") + col(r.post_pct, r.post_n, "بعد التدريب", "post"));
       if (r.post_pct !== null && r.pre_pct !== null && r.post_pct > r.pre_pct) { SFX.play("win"); confetti(); }
     } catch (e) { /* تبقى الرسالة */ }
@@ -4215,7 +4215,7 @@ async function Remote() {
         <div class="r-acts">${st === "showing" || st === "closed" ? `<button class="r-btn go" data-a="open">${st === "closed" ? "أعد الفتح" : "▶ افتح الإجابة"}</button><label class="r-sw"><input type="checkbox" id="lr" ${lr ? "checked" : ""}> النتائج مباشرة</label>` : ""}
         ${st === "open" ? `<button class="r-btn" data-a="close">⏹ أغلق وأظهر النتائج</button>` : ""}
         ${t.key && st !== "revealed" && st !== "showing" && it?.phase !== "pre" ? `<button class="r-btn mag" data-a="reveal">✓ اكشف الإجابة</button>` : ""}</div>
-        ${it?.phase === "pre" && st !== "showing" ? `<p class="r-pre">🔒 إجابات القبلي لا تُكشف الآن؛ تُشرح مع نتائج البعدي في «الصباح مقابل الآن».</p>` : ""}
+        ${it?.phase === "pre" && st !== "showing" ? `<p class="r-pre">🔒 إجابات القبلي لا تُكشف الآن؛ تُشرح مع نتائج البعدي في «البداية مقابل الآن».</p>` : ""}
         ${opts ? `<ul class="r-res">${opts.map((o, k) => { const c = t.results?.counts?.[RD.countKey(s, k)] || 0; return `<li class="${right.has(k) ? "ok" : ""}"><span>${KEYS[k]}. ${esc(o.length > 46 ? o.slice(0, 44) + "…" : o)}</span><b class="ltr">${c}</b></li>`; }).join("")}</ul>` : ""}
         ${t.key ? `<p class="r-key">✓ ${esc(describeKey(s))} ${t.correct !== null && t.results?.total ? `• صحيحة ${t.correct}/${t.results.total}` : ""}</p>` : ""}
         ${t.open_answers?.length ? `<details open><summary>إجابات المتدربين (${t.open_answers.length})</summary><ul class="r-open">${t.open_answers.map((a) => `<li><b>${esc(a.name)}:</b> ${esc(a.text)}</li>`).join("")}</ul></details>` : ""}
