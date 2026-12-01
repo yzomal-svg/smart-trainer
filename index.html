@@ -1532,6 +1532,11 @@ body.proj .p-main{display:grid;gap:12px}
 @keyframes psFade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.p-sent,.p-sent *,.sent-flash,.sent-flash *{animation-duration:.01ms!important;animation-delay:0s!important}.ps-k{stroke-dashoffset:0}.ps-wave,.ps-dots{display:none}}
 .p-kith{margin:14px 0 0;font-size:16px;color:#7c3aed}
+/* مسار التصميم المفتوح لكل الفئات */
+.ralso{margin-top:24px;display:flex;align-items:center;gap:20px;padding:18px 28px;border-radius:22px;background:linear-gradient(90deg,#fff1f6,#f5f0ff);border:2px dashed #e5488a;box-shadow:0 10px 28px -18px rgba(229,72,138,.55)}
+.ra-ic{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#fff;font-size:32px;flex:none;box-shadow:0 4px 14px -6px rgba(229,72,138,.5)}
+.ralso b{display:block;font-size:28px;color:#b0175e;font-family:var(--f-dis)}
+.ralso div span{font-size:23px;color:var(--ink)}
 </style>
 </head>
 <body class="m">
@@ -2822,9 +2827,10 @@ set("survey-detail", { kicker: "صورة القاعة", title: "الدورة م�
 note("survey-detail", { goal: "ربط اليوم باحتياج القاعة.", say: "هذه نتائجكم الآن: من في القاعة، وما الأدوات التي جرّبتموها، ومن أي جهاز تعملون.", manage: "من يعمل بالجوال فقط ولا حساب له: اطلب منه العمل مع زميل.", time: "دقيقتان", next: "سؤال افتتاحي." });
 set("cloud-open", { q: "ما المهمة التي تأخذ من وقتك كل أسبوع أكثر مما تستحق؟" });
 note("cloud-open", { goal: "جدول أعمال اليوم من مهام القاعة.", how: "كلمة أو كلمتان. اربط أكبر ثلاث كلمات بوحداتها.", manage: "احفظ السحابة: تعود إليها في الوحدة 7 لاختيار المهمة الحقيقية.", time: "3 دقائق", next: "المهارة واحدة… والتطبيق على مقاسك." });
-set("tracks", { kicker: "ثلاثة مسارات في قاعة واحدة", title: "المهارة واحدة… والتطبيق على مقاسك",
+set("tracks", { kicker: "ثلاثة مسارات… ومسار مفتوح للجميع", title: "المهارة واحدة… والتطبيق على مقاسك",
+  also: { icon: "🎨", h: "مهتم بالتصميم والإعلان ونشر المحتوى؟", t: "مسارك مفتوح أيًّا كانت فئتك: شريحة خاصة، وتمرين بديل، و8 أوامر جاهزة في حقيبتك 🎒" },
   banner: "<span>ثلاث قواعد تحكم اليوم:</span> المهمة قبل الأداة، ولا مخرج دون تحقق، <b>والمسؤولية لا تُفوَّض.</b>" });
-note("tracks", { say: "سواء كنت تذاكر أو تدرّس أو تدير: المهارة واحدة، والحالات والطلبات على جوالك على مقاس دورك.", time: "دقيقتان", next: "سبعة مخرجات تخرج بها اليوم." });
+note("tracks", { say: "سواء كنت تذاكر أو تدرّس أو تدير: المهارة واحدة، والحالات والطلبات على جوالك على مقاس دورك. ومن يهتم بالتصميم والإعلان فليبقَ في فئته: مسار التصميم مفتوح للجميع، وسيجده في الوحدة 5 وفي حقيبته.", question: "من يصمم إعلانات أو ينشر محتوى؟ ارفع يدك.", time: "دقيقتان", next: "سبعة مخرجات تخرج بها اليوم." });
 set("outputs", { kicker: "ما ستخرج به اليوم", title: "بنهاية اليوم ستعرف كيف…", cols: 4, numbered: true, lead: undefined,
   cards: WINS.map(([h, p], k) => ({ h, p, hl: k === 7 })), });
 note("outputs", { goal: "وعد اليوم بمخرجات ملموسة.", how: "إنجاز من كل وحدة يصنعه المتدرب بنفسه ويرسله إلى المنصة. والبند السادس للمهتمين بالتصميم وصناعة المحتوى.", say: "ومعكم أيضًا: حقيبة من 18 ملفًا، و32 أمرًا جاهزًا (8 لفئتكم و8 للتصميم والمحتوى)، وخطة 30 يومًا تحوّل اليوم إلى عادة.", say: "سنحكم على نجاح اليوم بما ترسلونه إلى المنصة، لا بما تسمعونه.", time: "دقيقتان", next: "قواعد اليوم." });
@@ -3266,7 +3272,7 @@ const LABVIS = {
 const PAL = ["#e0115f", "#2563eb", "#7c3aed", "#0d9488", "#ea580c", "#0891b2", "#16a34a"];
 const bx = (k) => ` data-b="${k}" style="--c:${PAL[k % PAL.length]}"`;
 const ring = '<i class="bxr" aria-hidden="true"></i>';
-const buildCount = (s) => (s.type === "steps" ? s.steps.length : s.type === "weeks" ? s.weeks.length : s.type === "cards" && !s.live ? s.cards.length : s.type === "examples" ? s.ex.length : s.type === "compare" ? 2 : s.type === "roles" ? s.cols.length : s.type === "labs" ? s.items.length : 0);
+const buildCount = (s) => (s.type === "steps" ? s.steps.length : s.type === "weeks" ? s.weeks.length : s.type === "cards" && !s.live ? s.cards.length : s.type === "examples" ? s.ex.length : s.type === "compare" ? 2 : s.type === "roles" ? s.cols.length + (s.also ? 1 : 0) : s.type === "labs" ? s.items.length : 0);
 const roleOf = (id) => (D.roles || []).find((r) => r.id === id) || { id, label: id, icon: "", color: "#0b1f4b" };
 const rbx = (k, r) => ` data-b="${k}" style="--c:${r.color}"`;
 
@@ -3303,7 +3309,7 @@ const R = {
       <div class="kpis">${s.kpis.map((k) => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>
       <span class="sm">نسبة المشاركة لكل فصل</span><div class="minibars">${s.bars.map((h, k) => `<div><i style="height:${h}%"></i><span>فصل ${k + 1}</span></div>`).join("")}</div>
       <p class="sm" style="margin-top:auto">أرقام المثال كما وردت في المادة الأصلية؛ أطوال الأعمدة توضيحية.</p></div></div></div>${banner(s)}`,
-  roles: (s) => `${head(s)}<div class="body"><div class="rcols">${s.cols.map((c, k) => { const r = roleOf(c.role); return `<div class="rcol bx"${rbx(k, r)}>${ring}<div class="rhead"><span class="ricon">${r.icon}</span><h3>${esc(c.h)}</h3></div><ul>${c.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`; }).join("")}</div></div>${banner(s)}`,
+  roles: (s) => `${head(s)}<div class="body"><div class="rcols">${s.cols.map((c, k) => { const r = roleOf(c.role); return `<div class="rcol bx"${rbx(k, r)}>${ring}<div class="rhead"><span class="ricon">${r.icon}</span><h3>${esc(c.h)}</h3></div><ul>${c.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`; }).join("")}</div>${s.also ? `<div class="ralso bx" data-b="${s.cols.length}"><span class="ra-ic">${s.also.icon}</span><div><b>${esc(s.also.h)}</b><span>${esc(s.also.t)}</span></div></div>` : ""}</div>${banner(s)}`,
   labs: (s) => `${head(s)}<div class="body"><div class="labs">${s.items.map((x, k) => `<div class="lab bx" data-b="${k}" style="--c:${x.glow};--g:${x.glow}">${ring}
       <div class="lab-chips"><span class="ltr">${esc(x.was)} →</span><span class="ltr">${esc(x.name)}</span></div>
       <div class="lab-vis v-${x.vis}">${LABVIS[x.vis] || ""}</div>
