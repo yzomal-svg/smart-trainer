@@ -1499,6 +1499,38 @@ body.proj .p-main{display:grid;gap:12px}
 .p-kitbtn{margin-inline-start:6px;border:1px solid var(--line);background:#fff;border-radius:999px;min-width:40px;min-height:34px;font-size:17px;cursor:pointer}
 .p-kitbtn.on{background:var(--navy);border-color:var(--navy)}
 .p-kitfiles{display:block;text-align:center;text-decoration:none}
+
+/* ═══════════ شاشة «تم الإرسال» على جوال المتدرب ═══════════ */
+.p-sent{min-height:min(62vh,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:34px 22px;border-radius:28px;
+  background:radial-gradient(120% 80% at 50% 0%,#ecfdf5 0%,#fff 62%);box-shadow:0 18px 40px -22px rgba(10,143,114,.45);border:1px solid #d1fae5;animation:psIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.p-sent+.p-card{margin-top:12px}
+.p-sent h2{margin:14px 0 0;font-family:var(--f-dis);font-size:27px;color:#065f46;animation:psUp .5s .55s both}
+.p-sent p{margin:0;font-size:17px;line-height:1.7;color:#334155;max-width:30ch;animation:psUp .5s .7s both}
+.p-sent small{margin-top:6px;font-size:14px;color:#0f766e;background:#f0fdfa;border-radius:999px;padding:6px 14px;animation:psUp .5s .85s both}
+.ps-mark{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.ps-mark svg,.sent-flash svg{width:100%;height:100%;overflow:visible}
+.ps-c{fill:#10b981;stroke:#10b981;stroke-width:4;transform-origin:center;animation:psPop .55s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 12px 22px rgba(16,185,129,.45))}
+.ps-k{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:psDraw .45s .38s ease-out forwards}
+.ps-wave{position:absolute;inset:0;border-radius:50%;border:3px solid #34d399;opacity:0;animation:psWave 2.4s .5s ease-out infinite}
+.ps-wave.w2{animation-delay:1.3s}
+.ps-dots{position:absolute;inset:0;pointer-events:none}
+.ps-dots b{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#10b981;opacity:0;animation:psDot .7s .45s ease-out forwards}
+.ps-dots b:nth-child(odd){background:#f59e0b;width:7px;height:7px}
+.ps-dots b:nth-child(1){--x:0;--y:-96px}.ps-dots b:nth-child(2){--x:68px;--y:-68px}.ps-dots b:nth-child(3){--x:96px;--y:0}.ps-dots b:nth-child(4){--x:68px;--y:68px}
+.ps-dots b:nth-child(5){--x:0;--y:96px}.ps-dots b:nth-child(6){--x:-68px;--y:68px}.ps-dots b:nth-child(7){--x:-96px;--y:0}.ps-dots b:nth-child(8){--x:-68px;--y:-68px}
+@keyframes psIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes psUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes psPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes psDraw{to{stroke-dashoffset:0}}
+@keyframes psWave{0%{transform:scale(.75);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+@keyframes psDot{0%{opacity:1;transform:translate(0,0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+/* تنبيه عابر في منتصف الشاشة */
+.sent-flash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(11,31,75,.18);backdrop-filter:blur(2px);animation:psFade .2s both;pointer-events:none}
+.sent-flash>div{display:grid;justify-items:center;gap:12px;background:#fff;border-radius:28px;padding:26px 34px;box-shadow:0 24px 60px -20px rgba(11,31,75,.5);animation:psIn .4s cubic-bezier(.2,.9,.3,1.2) both}
+.sent-flash svg{width:96px;height:96px}.sent-flash b{font-family:var(--f-dis);font-size:20px;color:#065f46}
+.sent-flash.out{animation:psFade .35s reverse both}
+@keyframes psFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.p-sent,.p-sent *,.sent-flash,.sent-flash *{animation-duration:.01ms!important;animation-delay:0s!important}.ps-k{stroke-dashoffset:0}.ps-wave,.ps-dots{display:none}}
 </style>
 </head>
 <body class="m">
@@ -3543,6 +3575,50 @@ new MutationObserver((ms) => { for (const m of ms) for (const x of m.addedNodes)
 const $ = (q, r = document) => r.querySelector(q);
 const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* تصفح خاص */ } } };
 const vibrate = (p) => { try { navigator.vibrate?.(p); } catch (e) { /* غير مدعوم */ } };
+/* الإحساس بالإرسال على جوال المتدرب: نغمة نجاح قصيرة + اهتزاز.
+   أندرويد: اهتزاز حقيقي. آيفون: لا يدعم المتصفح الاهتزاز، فنستخدم لمسة الاهتزاز الخفيفة لمفتاح التبديل (iOS 18 فأحدث). */
+const FEEL = (() => {
+  let ctx = null, sw = null;
+  const unlock = () => {
+    try {
+      if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* */ } ctx = new A(); }
+      if (ctx.state === "suspended") ctx.resume();
+    } catch (e) { /* الصوت غير متاح */ }
+  };
+  const tone = (f, at, dur, vol) => {
+    const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + 0.05);
+  };
+  const tick = () => {
+    if ("vibrate" in navigator) return;
+    try {
+      if (!sw) { sw = document.createElement("label"); sw.setAttribute("aria-hidden", "true"); sw.style.cssText = "position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"; sw.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.append(sw); }
+      sw.click();
+    } catch (e) { /* */ }
+  };
+  document.addEventListener("pointerdown", unlock, { passive: true });
+  return {
+    tap() { unlock(); vibrate(12); tick(); },
+    success() {
+      unlock();
+      try { if (ctx && ctx.state === "running") { tone(784, 0, 0.16, 0.16); tone(1047, 0.1, 0.18, 0.16); tone(1568, 0.2, 0.42, 0.12); } } catch (e) { /* */ }
+      vibrate([40, 50, 90]); tick(); setTimeout(tick, 140);
+    },
+  };
+})();
+/* شاشة «تم الإرسال»: علامة صح كبيرة في دائرة تُرسم أمام المتدرب، وتحتها الرسالة */
+const sentCard = (title, sub, hint) => `<section class="p-sent" role="status"><div class="ps-mark" aria-hidden="true"><i class="ps-wave"></i><i class="ps-wave w2"></i>
+  <svg viewBox="0 0 120 120"><circle class="ps-c" cx="60" cy="60" r="54"/><path class="ps-k" d="M36 62 L53 79 L86 44"/></svg><span class="ps-dots">${"<b></b>".repeat(8)}</span></div>
+  <h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}${hint ? `<small>${hint}</small>` : ""}</section>`;
+/* تنبيه عابر لما يبقى على الشاشة نفسها بعد الإرسال (المشاركات، تسليم المشروع) */
+function flashSent(text) {
+  document.querySelector(".sent-flash")?.remove();
+  const d = document.createElement("div"); d.className = "sent-flash"; d.setAttribute("role", "status");
+  d.innerHTML = `<div><svg viewBox="0 0 120 120"><circle class="ps-c" cx="60" cy="60" r="54"/><path class="ps-k" d="M36 62 L53 79 L86 44"/></svg><b>${esc(text)}</b></div>`;
+  document.body.append(d); setTimeout(() => d.classList.add("out"), 1300); setTimeout(() => d.remove(), 1700);
+}
 
 function msg(e) {
   const m = String(e?.message ?? e ?? "");
@@ -4239,7 +4315,7 @@ async function Join(rawCode) {
     if (id !== lastItem) { sel = []; text = ""; err = ""; lastItem = id; lastReveal = false; fresh = true; watchSince = Date.now(); vibrate(20); }
     if (g.reveal && !lastReveal) { lastReveal = true; if (g.my_answer?.is_correct === true) vibrate([60, 40, 60]); else if (g.my_answer?.is_correct === false) vibrate(250); }
   }
-  const send = async (fn) => { sending = true; err = ""; paint(); try { await fn(); vibrate(25); L.send("sync"); await L.refresh(); } catch (e) { err = msg(e); } sending = false; paint(); };
+  const send = async (fn, flash) => { sending = true; err = ""; paint(); try { await fn(); FEEL.success(); if (flash) flashSent(flash); L.send("sync"); await L.refresh(); } catch (e) { err = msg(e); vibrate([40, 40, 40]); } sending = false; paint(); };
 
   let lastKey = "";
   function paint() {
@@ -4289,7 +4365,7 @@ async function Join(rawCode) {
     const mine = g.my_answer, open = st === "open";
     if (s.type === "eval") return mine ? thanks() : evalCard(s, mod, open);
     if (s.type === "survey") {
-      if (mine) return `<section class="p-card center"><h2>شكرًا لك ✓</h2><p class="p-soft">وصلت إجاباتك. تظهر النتائج على الشاشة مجمّعة بلا أسماء.</p></section>`;
+      if (mine) return sentCard("تم الإرسال، شكرًا لك", "وصلت إجاباتك، وتظهر النتائج على الشاشة مجمّعة بلا أسماء.", "👀 تابع الشاشة الآن");
       if (!open) return `<section class="p-card">${mod}<h2>${esc(s.title)}</h2><p class="p-soft">سيفتح المدرب الاستبيان بعد لحظات.</p></section>`;
       const done = s.qs.every((q) => (q.multi ? (sv[q.id] || []).length : sv[q.id] !== undefined));
       return `<section class="p-card">${mod}<h2>${esc(s.title)}</h2><p class="p-soft">${esc(s.lead)}</p>
@@ -4304,15 +4380,20 @@ async function Join(rawCode) {
     if (s.type === "exercise" && s.builder) return builderCard(s, mod, mine, open);
     if (s.type === "exercise") {
       const tr = myTrack(s);
-      return `<section class="p-card">${mod}<h2>${esc(s.title)}</h2>${tr ? `<div class="p-mine" style="--c:${RD.roleOf(tr.id).color}"><b>${RD.roleOf(tr.id).icon} حالتك (${esc(RD.roleOf(tr.id).label)})</b><p>${esc(tr.case)}</p></div><p class="p-lbl">طلبك الجاهز للنسخ${tr.prompt.includes("[") ? " — أكمل ما بين الأقواس" : ""}:</p><div class="p-prompt">${esc(tr.prompt)}</div><button class="m-btn alt" data-copy="t">نسخ الطلب</button>
+      return `${mine ? sentCard("تم إرسال نتيجتك", "وصلت إلى المدرب، وقد يعرضها على الشاشة.", "التمرين وطلبك تحت للرجوع إليهما") : ""}<section class="p-card">${mod}<h2>${esc(s.title)}</h2>${tr ? `<div class="p-mine" style="--c:${RD.roleOf(tr.id).color}"><b>${RD.roleOf(tr.id).icon} حالتك (${esc(RD.roleOf(tr.id).label)})</b><p>${esc(tr.case)}</p></div><p class="p-lbl">طلبك الجاهز للنسخ${tr.prompt.includes("[") ? " — أكمل ما بين الأقواس" : ""}:</p><div class="p-prompt">${esc(tr.prompt)}</div><button class="m-btn alt" data-copy="t">نسخ الطلب</button>
         <details class="p-other"><summary>طلبات الفئات الأخرى</summary>${Object.entries(s.tracks).filter(([id]) => id !== tr.id).map(([id, x]) => `<p><b>${RD.roleOf(id).icon} ${esc(RD.roleOf(id).label)}:</b> ${esc(x.case)}</p><div class="p-prompt">${esc(x.prompt)}</div><button class="m-btn alt" data-copy="o${id}">نسخ</button>`).join("")}</details>` : ""}<ol class="p-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts ? s.prompts.map((p, i) => `<div class="p-prompt"><b>${esc(p.h)}</b><br>${esc(p.t)}</div><button class="m-btn alt" data-copy="x${i}">نسخ</button>`).join("") : ""}
         ${s.case ? `<p class="p-case"><b>الحالة:</b> ${esc(s.case)}</p>` : ""}<p class="p-crit"><b>معيار النجاح:</b> ${esc(s.success)}</p>${s.rubric ? `<ul class="p-rub">${s.rubric.map((r) => `<li><span>${esc(r[0])}</span><b class="ltr">${r[1]}</b></li>`).join("")}</ul>` : ""}
-        ${mine ? `<p class="p-ok">وصلت نتيجتك ✓</p>` : open ? `<textarea name="tx" rows="5" maxlength="1500" placeholder="اكتب نتيجتك أو الصق طلبك النهائي">${esc(text)}</textarea><button class="m-btn" data-send="open" ${sending ? "disabled" : ""}>إرسال النتيجة</button>` : `<p class="p-soft">سيفتح المدرب الإرسال عند انتهاء التمرين.</p>`}</section>`;
+        ${mine ? "" : open ? `<textarea name="tx" rows="5" maxlength="1500" placeholder="اكتب نتيجتك أو الصق طلبك النهائي">${esc(text)}</textarea><button class="m-btn" data-send="open" ${sending ? "disabled" : ""}>إرسال النتيجة</button>` : `<p class="p-soft">سيفتح المدرب الإرسال عند انتهاء التمرين.</p>`}</section>`;
     }
     const opts = RD.optionsOf(s), multi = (s.type === "quiz" && s.qtype === "multi") || s.type === "checklist";
     if (mine) {
       const revealed = !!g.reveal, ok = mine.is_correct;
-      return `<section class="p-card">${head}${!revealed || ok === null ? `<p class="p-ok big">وصلت إجابتك ✓</p><p class="p-soft">${revealed ? "" : "انتظر كشف الإجابة على الشاشة…"}</p>` : ok ? `<div class="p-res ok">🎉 إجابة صحيحة<br><b>+${mine.points || 0}</b> نقطة</div>` : `<div class="p-res no">إجابة غير صحيحة<br><small>الصحيحة: ${esc(describe(s, g.reveal.answer))}</small></div>`}
+      if (!revealed || ok === null) {
+        const keyed = ["quiz", "scenario", "order"].includes(s.type);
+        const wait = s.phase === "pre" ? "تُكشف الإجابات مع نتائج البعدي في نهاية اليوم." : keyed && !revealed ? "انتظر كشف الإجابة على الشاشة…" : "النتائج تظهر على الشاشة مجمّعة بلا أسماء.";
+        return sentCard("تم إرسال إجابتك", wait, `${mod.replace(/<[^>]+>/g, "")}`) + (revealed && g.reveal.explanation ? `<section class="p-card"><p class="p-exp">${esc(g.reveal.explanation)}</p></section>` : "");
+      }
+      return `<section class="p-card">${head}${ok ? `<div class="p-res ok">🎉 إجابة صحيحة<br><b>+${mine.points || 0}</b> نقطة</div>` : `<div class="p-res no">إجابة غير صحيحة<br><small>الصحيحة: ${esc(describe(s, g.reveal.answer))}</small></div>`}
         ${revealed && g.reveal.explanation ? `<p class="p-exp">${esc(g.reveal.explanation)}</p>` : ""}</section>`;
     }
     if (s.type === "order" && open) {
@@ -4435,12 +4516,12 @@ async function Join(rawCode) {
     const chips = (k, list) => `<div class="p-chips sm">${list.map((o, i) => `<button data-bc="${k}" data-i="${i}" class="${k === "cons" ? ((bd.consL || []).includes(o) ? "on" : "") : bd[k] === o ? "on" : ""}">${esc(o)}</button>`).join("")}</div>`;
     const F = [["role", "1. الدور", "من تريد أن تكون الأداة؟", B.role[rr]], ["task", "2. المهمة", "ماذا تريد بالضبط؟", B.task[rr]], ["ctx", "3. السياق", "لمن؟ ولماذا؟ ما المعلومات المهمة؟", null],
       ["src", "4. المدخلات", "من أين يأخذ المعلومة؟", B.src || null], ["cons", "5. القيود", "قيد إضافي (اختياري)", B.cons], ["fmt", "6. شكل المخرج", "جدول؟ نقاط؟ بريد؟", B.fmt], ["qual", "7. معيار الجودة", "متى تقول: ممتاز؟", B.qual || null]];
-    return `<section class="p-card">${mod}<h2>${esc(s.title)}</h2><p class="p-soft">اختر من الأزرار أو اكتب بنفسك — المعاينة تتحدث فورًا.</p>
+    return `${mine ? sentCard("تم إرسال توجيهك", "وصل إلى المدرب، وقد يعرضه على الشاشة.", "انسخه من تحت واحفظه في مكتبتك") : ""}<section class="p-card">${mod}<h2>${esc(s.title)}</h2><p class="p-soft">اختر من الأزرار أو اكتب بنفسك — المعاينة تتحدث فورًا.</p>
       <div class="p-meter"><i style="width:${meterPct(n)}%"></i><span><b class="ltr">${n}/7</b> عناصر</span></div>
       ${F.map(([k, l, ph, list]) => `<div class="p-bf ${(k === "cons" ? (bd.consL || []).length || (bd.cons || "").trim() : (bd[k] || "").trim()) ? "ok" : ""}"><label>${l}</label>${list ? chips(k, list) : ""}${k === "ctx" ? `<textarea name="b_ctx" rows="2" maxlength="400" placeholder="${ph}">${esc(bd.ctx || "")}</textarea>` : `<input name="b_${k}" maxlength="200" placeholder="${ph}" value="${esc(bd[k] || "")}">`}</div>`).join("")}
       <p class="p-lbl">توجيهك:</p><div class="p-prompt" id="bprev">${esc(compose()) || "…"}</div>
       <div class="p-row"><button class="m-btn alt" data-copy="b" ${n ? "" : "disabled"}>نسخ التوجيه</button>${mine ? "" : open ? `<button class="m-btn" data-send="build" ${n < 4 || sending ? "disabled" : ""}>أرسله للشاشة</button>` : ""}</div>
-      ${mine ? `<p class="p-ok">وصل توجيهك للمدرب ✓</p>` : open ? (n < 4 ? `<p class="p-soft">أكمل أربعة عناصر على الأقل لتفعيل الإرسال، والهدف 6 من 7.</p>` : n < 6 ? `<p class="p-soft">جاهز للإرسال، والأقوى أن تكمل 6 من 7.</p>` : "") : `<p class="p-soft">يفتح المدرب الإرسال بعد قليل؛ ابنِ طلبك وجرّبه الآن.</p>`}
+      ${mine ? "" : open ? (n < 4 ? `<p class="p-soft">أكمل أربعة عناصر على الأقل لتفعيل الإرسال، والهدف 6 من 7.</p>` : n < 6 ? `<p class="p-soft">جاهز للإرسال، والأقوى أن تكمل 6 من 7.</p>` : "") : `<p class="p-soft">يفتح المدرب الإرسال بعد قليل؛ ابنِ طلبك وجرّبه الآن.</p>`}
       <p class="p-crit"><b>معيار النجاح:</b> ${esc(s.success)}</p></section>`;
   }
   function describe(s, a) {
@@ -4504,6 +4585,7 @@ async function Join(rawCode) {
         return;
       }
       const k = b.dataset.send;
+      if (k) FEEL.tap();
       if (k === "answer") {
         const ans = s.type === "order" ? [...sel] : s.type === "quiz" && s.qtype === "tf" ? sel[0] === 0 : (s.type === "quiz" && s.qtype === "multi") || s.type === "checklist" ? [...sel].sort((a, c) => a - c) : sel[0];
         send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: ans }));
@@ -4511,7 +4593,7 @@ async function Join(rawCode) {
       } else if (k === "eval") { const ans = {}; evQs(s).forEach((q) => { ans[q.id] = ev[q.id]; }); if ((ev.wish || "").trim()) ans.wish = ev.wish.trim(); send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: ans }));
       } else if (k === "build") { const v = compose(); if (v) send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: v }));
       } else if (k === "open") { if (text.trim()) send(() => call("guest_submit", { p_token: token, p_item: it.id, p_answer: text.trim() }).then(() => { text = ""; })); }
-      else if (k === "contrib") { if (text.trim()) send(() => call("guest_contribute", { p_token: token, p_item: it.id, p_text: text.trim() }).then(() => { text = ""; })); }
+      else if (k === "contrib") { if (text.trim()) send(() => call("guest_contribute", { p_token: token, p_item: it.id, p_text: text.trim() }).then(() => { text = ""; }), "تم الإرسال"); }
       else if (k === "fb") send(() => call("guest_feedback", { p_token: token, p_rating: feedback, p_comment: text.trim() }));
     };
   }
@@ -4575,7 +4657,8 @@ async function Project(rawCode) {
     const u = url.trim();
     if (u && !/^https?:\/\/\S+$/i.test(u)) { err = "الرابط يجب أن يبدأ بـ https://"; paint(); return; }
     busy = true; err = ""; paint();
-    try { await call("guest_project_save", { p_token: token, p_evidence: evidence, p_url: u || null }); ok = "تم الحفظ ✓"; vibrate(25); await load(); }
+    FEEL.tap();
+    try { await call("guest_project_save", { p_token: token, p_evidence: evidence, p_url: u || null }); ok = "تم الحفظ ✓"; FEEL.success(); flashSent("تم حفظ مشروعك"); await load(); }
     catch (er) { err = msg(er); }
     busy = false; paint();
   };
