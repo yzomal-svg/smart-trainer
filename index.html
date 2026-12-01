@@ -1602,6 +1602,29 @@ body.proj .p-main{display:grid;gap:12px}
 .card .who{margin-top:auto;padding-top:10px;border-top:1px dashed color-mix(in srgb,currentColor 22%,transparent);font-size:.78em;font-weight:600;color:var(--navy)}
 .card.hl .who{color:#fff}
 .slide .card .who::before{content:"لمن: ";opacity:.7}
+/* خطوات كثيرة: صفّان بدل صف مزدحم */
+.steps.wrap{row-gap:30px}
+.steps.wrap .step.brk::after{display:none}
+.steps.wrap .step{padding:24px 22px}
+.steps.wrap .step h3{font-size:31px}.steps.wrap .step p{font-size:23px}
+/* خيارات الأسئلة: حضور أوضح على الشاشة */
+.opts.live .opt{padding:24px 30px;font-size:34px}
+.opts.live .opt .k{width:60px;height:60px}
+/* ═══════ لوحة المدرب: وضوح أثناء الإلقاء ═══════ */
+.r-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 4px}
+.r-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e5005a,#7c3aed)}
+.r-upnext{margin:-4px 2px 10px;font-size:13.5px;color:#9fb0d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-upnext b{color:#dfe7fb;font-weight:600}
+.r-jumpbtn{padding:10px 14px!important}
+.r-jumpbtn small{display:none}
+.r-notes summary{display:flex;align-items:center;gap:10px}
+.r-time{margin-inline-start:auto;background:rgba(255,200,80,.16);color:#ffd37a;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.r-notes dt{margin-top:12px}
+.r-notes dd{font-size:15.5px;line-height:1.7}
+details.r-set>summary{cursor:pointer;font-weight:700;color:#dfe7fb;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.r-set>summary::after{content:"▾";opacity:.6}
+details.r-set[open]>summary::after{content:"▴"}
+details.r-set[open]>summary{margin-bottom:12px}
 </style>
 </head>
 <body class="m">
@@ -3051,7 +3074,7 @@ const lmap = N({ id: "labs-map", type: "cards", mod: 4, kicker: "خريطة ال
     { h: "🎵 Flow Music", p: "مقطع صوتي أو لحن قصير من وصف؛ المجاني لغير التجاري.", who: "🎨 صانع محتوى" },
     { h: "🛠️ AI Studio", p: "لمن يريد بناء تطبيق بنماذج Gemini؛ أقرب إلى المطوّرين.", who: "💻 مهتم بالتقنية" }],
   banner: "<span>قبل أي تجربة:</span> افتح labs.google بحساب Google، وتأكد أن الأداة متاحة في بلدك ولعمرك. <b>لا ترفع إليها ملفًا فيه أسماء أو بيانات عمل سرية.</b>",
-  notes: { goal: "خريطة سريعة: أداة لكل حاجة، ولمن تفيد.", say: "لا نحفظ الأسماء؛ نحفظ الحاجة: أسأل ملفاتي، أفهم فصلًا، أبني أداة صغيرة، أصمم، أصنع مقطعًا.", how: "اقرأ سطر «لمن» في كل بطاقة، واسأل: من في القاعة يحتاج هذه؟", manage: "الإتاحة تتغير؛ راجع labs.google قبل الدورة. صفحات المساعدة تذكر أن Flow وPomelli متاحتان في السعودية، وFlow يدعم العربية ويشترط 18 سنة. Whisk وMixboard لم تعودا متاحتين.", time: "5 دقائق", next: "لكل دور أداتان." } });
+  notes: { goal: "خريطة سريعة: أداة لكل حاجة، ولمن تفيد.", say: "لا نحفظ الأسماء؛ نحفظ الحاجة: أسأل ملفاتي، أفهم فصلًا، أبني أداة صغيرة، أصمم، أصنع مقطعًا.", how: "اقرأ سطر «لمن» في كل بطاقة، واسأل: من في القاعة يحتاج هذه؟", manage: "الإتاحة تتغير؛ راجع labs.google قبل الدورة. صفحات المساعدة تذكر أن Flow وPomelli متاحتان في السعودية، وFlow يدعم العربية ويشترط 18 سنة. Whisk وMixboard لم تعودا متاحتين.", time: "5 دقائق", next: "ارفع مصادرك… واسأله عنها وحدها." } });
 const lroles = N({ id: "labs-roles", type: "cards", mod: 4, kicker: "من يستفيد؟", title: "لكل دور أداتان تبدأ بهما", cols: 4,
   cards: [{ h: "🎓 الطالب", p: "Gemini Notebook: ارفع محاضرات المقرر، واطلب ملخصًا صوتيًا وأسئلة مراجعة.", ex: "Learn Your Way: افهم فصلًا صعبًا بمستواك." },
     { h: "📘 المعلم", p: "Gemini Notebook: من وثيقة المنهج إلى أسئلة قصيرة مع موضع كل إجابة.", ex: "Opal: تطبيق صغير يولّد أسئلة مراجعة لطلابك." },
@@ -3064,10 +3087,11 @@ const shelf = N({ id: "shelf", type: "cards", mod: 4, kicker: "داخل Gemini N
   cards: [{ h: "ترفع مصادرك", p: "لائحة، أو محاضرات، أو دليل." }, { h: "يجيب منها ويحيل إلى الموضع", p: "يقلّل الاختلاق، ولا يلغيه.", hl: true }, { h: "اختبره بسؤال من خارجها", p: "الرد الصحيح: المعلومة غير موجودة في المصادر." }],
   banner: "<span>القاعدة:</span> الإحالة شيء <b>تفتحه وتتأكد منه</b>، لا علامة صحة.",
   notes: { goal: "كيف يعمل Gemini Notebook، وكيف تختبره.", how: "عرض حي بدفتر جاهز في Gemini Notebook: سؤال من داخل المصادر، وسؤال من خارجها.", time: "3 دقائق", next: "ماذا تضع في Gemini Notebook؟" } });
-const nbook = N({ id: "notebook-what", type: "cards", mod: 4, kicker: "مصادر منشورة أو من الحقيبة فقط", title: "ماذا تضع في Gemini Notebook؟", cols: 3,
+const nbook = N({ id: "notebook-what", type: "cards", mod: 4, kicker: "داخل Gemini Notebook", title: "ارفع مصادرك… واسأله عنها وحدها", lead: "يجيب من ملفاتك ويحيل إلى موضع كل إجابة. من مصادر منشورة أو من الحقيبة فقط:", cols: 3,
   cards: [{ h: "🎓 الطالب", p: "ثلاث محاضرات من مقرر واحد", ex: "«ما أهم 8 مفاهيم للاختبار، وفي أي محاضرة ورد كل منها؟»" }, { h: "📘 المعلم", p: "وثيقة المنهج، ودليل وزارة التعليم لاستخدام الذكاء الاصطناعي التوليدي", ex: "«ما الذي يقوله الدليل عن استخدام الطلاب لهذه الأدوات؟»" },
     { h: "💼 الإداري", p: "لائحة منشورة، وسياسة داخلية غير سرية", ex: "«ما شروط [الإجراء]؟ اذكر المادة وموضعها»" }],
-  notes: { goal: "مصادر مناسبة لكل فئة.", manage: "الملخص الصوتي وبطاقات المراجعة لها حدود يومية في الخطة المجانية (بطاقة الوصول المجاني في الحقيبة).", time: "3 دقائق", next: "سؤال تطبيقي: من مصادرك فقط." } });
+  banner: "<span>اختبره:</span> اسأله سؤالًا من خارج مصادرك؛ الرد الصحيح «غير موجود». <b>والإحالة شيء تفتحه وتتأكد منه، لا علامة صحة.</b>",
+  notes: { goal: "كيف يعمل Gemini Notebook، وماذا يضع فيه كل دور.", how: "عرض حي بدفتر جاهز: سؤال من داخل المصادر، ثم سؤال من خارجها، وافتح إحالة واحدة أمامهم.", manage: "الملخص الصوتي وبطاقات المراجعة لها حدود يومية في الخطة المجانية (بطاقة الوصول المجاني في الحقيبة).", time: "5 دقائق", next: "سؤال تطبيقي: من مصادرك فقط." } });
 note("q-sources", { next: "سؤال: أي أداة تبدأ بها؟" });
 const qtool = N({ id: "q-labtool", type: "quiz", mod: 4, qtype: "mcq", time: 30, title: "سؤال تطبيقي: أي أداة من المختبر؟",
   q: "تريد سلسلة منشورات لحساب مدرستك أو جهتك، بألوانها وخطوطها نفسها. بأي أداة تبدأ؟",
@@ -3076,7 +3100,7 @@ const qtool = N({ id: "q-labtool", type: "quiz", mod: 4, qtype: "mcq", time: 30,
   explain: "Pomelli: يقرأ موقع الجهة ويصنع منشورات وإعلانات بألوانها وخطوطها.",
   notes: { goal: "اختيار الأداة بالحاجة لا بالاسم.", answer: "Pomelli.", time: "دقيقة", next: "تمرين: جولة في المختبر." } });
 set("ex-gemini", { title: "تمرين: جولة في المختبر", method: "فردي — أداة واحدة من المختبر", time: 25,
-  steps: ["افتح labs.google، واختر أداة واحدة من بطاقة دورك.", "نفّذ بها مهمة صغيرة من عملك، بملف من الحقيبة أو منشور للعموم.", "افحص المخرج: ما الذي أعجبك؟ وما الذي ينقصه؟", "املأ الخانات الثلاث على جوالك وأرسلها."],
+  steps: ["افتح labs.google، واختر أداة واحدة من خريطة المختبر تناسب دورك.", "نفّذ بها مهمة صغيرة من عملك، بملف من الحقيبة أو منشور للعموم.", "افحص المخرج: ما الذي أعجبك؟ وما الذي ينقصه؟", "املأ الخانات الثلاث على جوالك وأرسلها."],
   lesson: "ليس الهدف أن تتقن الأداة اليوم؛ الهدف أن تعرف: هل تستحق مكانًا في عملك؟",
   form: [["أي أداة جرّبت؟ ولأي مهمة؟", "مثال: Gemini Notebook لمراجعة ثلاث محاضرات"], ["ماذا صنعت بها؟", "مثال: ملخص صوتي 6 دقائق و10 أسئلة مراجعة"], ["هل ستستخدمها في عملك؟ ولماذا؟", "مثال: نعم للمراجعة الأسبوعية، لكن أتحقق من الإحالات"]],
   goal: "تجربة أداة واحدة من المختبر، والحكم على فائدتها لعمل المتدرب.",
@@ -3089,6 +3113,11 @@ set("ex-gemini", { title: "تمرين: جولة في المختبر", method: "�
     admin: { case: "Gemini Notebook بلائحة منشورة، أو Opal لأداة محاضر الاجتماعات.", prompt: "من هذه اللائحة فقط: ما شروط [الإجراء]؟ اذكر المادة وموضعها، واكتب (غير موجود) إن لم تجد." } },
   promptsNote: ["🎨 للمهتمين بالتصميم", "Pomelli أو Flow: منشور أو مقطع قصير لإعلان فعالية في جهتك."] });
 note("ex-gemini", { goal: "جولة عملية في المختبر.", manage: "بعد الإغلاق اعرض ثلاث إجابات من ثلاث أدوات مختلفة، واسأل: من سيستخدم أداته الأسبوع القادم؟ ولماذا؟", answer: "أداة + مهمة + مخرج + حكم بسبب.", time: "25 دقيقة", next: "الوحدة 5: Copilot في Office." });
+
+set("q-change", { q: "عدد المتدربين كان 50 وصار 60. ما نسبة الزيادة؟", options: ["زيادة 10%", "زيادة 20%", "زيادة 16.7%", "نقص 20%"], correct: 1,
+  why: ["خلط الفرق بالنسبة: 60 − 50 = 10 أشخاص.", "(60 − 50) ÷ 50 = 20%.", "قسمة على 60 بدل 50.", "الاتجاه خاطئ: العدد زاد."],
+  explain: "(60 − 50) ÷ 50 = 20%. القسمة دائمًا على القيمة القديمة، والفرق وحده ليس نسبة." });
+note("q-change", { answer: "زيادة 20%", next: "البحث الموثّق: أربع قواعد لكل باحث." });
 
 /* ═══════════ الوحدة 5 ═══════════ */
 set("sec-copilot", { num: "05", kicker: "الوحدة 5 — Word وExcel وPowerPoint وOutlook", title: "Copilot<br>في Office", sub: "مساعد داخل البرامج التي تعمل عليها كل يوم: من تقرير الوحدة 2 إلى عرض وبريد جاهزين.",
@@ -3140,7 +3169,7 @@ const designPost = N({ id: "design-post", type: "steps", mod: 4, kicker: "للم
     { h: "أضف النص بنفسك", p: "في أداة تصميم مثل Canva: أدوات الصور تخطئ غالبًا في الحروف العربية", hl: true }, { h: "راجع قبل النشر", p: "الحقوق، والأشخاص، والمقاس، والرسالة في 3 ثوانٍ" }],
   prompt: DK[1][1], promptLabel: "أمر صورة الإعلان (ومعه 7 أوامر أخرى للتصميم في حقيبتك 🎒)",
   notes: { goal: "تطبيق الدرس نفسه على التصميم والإعلان ونشر المحتوى.", say: "التصميم أمر مثل غيره: الرسالة قبل الصورة، والنص العربي تضيفه أنت لأن أدوات الصور تخطئ فيه غالبًا.",
-    how: "عرض حي: ولّد صورة إعلان بلا نص، ثم أضف العنوان في أداة تصميم أمامهم.", manage: "أدوات توليد الصور في الخطط المجانية لها حدود يومية: ChatGPT وGemini وتطبيق Copilot. والأوامر الثمانية للتصميم على جوال كل متدرب في زر 🎒.", time: "4 دقائق", next: "سؤال: هل كل أداة في المختبر تصلح أداة عمل أساسية؟" } });
+    how: "عرض حي: ولّد صورة إعلان بلا نص، ثم أضف العنوان في أداة تصميم أمامهم.", manage: "أدوات توليد الصور في الخطط المجانية لها حدود يومية: ChatGPT وGemini وتطبيق Copilot. والأوامر الثمانية للتصميم على جوال كل متدرب في زر 🎒.", time: "4 دقائق", next: "سؤال: أي أداة من المختبر؟" } });
 set("copilot-word", { kicker: "عرض المدرب", title: "Copilot داخل Word: أين الزر؟ وماذا تطلب؟", lead: "مكان الزر، ومنطقة الطلب، والمخرج الذي يعود إلى المستند." });
 note("copilot-word", { manage: "اعرضه من حسابك إن كان Copilot ظاهرًا في Word؛ وإلا فاضغط البنود على المحاكاة. الدليل التفصيلي في الحقيبة.", time: "3 دقائق", next: "Copilot داخل Excel: اسأل جدولك." });
 set("copilot-excel", { mod: 5, kicker: "عرض المدرب", title: "Copilot داخل Excel: اسأل جدولك", lead: "جدول مرتب، وسؤال واضح، ورسم يجيب عن السؤال." });
@@ -3243,19 +3272,25 @@ const TM = { "ex-claude": "40 دقيقة", "ex-gpt": "40 دقيقة (20 + 20)", 
 for (const [id, v] of Object.entries(NX)) note(id, { next: v });
 for (const [id, v] of Object.entries(TM)) note(id, { time: v });
 
+/* انتقالات بعد المراجعة الشاملة (تُطبَّق أخيرًا) */
+const NX2 = { tracks: "ثمانية أشياء ستعرفها بنهاية اليوم.", "disc-trust": "كلّفه كما تكلّف موظفًا جديدًا.", "q-elements": "تمرين: اكتشف الخطأ.",
+  "claude-flow": "قبل أن ترسل التقرير: خمسة بنود.", "chart-answer": "سؤال: نسبة التغير.", "q-change": "البحث الموثّق: أربع قواعد لكل باحث.",
+  "scen-ref": "تمرين: جدول ومعلومة موثّقة.", "labs-map": "ارفع مصادرك… واسأله عنها وحدها.", "q-sources": "الصورة والملكية الفكرية.",
+  "design-post": "سؤال: أي أداة من المختبر؟", traffic: "ماذا تقول الجهات الرسمية؟", "sa-refs": "قواعد على مقاس دورك.", plan30: "الاختبار البعدي: ستة مواقف." };
+
 /* ═══════════ الترتيب المعتمد ═══════════ */
 const NEW = { "copilot-roles": croles, "gem-vs-nb": gvn, "labs-map": lmap, "labs-roles": lroles, "q-labtool": qtool, "research-connect": rconnect, "research-libs": rlibs, seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook,
   "copilot-free": free, "deck-structure": struct, "image-ip": image, "design-post": designPost, "sec-safe": secSafe };
 const ORDER = [
   // الافتتاح
   [0, "cover", "intake", "survey-detail", "cloud-open", "tracks", "outputs", "rules", "pre1", "pre2", "pre3", "pre4", "pre5", "pre6"],
-  [1, "sec-base", "facts", "disc-trust", "q-context", "seven", "prompt-compare", "levels", "q-elements", "mistakes", "q-spot", "diagnose", "ex-warm", "ex-improve", "challenge-90"],
-  [2, "sec-claude", "claude-ui", "why-understand", "claude-flow", "order-claude", "quality-card", "projects", "q-skill", "artifact-screen", "hunt", "ex-claude"],
-  [3, "sec-gpt", "gpt-ui", "ask-question", "chart-answer", "q-gpt5", "search-rules", "research-connect", "research-libs", "order-verify", "scen-ref", "q-change", "ex-gpt"],
-  [4, "sec-gemini", "labs", "gem-vs-nb", "labs-map", "labs-roles", "image-ip", "design-post", "q-labs", "shelf", "notebook-what", "q-sources", "q-labtool", "ex-gemini"],
-  [5, "sec-copilot", "copilot-free", "copilot-apps", "copilot-roles", "copilot-word", "copilot-excel", "deck-structure", "q-title", "scen-email", "ex-copilot"],
-  [6, "sec-safe", "traffic", "sa-refs", "governance", "roles-rules", "privacy-set", "masking", "scen-integrity", "scen-privacy", "disc-redline"],
-  [7, "sec-project", "pipeline", "cap-1", "cap-2", "order-pipeline", "ex-final", "achieve", "stance-sign", "disc-barrier", "plan30", "beforeafter",
+  [1, "sec-base", "facts", "disc-trust", "seven", "prompt-compare", "levels", "q-elements", "q-spot", "diagnose", "ex-warm", "ex-improve", "challenge-90"],
+  [2, "sec-claude", "claude-ui", "why-understand", "claude-flow", "quality-card", "projects", "q-skill", "artifact-screen", "hunt", "ex-claude"],
+  [3, "sec-gpt", "gpt-ui", "ask-question", "chart-answer", "q-change", "search-rules", "research-connect", "research-libs", "order-verify", "scen-ref", "ex-gpt"],
+  [4, "sec-gemini", "labs", "gem-vs-nb", "labs-map", "notebook-what", "q-sources", "image-ip", "design-post", "q-labtool", "ex-gemini"],
+  [5, "sec-copilot", "copilot-free", "copilot-apps", "copilot-word", "copilot-excel", "deck-structure", "q-title", "scen-email", "ex-copilot"],
+  [6, "sec-safe", "traffic", "sa-refs", "roles-rules", "privacy-set", "masking", "scen-integrity", "scen-privacy", "disc-redline"],
+  [7, "sec-project", "pipeline", "cap-1", "cap-2", "order-pipeline", "ex-final", "achieve", "stance-sign", "disc-barrier", "plan30",
     "post1", "post2", "post3", "post4", "post5", "post6", "prepost", "exit", "teams-board", "cloud-close", "closing", "eval"],
 ];
 const OPTIONAL = new Set(["challenge-90", "order-pipeline", "stance-sign", "disc-barrier", "teams-board", "cloud-close"]);
@@ -3269,6 +3304,7 @@ for (const [mod, ...ids] of ORDER) for (const id of ids) {
 const dup = out.map((s) => s.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (dup.length) throw new Error("deck-outline: مكرر " + dup.join(","));
 S.splice(0, S.length, ...out);
+for (const [id, v] of Object.entries(NX2)) { const s = S.find((x) => x.id === id); if (s) s.notes = { ...(s.notes || {}), next: v }; }
 })();
 </script>
 <script>/* عارض الشرائح لشاشة العرض: الشرائح الثابتة + طبقة الأنشطة الحية. */
@@ -3439,8 +3475,8 @@ const R = {
     ${s.pills ? `<p style="margin:10px 0 0;font-size:26px;color:var(--soft)">${esc(s.pillsTitle)}</p><div class="split">${s.pills.map((p) => `<div class="pill">${esc(p)}</div>`).join("")}</div>` : ""}</div>${banner(s)}`,
   cards: (s) => `${head(s)}<div class="body"><div class="cards c${s.cols || 3} ${s.cards.some((c) => c.ex) ? "dense" : ""}">${s.cards.map((c, k) => `<div class="card bx ${c.hl ? "hl" : ""}"${bx(k)}>${ring}
       ${c.icon ? `<div class="ic">${icon(c.icon)}</div>` : s.numbered ? `<div class="num ltr">${k + 1}</div>` : ""}<h3>${esc(c.h)}</h3>${c.p ? `<p>${esc(c.p)}</p>` : ""}${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ""}${c.link ? `<div class="ex lnk">${esc(c.link)}</div>` : ""}${c.who ? `<div class="who">${esc(c.who)}</div>` : ""}</div>`).join("")}</div></div>${banner(s)}`,
-  steps: (s) => `${head(s)}<div class="body"><div class="steps ${s.steps.length > 4 ? "many" : ""}" style="grid-template-columns:repeat(${s.steps.length},minmax(0,1fr))">${s.steps.map((x, k) => `<div class="step bx ${x.hl ? "done" : ""}"${bx(k)}>${ring}<span class="n ltr">${String(k + 1).padStart(2, "0")}</span><h3>${esc(x.h)}</h3>${x.p ? `<p>${esc(x.p)}</p>` : ""}</div>`).join("")}</div>
-    ${s.prompt ? promptBox(s.prompt, s.promptLabel) : ""}</div>${banner(s)}`,
+  steps: (s) => { const n = s.steps.length, cols = n > 6 ? Math.ceil(n / 2) : n; return `${head(s)}<div class="body"><div class="steps ${n > 4 ? "many" : ""} ${n > 6 ? "wrap" : ""}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${s.steps.map((x, k) => `<div class="step bx ${x.hl ? "done" : ""} ${n > 6 && k === cols - 1 ? "brk" : ""}"${bx(k)}>${ring}<span class="n ltr">${String(k + 1).padStart(2, "0")}</span><h3>${esc(x.h)}</h3>${x.p ? `<p>${esc(x.p)}</p>` : ""}</div>`).join("")}</div>
+    ${s.prompt ? promptBox(s.prompt, s.promptLabel) : ""}</div>${banner(s)}`; },
   compare: (s) => `${head(s)}<div class="body"><div class="compare">${[s.a, s.b].map((x, k) => `<div class="side bx ${k ? "strong" : "weak"}"${bx(k)}>${ring}<span class="tag">${esc(x.tag)}</span>
       ${x.quote ? `<div class="quote">${esc(x.quote)}</div>` : ""}${x.list ? `<ul>${x.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}${x.note ? `<p style="margin:0;font-size:25px;color:var(--soft)">${esc(x.note)}</p>` : ""}</div>`).join("")}</div>
     ${s.elems ? `<div class="elems" style="margin-top:26px">${s.elems.map((e) => `<div class="elem"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join("")}</div>` : ""}</div>${banner(s)}`,
@@ -3737,7 +3773,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v12";
+const MARK = "deck:ai-zero-to-done:v13";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
@@ -4320,7 +4356,7 @@ async function Remote() {
   document.body.className = "m remote";
   await gate("جهاز المدرب");
   const sid = await pickSession("جهاز المدرب", "st-remote-sid");
-  let t = null, busy = false, err = "", notesOpen = true, confirmEnd = false, confirmTeams = false, teamN = 0, liveRes = null, view = "main", report = null;
+  let t = null, busy = false, err = "", notesOpen = true, setOpen = false, confirmEnd = false, confirmTeams = false, teamN = 0, liveRes = null, view = "main", report = null;
   const builds = {};
   const L = live(() => call("trainer_state", { p_session: sid }), {
     interval: 3500, channelOf: () => chan(sid), onData: (d) => { t = d; paint(); }, onError: (e) => { err = msg(e); paint(); },
@@ -4395,11 +4431,11 @@ async function Remote() {
     const right = s ? RD.rightKeys(s) : new Set();
     app.innerHTML = isolate(`<header class="r-top"><div><span class="r-code ltr">${esc(S.join_code)}</span><span class="r-dot ${L.status.connected ? "on" : ""}"></span></div><div class="r-ppl">👥 <b class="ltr">${online}</b>/<span class="ltr">${t.participants.length}</span></div></header>
       ${err ? `<p class="m-err">${esc(err)}</p>` : ""}${trackChips()}
-      <section class="r-now"><p class="r-mod">${esc(s ? RD.mods[s.mod] : "لم يبدأ العرض")}</p><h2>${esc(s ? plain(s.title || s.q) : "المتدربون في غرفة الانتظار")}</h2>
+      <section class="r-now"><p class="r-mod">${esc(s ? RD.mods[s.mod] : "لم يبدأ العرض")}</p><h2>${esc(s ? plain(s.title || s.q) : "المتدربون في غرفة الانتظار")}</h2>${idx >= 0 ? `<div class="r-prog" aria-hidden="true"><i style="width:${Math.round(((idx + 1) / items.length) * 100)}%"></i></div>` : ""}
         <div class="r-jumprow"><button class="r-jumpbtn" data-a="nav">🧭 انتقل مباشرة<small>الوحدات • التقييم • أي شريحة</small></button><p class="r-pos ltr">${idx >= 0 ? `${idx + 1} / ${items.length}` : `${items.length}`}</p></div>
         <select id="jump" aria-label="انتقل إلى شريحة">${items.map((x, i) => `<option value="${x.id}" ${x.id === S.current_item_id ? "selected" : ""}>${i + 1}. ${esc(x.title.slice(0, 60))}</option>`).join("")}</select></section>
       ${(() => { const bn = s ? RD.buildCount(s) : 0, bc = s ? builds[s.id] || 0 : 0, more = bn && bc < bn;
-        return `<div class="r-nav"><button class="r-big alt" data-a="prev" ${(idx <= 0 && !bc) || busy ? "disabled" : ""}>→ السابق</button><button class="r-big ${more ? "build" : ""}" data-a="next" ${(idx >= items.length - 1 && !more) || busy ? "disabled" : ""}>${idx < 0 ? "ابدأ العرض" : more ? `أظهر المربع ${bc + 1} من ${bn} ←` : "التالي ←"}</button></div>
+        return `<div class="r-nav"><button class="r-big alt" data-a="prev" ${(idx <= 0 && !bc) || busy ? "disabled" : ""}>→ السابق</button><button class="r-big ${more ? "build" : ""}" data-a="next" ${(idx >= items.length - 1 && !more) || busy ? "disabled" : ""}>${idx < 0 ? "ابدأ العرض" : more ? `أظهر المربع ${bc + 1} من ${bn} ←` : "التالي ←"}</button></div>${idx >= 0 && items[idx + 1] && !more ? `<p class="r-upnext">التالي: <b>${esc(items[idx + 1].title.slice(0, 70))}</b></p>` : ""}
         ${bn ? `<div class="r-build"><span>المربعات الظاهرة: <b class="ltr">${bc}/${bn}</b></span><button data-a="buildall" ${bc >= bn ? "disabled" : ""}>إظهار الكل</button><button data-a="buildnone" class="ghost" ${!bc ? "disabled" : ""}>إخفاء الكل</button></div>` : ""}`; })()}
       ${isAct && S.status !== "ended" ? `<section class="r-card"><div class="r-state st-${st}">${{ showing: "معروض — لم يُفتح", open: "الإجابة مفتوحة", closed: "مغلق — النتائج ظاهرة", revealed: "تم الكشف" }[st] || ""}<span class="ltr">${answered}/${t.participants.length}</span></div>
         <div class="r-acts">${st === "showing" || st === "closed" ? `<button class="r-btn go" data-a="open">${st === "closed" ? "أعد الفتح" : "▶ افتح الإجابة"}</button><label class="r-sw"><input type="checkbox" id="lr" ${lr ? "checked" : ""}> النتائج مباشرة</label>` : ""}
@@ -4415,13 +4451,14 @@ async function Remote() {
       ${s?.type === "flips" ? `<section class="r-card"><p class="r-lbl">اقلب البطاقة على الشاشة</p><div class="r-chips">${s.cards.map((c, k) => `<button data-flip="${k}">${esc(c.a)}</button>`).join("")}</div></section>` : ""}
       ${s?.type === "discuss" ? `<section class="r-card"><p class="r-lbl">مؤقت النقاش على الشاشة</p><div class="r-chips"><button data-timer="${s.time * 60}">⏱ ${s.time} دقائق</button><button data-timer="60">دقيقة</button><button data-timer="0" class="ghost">إيقاف</button><button data-model="1">إظهار خلاصة المدرب</button><button data-model="0" class="ghost">إخفاؤها</button></div></section>` : ""}
       ${s?.type === "exercise" ? `<section class="r-card"><p class="r-lbl">مؤقت التمرين على الشاشة</p><div class="r-chips"><button data-timer="${s.time * 60}">⏱ ${s.time} دقيقة</button><button data-timer="60">دقيقة</button><button data-timer="0" class="ghost">إيقاف</button><button data-model="1">إظهار النموذج</button><button data-model="0" class="ghost">إخفاؤه</button></div></section>` : ""}
-      ${s && n ? `<details class="r-notes" ${notesOpen ? "open" : ""}><summary>ملاحظات المدرب</summary><dl>${NOTE.filter(([k]) => n[k]).map(([k, l]) => `<dt>${l}</dt><dd>${esc(n[k])}</dd>`).join("")}</dl>${s.type === "exercise" ? `<dt>النموذج المتوقع</dt><dd>${esc(s.model)}</dd>` : ""}${s.tracks ? `<dt>حالات الفئات</dt><dd>${esc(Object.entries(s.tracks).map(([r, x]) => `${RD.roleOf(r).label}: ${x.case}`).join(" • "))}</dd>` : ""}${s.type === "discuss" ? `<dt>خلاصة المدرب</dt><dd>${esc(s.model.join(" • "))}</dd>` : ""}${s.rubric ? `<dt>معايير التقييم</dt><dd>${esc(s.rubric.map((r) => `${r[0]} (${r[1]})`).join(" • "))}</dd>` : ""}</details>` : ""}
+      ${s && n ? `<details class="r-notes" ${notesOpen ? "open" : ""}><summary>ملاحظات المدرب${n.time ? `<span class="r-time">⏱ ${esc(n.time)}</span>` : ""}</summary><dl>${NOTE.filter(([k]) => n[k] && k !== "time").map(([k, l]) => `<dt>${l}</dt><dd>${esc(n[k])}</dd>`).join("")}</dl>${s.type === "exercise" ? `<dt>النموذج المتوقع</dt><dd>${esc(s.model)}</dd>` : ""}${s.tracks ? `<dt>حالات الفئات</dt><dd>${esc(Object.entries(s.tracks).map(([r, x]) => `${RD.roleOf(r).label}: ${x.case}`).join(" • "))}</dd>` : ""}${s.type === "discuss" ? `<dt>خلاصة المدرب</dt><dd>${esc(s.model.join(" • "))}</dd>` : ""}${s.rubric ? `<dt>معايير التقييم</dt><dd>${esc(s.rubric.map((r) => `${r[0]} (${r[1]})`).join(" • "))}</dd>` : ""}</details>` : ""}
       <section class="r-card"><p class="r-lbl">الشاشة تعرض</p><div class="r-chips">${[["item", "المحتوى"], ["join", "رمز الانضمام"], ["leaderboard", "الترتيب"], ["teams", "الفرق"]].map(([m, l]) => `<button data-mode="${m}" class="${S.display_mode === m ? "on" : ""}">${l}</button>`).join("")}<button data-confetti>🎉 احتفال</button></div>
+      </section><details class="r-card r-set" ${setOpen ? "open" : ""}><summary>⚙️ الجلسة والفرق والترتيب</summary>
         <label class="r-sw"><input type="checkbox" id="names" ${S.show_names_on_display ? "checked" : ""}> إظهار الأسماء على الشاشة</label>
         <label class="r-sw"><input type="checkbox" id="lock" ${S.joins_locked ? "checked" : ""}> إغلاق باب الانضمام</label>
         <div class="r-teams"><span>تقسيم عشوائي إلى</span><input id="tn" type="number" min="2" max="8" value="${teamN || t.teams.length || 4}" inputmode="numeric"><span>فرق</span>${t.teams.length && confirmTeams ? `<button data-a="teams" class="warn">تأكيد: أعد توزيع الجميع</button><button data-a="noteams">تراجع</button>` : `<button data-a="${t.teams.length ? "askteams" : "teams"}" ${t.participants.length < 2 ? "disabled" : ""}>${t.teams.length ? "أعد التقسيم" : "قسّم"}</button>`}</div>${t.teams.length && confirmTeams ? `<p class="r-warn">سيُعاد توزيع الجميع على فرق جديدة، وتبدأ نقاط الفرق من متوسط أعضائها الجدد.</p>` : ""}${t.teams.length ? `<p class="m-soft r-tnote">من يدخل الآن يُضم تلقائيًا إلى أصغر فريق. نقاط الفريق = متوسط نقاط أعضائه.</p>` : ""}
-        ${t.teams.length ? `<ul class="r-res">${t.teams.map((x) => `<li><span><i class="tdot" style="background:${esc(x.color)}"></i>${esc(x.name)} (${x.members})</span><b class="ltr">${x.points}</b></li>`).join("")}</ul>` : ""}</section>
-      <section class="r-card"><p class="r-lbl">الترتيب</p>${t.leaderboard.length ? `<ol class="r-res">${t.leaderboard.slice(0, 5).map((r) => `<li><span>${r.rank}. ${esc(r.name)}</span><b class="ltr">${r.points}</b></li>`).join("")}</ol>` : `<p class="m-soft">تُحتسب النقاط بعد كشف الإجابات.</p>`}</section>
+        ${t.teams.length ? `<ul class="r-res">${t.teams.map((x) => `<li><span><i class="tdot" style="background:${esc(x.color)}"></i>${esc(x.name)} (${x.members})</span><b class="ltr">${x.points}</b></li>`).join("")}</ul>` : ""}
+      <p class="r-lbl">الترتيب</p>${t.leaderboard.length ? `<ol class="r-res">${t.leaderboard.slice(0, 5).map((r) => `<li><span>${r.rank}. ${esc(r.name)}</span><b class="ltr">${r.points}</b></li>`).join("")}</ol>` : `<p class="m-soft">تُحتسب النقاط بعد كشف الإجابات.</p>`}</details>
       <div class="r-end">${S.status === "ended" ? `<button class="r-btn" data-a="report">تقرير الجلسة</button><button class="r-btn ghost" data-a="newsession">الجلسة التالية</button>` : confirmEnd ? `<button class="r-btn danger" data-a="end">تأكيد إنهاء الجلسة</button><button class="r-btn ghost" data-a="noend">تراجع</button>` : `<button class="r-btn ghost" data-a="askend">إنهاء الجلسة</button>`}</div>`);
     bind(it, idx, items, s, lr);
   }
@@ -4439,6 +4476,7 @@ async function Remote() {
   function bind(it, idx, items, s, lr) {
     app.querySelector("#jump")?.addEventListener("change", (e) => go(items.find((x) => x.id === e.target.value)));
     app.querySelectorAll("details.r-notes").forEach((d) => d.addEventListener("toggle", () => { notesOpen = d.open; }));
+    app.querySelectorAll("details.r-set").forEach((d) => d.addEventListener("toggle", () => { setOpen = d.open; }));
     app.querySelector("#lr")?.addEventListener("change", (e) => { liveRes = e.target.checked; });
     app.querySelector("#names")?.addEventListener("change", (e) => act(() => sb.from("sessions").update({ show_names_on_display: e.target.checked }).eq("id", sid).then(chk)));
     app.querySelector("#lock")?.addEventListener("change", (e) => act(() => sb.from("sessions").update({ joins_locked: e.target.checked }).eq("id", sid).then(chk)));
