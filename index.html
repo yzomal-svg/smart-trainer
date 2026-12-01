@@ -1638,6 +1638,9 @@ h3,.card h3,.step h3,.side .tag,.rhead h3,.lab h3{font-weight:600;letter-spacing
 .card p,.step p,.opt .txt,.case,.feedback,.prompt,.ex-steps li{line-height:1.62}
 .banner{font-family:var(--f-dis);font-weight:500}
 .banner b{font-weight:700}
+/* ═══════════ التفاف الأسطر: عناوين متوازنة، وفقرات بلا كلمة يتيمة في آخرها ═══════════ */
+h1,h2,h3,.q,.kicker,.lead,.sec-sub,.cover-sub,.banner{text-wrap:balance}
+p,li,.txt,.case,.feedback,.sticky,.prompt,.lg-more,.p-q,.p-opts button{text-wrap:pretty}
 </style>
 </head>
 <body class="m">
@@ -3002,12 +3005,12 @@ const why = N({ id: "why-understand", type: "compare", mod: 2, kicker: "لماذ
   b: { tag: "اطلب الفهم أولًا", quote: "«اشرح في خمس نقاط ما فهمته من هذا الملف: موضوعه، وأهم أرقامه، وما الذي ينقصه»", list: ["ترى فهمها قبل أن تبني عليه", "تصحّحه بجملة لكل خطأ", "ثم تطلب التقرير"] },
   notes: { goal: "إقناع المتدرب بخطوة الفهم أولًا.", how: "عرض حي بملف ملتبس جُهّز مسبقًا: أظهر خطأ الفهم وصحّحه بجملة.", time: "4 دقائق", next: "المسار في خمس خطوات." } });
 set("claude-flow", { kicker: "المسار", title: "من الملف إلى التقرير في خمس خطوات",
-  steps: [{ h: "ارفع واطلب الفهم", p: "«اشرح في خمس نقاط ما فهمته»" }, { h: "صحّح الفهم", p: "جملة لكل خطأ: «النسبة في ص12 للفصل الثاني»" }, { h: "اطلب التقرير", p: "بأقسام محددة، ومنها فجوات البيانات" },
+  steps: [{ h: "ارفع الملف", p: "واطلب: «اشرح في خمس نقاط ما فهمته»" }, { h: "صحّح الفهم", p: "جملة لكل خطأ: «النسبة في ص12 للفصل الثاني»" }, { h: "اطلب التقرير", p: "بأقسام محددة، ومنها فجوات البيانات" },
     { h: "طابق رقمين", p: "ابحث عن كل رقم في الملف بنفسك" }, { h: "قيّم", p: "ببطاقة الجودة قبل الإرسال", hl: true }] });
 set("order-claude", { q: "رتّب الخطوات الخمس من الملف إلى التقرير", items: ["ارفع الملف", "اطلب الفهم لا التقرير", "صحّح الفهم", "اطلب التقرير", "طابق رقمين بنفسك"], shuffle: [3, 0, 4, 2, 1] });
 const REPORT = "اعتمد على الملف المرفق فقط. اكتب تقريرًا من صفحة واحدة لـ[القارئ] قبل [الموعد]: خلاصة في سطرين، ثم ثلاثة مؤشرات مع رقم الصفحة بجانب كل رقم، ثم قسم (فجوات البيانات)، ثم توصيتان. إن لم تجد معلومة فاكتب (غير موجود في الملف).";
 set("quality-card", { type: "steps", kicker: "أمر التقرير وبطاقة الجودة", title: "قبل أن ترسل التقرير: خمسة بنود", cols: undefined, cards: undefined, numbered: undefined,
-  steps: [{ h: "يجيب عن السؤال", p: "الذي يحتاجه القارئ" }, { h: "كل رقم بموضعه", p: "رقم الصفحة بجانبه", hl: true }, { h: "لا شيء من خارج الملف", p: "" }, { h: "الشكل والطول", p: "كما طُلبا" }, { h: "يصلح للإرسال", p: "دون إعادة كتابة" }],
+  steps: [{ h: "يجيب عن السؤال", p: "الذي يحتاجه القارئ" }, { h: "كل رقم بموضعه", p: "رقم الصفحة بجانبه", hl: true }, { h: "من الملف فقط", p: "لا رقم ولا معلومة من خارجه" }, { h: "الشكل والطول", p: "كما حدّدتهما في الأمر" }, { h: "يصلح للإرسال", p: "دون إعادة كتابة" }],
   prompt: REPORT, promptLabel: "أمر التقرير (يُنسخ من المنصة)", banner: undefined });
 note("quality-card", { goal: "أمر جاهز ومعيار جودة يُقاس.", say: "البطاقة هي «متى أقول ممتاز» لأي تقرير: أربعة من خمسة على الأقل.", time: "4 دقائق", next: "مساحة عمل ثابتة للتقارير المتكررة." });
 set("projects", { kicker: "مشاريع Claude", title: "مساحة عمل ثابتة للتقارير المتكررة", cols: 3,
@@ -3146,12 +3149,12 @@ note("sec-copilot", { say: "Copilot ليس أداة جديدة تتعلمها؛ 
 const free = N({ id: "copilot-free", type: "cards", mod: 5, kicker: "قبل أن نبدأ", title: "أي Copilot معك؟ وماذا يتيح لك؟", cols: 4,
   cards: [{ h: "📱 تطبيق Copilot المجاني", p: "بحسابك الشخصي: محادثة، ورفع ملف، وكتابة، وصور. يعمل خارج Office، فتنسخ المخرج إليه." },
     { h: "🏫 حساب جهتك أو جامعتك أو مدرستك", p: "Copilot Chat الآمن بحساب الجهة، ومعه Copilot في Outlook، ووكلاء Word وExcel وPowerPoint في تطبيق Microsoft 365 Copilot." },
-    { h: "🏠 اشتراك Microsoft 365 الشخصي أو العائلي", p: "Copilot داخل Word وExcel وPowerPoint وOutlook، برصيد استخدام شهري." },
+    { h: "🏠 Microsoft 365 الشخصي أو العائلي", p: "Copilot داخل Word وExcel وPowerPoint وOutlook، برصيد استخدام شهري." },
     { h: "🏢 ترخيص Microsoft 365 Copilot للجهة", p: "التجربة كاملة داخل البرامج، ومعها وكلاء مثل Researcher وAnalyst.", hl: true }],
   banner: "<span>كيف تعرف؟</span> افتح Word: إن رأيت زر Copilot في الشريط فهو معك. <b>وإن لم تره، فتمرين اليوم يعمل بالتطبيق المجاني.</b>",
   notes: { goal: "أن يعرف كل متدرب ما يملكه فعلًا قبل التطبيق.", say: "الاسم واحد، لكن ما يظهر لك يختلف بحسب حسابك: شخصي، أو حساب جهة، أو اشتراك، أو ترخيص كامل.", question: "من يرى زر Copilot في Word على جهازه الآن؟", manage: "منذ 15 أبريل 2026 لم يعد Copilot Chat يظهر داخل Word وExcel وPowerPoint لحسابات العمل غير المرخّصة في الجهات الكبيرة، وبقي في Outlook وفي وكلاء تطبيق Microsoft 365 Copilot. وCopilot في Excel يحتاج ملفًا محفوظًا في OneDrive مع الحفظ التلقائي. وقد تنطبق حدود للسن على ميزات الذكاء الاصطناعي.", time: "3 دقائق", next: "ماذا يفعل في كل برنامج؟" } });
 const struct = N({ id: "deck-structure", type: "cards", mod: 5, kicker: "PowerPoint: قبل أن تطلب الشرائح", title: "الهيكل قبل الشرائح", cols: 4, numbered: true,
-  cards: [{ h: "اطلب الهيكل أولًا", p: "عنوان كل شريحة، وفكرتها، وملاحظة المتحدث." }, { h: "فكرة واحدة لكل شريحة", p: "إن احتاجت فقرتين فهي شريحتان." }, { h: "العنوان يقول النتيجة", p: "لا «المؤشرات».", hl: true }, { h: "لا رقم جديد", p: "كل رقم موجود في التقرير الذي تحققت منه." }],
+  cards: [{ h: "اطلب الهيكل أولًا", p: "عنوان كل شريحة، وفكرتها، وملاحظة المتحدث." }, { h: "فكرة لكل شريحة", p: "إن احتاجت فقرتين فهي شريحتان." }, { h: "العنوان يقول النتيجة", p: "لا «المؤشرات».", hl: true }, { h: "لا رقم جديد", p: "كل رقم موجود في التقرير الذي تحققت منه." }],
   notes: { goal: "بناء عرض بفكرة واحدة لكل شريحة.", how: "عرض حي من الجوال: اطلب الهيكل من تقرير الوحدة 2.", time: "4 دقائق", next: "أي عنوان أنسب للقيادة؟" } });
 set("copilot-apps", { kicker: "أربعة برامج… وقاعدة واحدة", title: "ماذا يفعل Copilot في كل برنامج؟", cols: 4,
   cards: [{ icon: "doc", h: "Word", p: "مسودة من ملف أو ملاحظات، وتلخيص، وإعادة صياغة بنبرة أخرى.", ex: "«حوّل ملاحظات الاجتماع إلى محضر رسمي»" },
@@ -3373,7 +3376,7 @@ const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.bul
 
 
 const LRI = "⁦", PDI = "⁩";
-const isolate = (html) => html.replace(/>([^<]+)</g, (m, t) => ">" + t.replace(/https?:\/\/[^\s«»،<]*[^\s«»،<.]|[A-Za-z][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*(?:[ /•+&-]+[A-Za-z0-9][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*)*/g, (w) => LRI + w + PDI) + "<");
+const isolate = (html) => html.replace(/>([^<]+)</g, (m, t) => ">" + t.replace(/https?:\/\/[^\s«»،<]*[^\s«»،<.]|[A-Za-z][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*(?:[ /•+&-]+[A-Za-z0-9][A-Za-z0-9+#'’]*(?:\.[A-Za-z0-9]+)*)*/g, (w) => LRI + (w.length <= 32 && !/^https?:/.test(w) ? w.replace(/ /g, "\u00a0") : w) + PDI) + "<");
 const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 const D = window.DECK;
@@ -4086,11 +4089,24 @@ async function Display() {
   /* ملاءمة تلقائية: إن زاد المحتوى (إجابات طويلة، شرح بعد الكشف) عن المساحة فوق شريط الحالة والتذييل
      يُصغَّر جسم الشريحة بنسبة محسوبة بدل أن يتداخل معهما. العنوان لا يُمس. */
   const HEADS = new Set(["act-head", "kicker", "lead"]);
+  // عناوين البطاقات والخطوات في المجموعة الواحدة: حجم موحّد يكفي لسطر واحد إن كان التصغير طفيفًا، وإلا التفاف متوازن
+  const fitHeads = (sl) => {
+    sl.querySelectorAll(".steps,.cards").forEach((g) => {
+      const hs = [...g.querySelectorAll(":scope>*>h3")]; if (!hs.length) return;
+      hs.forEach((h) => { h.style.fontSize = ""; h.style.whiteSpace = "nowrap"; });
+      let sc = 1; hs.forEach((h) => { if (h.scrollWidth > h.clientWidth + 1) sc = Math.min(sc, h.clientWidth / h.scrollWidth); });
+      const min = g.classList.contains("steps") ? 0.76 : 0.84;
+      const fs = parseFloat(getComputedStyle(hs[0]).fontSize), to = Math.floor(fs * sc * 0.98);
+      if (sc < 1 && sc >= min && to >= 27) hs.forEach((h) => { h.style.fontSize = to + "px"; });
+      else if (sc < 1) hs.forEach((h) => { h.style.whiteSpace = ""; });
+    });
+  };
   const fitSlide = () => {
     const sl = host.querySelector(".slide"); if (!sl) return;
     const k = stage.getBoundingClientRect().width / 1920 || 1, top0 = stage.getBoundingClientRect().top;
     const parts = [...sl.children].filter((e) => !e.matches(".meta,.live-bar,.orbs") && getComputedStyle(e).position !== "absolute" && !(e.tagName === "H2" || [...e.classList].some((c) => HEADS.has(c))));
     parts.forEach((e) => { e.style.zoom = ""; });
+    fitHeads(sl);
     const chrome = sl.querySelector(".live-bar") || sl.querySelector(".meta"); if (!chrome || !parts.length) return;
     const limit = chrome.getBoundingClientRect().top - 10 * k;
     const bottomOf = () => { let b = 0; for (const p of parts) for (const e of [p, ...p.querySelectorAll("*")]) { const cs = getComputedStyle(e); if (cs.position === "fixed" || cs.visibility === "hidden") continue;
