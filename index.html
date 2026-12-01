@@ -1565,6 +1565,14 @@ body.proj .p-main{display:grid;gap:12px}
 .lg-more .tip b{color:var(--mag);display:inline;font-size:inherit}
 .lg-more button{margin-top:12px;border:0;background:#f1f4fa;border-radius:10px;padding:6px 16px;font:inherit;font-size:19px;color:var(--navy);cursor:pointer}
 @keyframes lgIn{from{opacity:0;transform:translateY(-6px)}}
+.ex-side-p.one{grid-template-columns:1fr}
+.ex-side-p.one .prompt{font-size:24px;padding:16px 20px}
+.ex-side-p.one .prompt .lbl{font-size:20px}
+.ex-side-p.one .prompt{font-size:26px}
+.excase.lesson{background:#fff7e6;color:#5a3b00;border:2px solid #f5c76b}
+.excase.lesson b{color:#a25b00}
+.p-lesson{margin:0;background:#fff7e6;border:1.5px solid #f5c76b;border-radius:12px;padding:10px 12px;font-size:14.5px;color:#5a3b00}
+.p-lesson b{color:#a25b00}
 </style>
 </head>
 <body class="m">
@@ -2901,17 +2909,17 @@ set("diagnose", { kicker: "تشخيص المخرج", title: "شخّص قبل أ�
 note("diagnose", { goal: "سمِّ العيب، وردّه إلى عنصره، واكتب جملة تحسين.", say: "المخرج لا يتحسّن بتغيير الأداة، بل بطريقة الطلب.", question: "آخر رد ضعيف جاءك: أي هذه الستة كان؟", time: "5 دقائق", next: "اصنع توجيهك." });
 set("ex-warm", { title: "اصنع توجيهك بالعناصر السبعة", time: 15 });
 note("ex-warm", { time: "15 دقيقة", next: "حسّن الرد بجملة واحدة." });
-const improve = N({ id: "ex-improve", type: "exercise", mod: 1, title: "حسّن الرد بجملة واحدة", method: "فردي على الجوال", time: 20, promptsSide: true,
-  steps: ["الصق في أداتك أمرك من التمرين السابق (أو أي أمر من حقيبتك 🎒)، واقرأ الرد.", "اختر أكثر شيء لم يعجبك فيه: عام؟ طويل؟ أضاف معلومات من عنده؟", "انسخ جملة التحسين التي تناسبها من الجمل الجاهزة، وأرسلها للأداة في المحادثة نفسها.", "قارن الردّين، ثم املأ الخانات الثلاث على جوالك وأرسلها."],
-  prompts: [{ h: "🎯 الرد عام ولا يخصني", t: "أنا [من أنت]، وسأستخدم هذا في [أين]، ويقرؤه [من]. أعد كتابته على هذا الأساس." },
-    { h: "📄 أضاف معلومات من عنده", t: "اعتمد على ما أرسلته لك فقط، واكتب (غير موجود) إن لم تجد المعلومة." },
-    { h: "📏 أطول أو أقصر من اللازم", t: "أعد كتابته في [عدد] نقاط فقط، كل نقطة سطر واحد." },
-    { h: "❓ لم يفهم المطلوب", t: "قبل أن تعيد المحاولة: اكتب ما فهمته في ثلاث نقاط، واسألني عما ينقصك." }],
-  form: [["ما الذي لم يعجبك في الرد الأول؟", "مثال: أضاف أرقامًا ليست في الملف"], ["ما جملة التحسين التي أرسلتها؟", "مثال: اعتمد على ما أرسلته لك فقط…"], ["ماذا تغيّر في الرد الثاني؟", "مثال: اختفت الأرقام التي اخترعها"]],
-  goal: "التحسين بتسمية المشكلة، لا بإعادة المحاولة.", how: "ممنوع «أعد المحاولة» و«اجعله أفضل»: الأداة لا تعرف ما الذي لم يعجبك.",
-  success: "سمّيت مشكلة واحدة، وأرسلت لها جملة تحسين، وظهر فرق واضح في الرد الثاني.",
-  model: "لم يعجبني: أضاف ثلاثة أرقام ليست في الملف. جملة التحسين: «اعتمد على ما أرسلته لك فقط، واكتب (غير موجود) إن لم تجد». ما تغيّر: اختفت الأرقام المخترعة، وظهر «غير موجود» في موضعين، فعرفت ما ينقص ملفي.",
-  notes: { goal: "مهارة التحسين بتسمية المشكلة.", say: "أقوى جملة تقولها للأداة ليست «حسّنه»، بل «هذه هي المشكلة تحديدًا».", how: "على جوالاتهم أربع جمل تحسين جاهزة للنسخ، تقابل أشهر أربع مشكلات في لوحة التشخيص. من انتهى مبكرًا يجرب جولة ثالثة بمشكلة أخرى.", manage: "تجوّل وامنع «أعد المحاولة». بعد الإغلاق اعرض إجابتين: واحدة تغيّر فيها الرد بوضوح، وواحدة لم يتغير فيها شيء، واسأل القاعة: لماذا؟", answer: "مشكلة واحدة مسمّاة + جملة تحسين مناسبة لها + فرق ظاهر بين الردّين.", time: "20 دقيقة", next: "تحدي الفرق (اختياري) أو الوحدة 2." } });
+const improve = N({ id: "ex-improve", type: "exercise", mod: 1, title: "حسّن الرد بجملة واحدة", method: "فردي على الجوال", time: 15, promptsSide: true,
+  promptsTitle: "انسخهما من جوالك بالترتيب",
+  steps: ["افتح Claude أو ChatGPT، وانسخ الطلب ① من جوالك وأرسله.", "اقرأ الرد: غالبًا طويل وعام، ولا يعرف لمن تكتب.", "في المحادثة نفسها، انسخ الجملة ② وأرسلها.", "قارن الردّين، واكتب في جوالك ماذا تغيّر."],
+  prompts: [{ h: "① أرسل هذا الطلب أولًا", t: "اكتب رسالة اعتذار عن عدم حضور موعد." },
+    { h: "② بعد أن يرد: أرسل هذه في المحادثة نفسها", t: "أكتبها إلى [مديري أو أستاذي]. اجعلها 3 أسطر فقط، بأسلوب مهذب، واقترح موعدًا بديلًا يوم الأحد." }],
+  lesson: "لم نغيّر الأداة ولم نقل «أعد المحاولة»؛ قلنا لها بالتحديد ما الذي ينقص.",
+  form: [["ماذا تغيّر في الرد الثاني؟", "مثال: صار 3 أسطر، وموجّهًا لمديري، وفيه موعد بديل"]],
+  goal: "أن يرى المتدرب بعينه أن جملة واحدة محددة تُصلح الرد.", how: "نفّذه أنت أولًا على الشاشة في دقيقتين، ثم يكررونه.",
+  success: "رأيت الفرق بين الردّين، وكتبت ما تغيّر في جملة.",
+  model: "صار الرد 3 أسطر بدل فقرتين، وموجّهًا إلى المدير، وفيه موعد بديل يوم الأحد. لم أغيّر الأداة؛ قلت لها ما الذي ينقص.",
+  notes: { goal: "تجربة مباشرة: جملة تحسين واحدة تُصلح ردًا ضعيفًا.", say: "لاحظوا: لم نعِد المحاولة ولم نغيّر الأداة. قلنا لها بالتحديد ما الذي ينقص: لمن نكتب، وكم سطرًا، وماذا نقترح.", how: "اعرضه أولًا بنفسك على الشاشة: أرسل الطلب ①، اقرأ الرد بصوت عالٍ، ثم أرسل الجملة ②. بعدها يكررونه على جوالاتهم. من انتهى مبكرًا يطبّق الفكرة على رد تمرينه السابق مستعينًا بلوحة «شخّص قبل أن تعيد الكتابة».", manage: "بعد الإغلاق اعرض ثلاث إجابات واسأل: ما الذي أصلح الرد؟ اربطها باللوحة: الجملة ② أضافت السياق (لمن) والشكل (3 أسطر).", answer: "صار أقصر، وموجّهًا لشخص محدد، وفيه موعد بديل.", time: "15 دقيقة", next: "تحدي الفرق (اختياري) أو الوحدة 2." } });
 const ninety = N({ id: "challenge-90", type: "exercise", mod: 1, title: "تحدي الفرق: أمر في 90 ثانية (اختيارية)", method: "تحدي فرق", time: 2,
   steps: ["على الشاشة أمر ضعيف: «اكتب خطة للأسبوع القادم».", "أعد بناءه بالعناصر السبعة في 90 ثانية.", "أرسل الأمر من جوال واحد في الفريق.", "فريق آخر يعدّ العناصر الموجودة: درجة لكل عنصر."],
   goal: "سرعة استدعاء العناصر السبعة.", how: "شغّل مؤقت دقيقة ونصف من جهازك.", success: "أمر فيه العناصر السبعة بوضوح.",
@@ -3453,7 +3461,7 @@ function activity(s, d, ui) {
     const showAnswers = (st === "closed" || st === "revealed") && d.results;
     return `<div class="act-head"><span class="badge">تمرين تطبيقي</span><span class="badge poll">${esc(s.method)}</span><span class="badge" style="background:var(--navy)">⏱ ${esc(s.time)} دقيقة</span></div><h2 style="margin-bottom:22px">${esc(s.title)}</h2>
       ${showAnswers ? `<div class="answers" data-live="open"></div>` : `<div class="ex-grid ${s.prompts && !s.promptsSide ? "compact" : ""}"><div style="display:flex;flex-direction:column;gap:${s.prompts && !s.promptsSide ? 12 : 18}px"><ol class="ex-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts && !s.promptsSide ? s.prompts.map((p) => promptBox(p.t, p.h)).join("") : ""}</div>
-      <div class="ex-meta">${s.promptsSide ? `<div class="ex-side-p"><b>جمل تحسين جاهزة (على جوالك للنسخ)</b>${s.prompts.map((p) => promptBox(p.t, p.h)).join("")}</div>` : ""}${s.case ? `<div class="excase"><b>الحالة</b>${esc(s.case)}</div>` : ""}${s.tracks ? tracksBox(s) : ""}${s.builder ? builderBox() : ""}<div class="criteria"><b>معيار النجاح</b>${esc(s.success)}</div>${s.rubric && !ui.model ? rubric(s) : ""}${ui.model ? `<div class="model pop-in"><b>النموذج المتوقع</b>${esc(s.model)}</div>` : ""}<p class="note-sm">أرسل نتيجتك من جوالك عند الانتهاء.</p></div></div>`}
+      <div class="ex-meta">${s.promptsSide ? `<div class="ex-side-p ${s.prompts.length < 3 ? "one" : ""}"><b>${esc(s.promptsTitle || "جمل جاهزة (على جوالك للنسخ)")}</b>${s.prompts.map((p) => promptBox(p.t, p.h)).join("")}</div>` : ""}${s.case ? `<div class="excase"><b>الحالة</b>${esc(s.case)}</div>` : ""}${s.lesson ? `<div class="excase lesson"><b>💡 الفكرة</b>${esc(s.lesson)}</div>` : ""}${s.tracks ? tracksBox(s) : ""}${s.builder ? builderBox() : ""}<div class="criteria"><b>معيار النجاح</b>${esc(s.success)}</div>${s.rubric && !ui.model ? rubric(s) : ""}${ui.model ? `<div class="model pop-in"><b>النموذج المتوقع</b>${esc(s.model)}</div>` : ""}<p class="note-sm">أرسل نتيجتك من جوالك عند الانتهاء.</p></div></div>`}
       ${statusBar(d)}`;
   }
   if (s.type === "order") {
@@ -4453,7 +4461,7 @@ async function Join(rawCode) {
       const tr = myTrack(s);
       return `${mine ? sentCard("تم إرسال نتيجتك", "وصلت إلى المدرب، وقد يعرضها على الشاشة.", "التمرين وطلبك تحت للرجوع إليهما") : ""}<section class="p-card">${mod}<h2>${esc(s.title)}</h2>${tr ? `<div class="p-mine" style="--c:${RD.roleOf(tr.id).color}"><b>${RD.roleOf(tr.id).icon} حالتك (${esc(RD.roleOf(tr.id).label)})</b><p>${esc(tr.case)}</p></div><p class="p-lbl">طلبك الجاهز للنسخ${tr.prompt.includes("[") ? " — أكمل ما بين الأقواس" : ""}:</p><div class="p-prompt">${esc(tr.prompt)}</div><button class="m-btn alt" data-copy="t">نسخ الطلب</button>
         <details class="p-other"><summary>طلبات الفئات الأخرى</summary>${Object.entries(s.tracks).filter(([id]) => id !== tr.id).map(([id, x]) => `<p><b>${RD.roleOf(id).icon} ${esc(RD.roleOf(id).label)}:</b> ${esc(x.case)}</p><div class="p-prompt">${esc(x.prompt)}</div><button class="m-btn alt" data-copy="o${id}">نسخ</button>`).join("")}</details>` : ""}<ol class="p-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts ? s.prompts.map((p, i) => `<div class="p-prompt"><b>${esc(p.h)}</b><br>${esc(p.t)}</div><button class="m-btn alt" data-copy="x${i}">نسخ</button>`).join("") : ""}
-        ${s.case ? `<p class="p-case"><b>الحالة:</b> ${esc(s.case)}</p>` : ""}<p class="p-crit"><b>معيار النجاح:</b> ${esc(s.success)}</p>${s.rubric ? `<ul class="p-rub">${s.rubric.map((r) => `<li><span>${esc(r[0])}</span><b class="ltr">${r[1]}</b></li>`).join("")}</ul>` : ""}
+        ${s.case ? `<p class="p-case"><b>الحالة:</b> ${esc(s.case)}</p>` : ""}${s.lesson ? `<p class="p-lesson"><b>💡 الفكرة:</b> ${esc(s.lesson)}</p>` : ""}<p class="p-crit"><b>معيار النجاح:</b> ${esc(s.success)}</p>${s.rubric ? `<ul class="p-rub">${s.rubric.map((r) => `<li><span>${esc(r[0])}</span><b class="ltr">${r[1]}</b></li>`).join("")}</ul>` : ""}
         ${mine ? "" : open ? `${s.form ? `<div class="p-form">${s.form.map(([l, ph], i) => `<label class="p-ef ${(ef[i] || "").trim() ? "ok" : ""}"><b><span class="ltr">${i + 1}</span>${esc(l)}</b><textarea name="ef${i}" rows="2" maxlength="600" placeholder="${esc(ph)}">${esc(ef[i] || "")}</textarea></label>`).join("")}</div>` : `<textarea name="tx" rows="5" maxlength="1500" placeholder="اكتب نتيجتك أو الصق طلبك النهائي">${esc(text)}</textarea>`}<button class="m-btn" data-send="open" ${sending ? "disabled" : ""}>إرسال النتيجة</button>` : `<p class="p-soft">سيفتح المدرب الإرسال عند انتهاء التمرين.</p>`}</section>`;
     }
     const opts = RD.optionsOf(s), multi = (s.type === "quiz" && s.qtype === "multi") || s.type === "checklist";
