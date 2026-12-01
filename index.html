@@ -3272,6 +3272,9 @@ const TM = { "ex-claude": "40 دقيقة", "ex-gpt": "40 دقيقة (20 + 20)", 
 for (const [id, v] of Object.entries(NX)) note(id, { next: v });
 for (const [id, v] of Object.entries(TM)) note(id, { time: v });
 
+/* اختبار الخروج يغطي البنود الثمانية في الغلاف، ومنها التصميم */
+{ const ex = g("exit"); if (!ex.items.includes("أصمّم إعلانًا أو منشورًا جاهزًا للنشر")) ex.items.push("أصمّم إعلانًا أو منشورًا جاهزًا للنشر"); }
+
 /* انتقالات بعد المراجعة الشاملة (تُطبَّق أخيرًا) */
 const NX2 = { tracks: "ثمانية أشياء ستعرفها بنهاية اليوم.", "disc-trust": "كلّفه كما تكلّف موظفًا جديدًا.", "q-elements": "تمرين: اكتشف الخطأ.",
   "claude-flow": "قبل أن ترسل التقرير: خمسة بنود.", "chart-answer": "سؤال: نسبة التغير.", "q-change": "البحث الموثّق: أربع قواعد لكل باحث.",
@@ -3310,7 +3313,7 @@ for (const [id, v] of Object.entries(NX2)) { const s = S.find((x) => x.id === id
 <script>/* عارض الشرائح لشاشة العرض: الشرائح الثابتة + طبقة الأنشطة الحية. */
 window.RD = (() => {
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const KEYS = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح"];
+const KEYS = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح", "ط", "ي", "ك", "ل"];
 /* ───────── الأيقونات (خطية، بلا مكتبة) ───────── */
 const P = {
   doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
@@ -3773,7 +3776,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v13";
+const MARK = "deck:ai-zero-to-done:v14";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
