@@ -1589,6 +1589,16 @@ body.proj .p-main{display:grid;gap:12px}
 .card .ex.lnk::before{content:"الرابط: "}
 .card .ex.lnk{direction:rtl;overflow-wrap:anywhere;font-size:.82em}
 .step p{white-space:pre-line}
+/* سيناريو القرار: الموقف والقرار في عمود، والخيارات بعرض كامل في عمود */
+.scen{grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.scen-side{display:flex;flex-direction:column;gap:20px}
+.scen-side .feedback{font-size:25px;padding:20px 26px}
+.scen-side .feedback b{font-size:27px;margin-bottom:6px}
+.scen .opts.live{grid-template-columns:1fr;gap:14px}
+.scen .opt{padding-block:16px;font-size:26px}
+/* قائمة التحقق الطويلة: بنود أخف */
+.slide[data-type=checklist] .opts.live{gap:12px 22px}
+.slide[data-type=checklist] .opt{padding-block:10px;font-size:24px;min-height:0}
 </style>
 </head>
 <body class="m">
@@ -3083,7 +3093,7 @@ const designPost = N({ id: "design-post", type: "steps", mod: 5, kicker: "للم
 set("copilot-word", { kicker: "عرض المدرب — دقيقتان", title: "Copilot داخل Word وExcel — لمن لدى جهته ترخيص" });
 note("copilot-word", { manage: "عرض مدرب في دقيقتين. تُحذف إن لم يكن في القاعة من لديه ترخيص. الدليل التفصيلي في الحقيبة.", time: "دقيقتان" });
 const cop = g("ex-copilot");
-Object.assign(cop, { prompts: [{ h: "🎨 للمهتمين بالتصميم — صورة الإعلان", t: DK[1][1] }, { h: "🎨 نص الإعلان", t: DK[2][1] }, { h: "🎨 منشور لوسائل التواصل", t: DK[3][1] }] });
+Object.assign(cop, { prompts: [{ h: "🎨 للمهتمين بالتصميم — صورة الإعلان", t: DK[1][1] }, { h: "🎨 نص الإعلان", t: DK[2][1] }, { h: "🎨 منشور لوسائل التواصل", t: DK[3][1] }], promptsNote: ["🎨 للمهتمين بالتصميم", "بدل خطوة الصورة: صمّم إعلانًا أو منشورًا. ثلاثة أوامر جاهزة للنسخ على جوالك."] });
 Object.assign(cop, { title: "تمرين: حزمة التواصل من تقرير الوحدة 2", time: 30,
   steps: ["من تقرير الوحدة 2: اطلب هيكل 6 شرائح، عنوان كل شريحة نتيجة.", "اطلب رسالة مرافقة بنبرتين، واختر واحدة في 4 جمل.", "صف صورة غلاف بالعناصر الأربعة، بلا نص ولا أشخاص. وللمهتم بالتصميم: إعلان أو منشور بدلها.", "أرسل الحزمة: الهيكل والرسالة والصورة أو الإعلان."],
   success: "فكرة واحدة لكل شريحة، والرسالة في 4 جمل أو أقل وتحيل إلى المرفق، والصورة بلا نص ولا أشخاص حقيقيين ولا علامات تجارية.",
@@ -3484,8 +3494,8 @@ function activity(s, d, ui) {
   }
   if (s.type === "scenario") {
     const good = s.choices.find((c) => c.good);
-    return `<div class="act-head"><span class="badge">سيناريو قرار</span></div><h2 style="margin-bottom:20px">${esc(s.title)}</h2><div class="scen"><div class="case"><b>الموقف</b>${esc(s.case)}</div>
-      <div>${optionsBlock(s, d)}${d.reveal ? `<div class="feedback ok pop-in"><b>القرار السليم</b>${esc(good.out)}</div>` : ""}</div></div>${statusBar(d)}`;
+    return `<div class="act-head"><span class="badge">سيناريو قرار</span></div><h2 style="margin-bottom:20px">${esc(s.title)}</h2><div class="scen"><div class="scen-side"><div class="case"><b>الموقف</b>${esc(s.case)}</div>${d.reveal ? `<div class="feedback ok pop-in"><b>✓ القرار السليم</b>${esc(good.out)}</div>` : ""}</div>
+      <div>${optionsBlock(s, d)}</div></div>${statusBar(d)}`;
   }
   if (s.type === "checklist") {
     return `${head(s)}${optionsBlock(s, d)}${statusBar(d)}`;
@@ -3497,8 +3507,8 @@ function activity(s, d, ui) {
   if (s.type === "exercise") {
     const showAnswers = (st === "closed" || st === "revealed") && d.results;
     return `<div class="act-head"><span class="badge">تمرين تطبيقي</span><span class="badge poll">${esc(s.method)}</span><span class="badge" style="background:var(--navy)">⏱ ${esc(s.time)} دقيقة</span></div><h2 style="margin-bottom:22px">${esc(s.title)}</h2>
-      ${showAnswers ? `<div class="answers" data-live="open"></div>` : `<div class="ex-grid ${s.prompts && !s.promptsSide ? "compact" : ""}"><div style="display:flex;flex-direction:column;gap:${s.prompts && !s.promptsSide ? 12 : 18}px"><ol class="ex-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts && !s.promptsSide ? s.prompts.map((p) => promptBox(p.t, p.h)).join("") : ""}</div>
-      <div class="ex-meta">${s.promptsSide ? `<div class="ex-side-p ${s.prompts.length < 3 ? "one" : ""}"><b>${esc(s.promptsTitle || "جمل جاهزة (على جوالك للنسخ)")}</b>${s.prompts.map((p) => promptBox(p.t, p.h)).join("")}</div>` : ""}${s.case ? `<div class="excase"><b>الحالة</b>${esc(s.case)}</div>` : ""}${s.lesson ? `<div class="excase lesson"><b>💡 الفكرة</b>${esc(s.lesson)}</div>` : ""}${s.tracks ? tracksBox(s) : ""}${s.builder ? builderBox() : ""}<div class="criteria"><b>معيار النجاح</b>${esc(s.success)}</div>${s.rubric && !ui.model ? rubric(s) : ""}${ui.model ? `<div class="model pop-in"><b>النموذج المتوقع</b>${esc(s.model)}</div>` : ""}<p class="note-sm">أرسل نتيجتك من جوالك عند الانتهاء.</p></div></div>`}
+      ${showAnswers ? `<div class="answers" data-live="open"></div>` : `<div class="ex-grid ${s.prompts && !s.promptsSide && !s.promptsNote ? "compact" : ""}"><div style="display:flex;flex-direction:column;gap:${s.prompts && !s.promptsSide && !s.promptsNote ? 12 : 18}px"><ol class="ex-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${s.prompts && !s.promptsSide && !s.promptsNote ? s.prompts.map((p) => promptBox(p.t, p.h)).join("") : ""}</div>
+      <div class="ex-meta">${s.promptsSide ? `<div class="ex-side-p ${s.prompts.length < 3 ? "one" : ""}"><b>${esc(s.promptsTitle || "جمل جاهزة (على جوالك للنسخ)")}</b>${s.prompts.map((p) => promptBox(p.t, p.h)).join("")}</div>` : ""}${s.case ? `<div class="excase"><b>الحالة</b>${esc(s.case)}</div>` : ""}${s.lesson ? `<div class="excase lesson"><b>💡 الفكرة</b>${esc(s.lesson)}</div>` : ""}${s.promptsNote ? `<div class="excase lesson"><b>${esc(s.promptsNote[0])}</b>${esc(s.promptsNote[1])}</div>` : ""}${s.tracks ? tracksBox(s) : ""}${s.builder ? builderBox() : ""}<div class="criteria"><b>معيار النجاح</b>${esc(s.success)}</div>${s.rubric && !ui.model ? rubric(s) : ""}${ui.model ? `<div class="model pop-in"><b>النموذج المتوقع</b>${esc(s.model)}</div>` : ""}<p class="note-sm">أرسل نتيجتك من جوالك عند الانتهاء.</p></div></div>`}
       ${statusBar(d)}`;
   }
   if (s.type === "order") {
@@ -3954,6 +3964,32 @@ async function Display() {
   const stage = $("#stage"), host = $("#slide-host");
   const fit = () => { const f = $("#frame"); stage.style.transform = `translate(-50%,-50%) scale(${Math.min(f.clientWidth / 1920, f.clientHeight / 1080)})`; };
   new ResizeObserver(fit).observe($("#frame")); fit();
+  /* ملاءمة تلقائية: إن زاد المحتوى (إجابات طويلة، شرح بعد الكشف) عن المساحة فوق شريط الحالة والتذييل
+     يُصغَّر جسم الشريحة بنسبة محسوبة بدل أن يتداخل معهما. العنوان لا يُمس. */
+  const HEADS = new Set(["act-head", "kicker", "lead"]);
+  const fitSlide = () => {
+    const sl = host.querySelector(".slide"); if (!sl) return;
+    const k = stage.getBoundingClientRect().width / 1920 || 1, top0 = stage.getBoundingClientRect().top;
+    const parts = [...sl.children].filter((e) => !e.matches(".meta,.live-bar,.orbs") && getComputedStyle(e).position !== "absolute" && !(e.tagName === "H2" || [...e.classList].some((c) => HEADS.has(c))));
+    parts.forEach((e) => { e.style.zoom = ""; });
+    const chrome = sl.querySelector(".live-bar") || sl.querySelector(".meta"); if (!chrome || !parts.length) return;
+    const limit = chrome.getBoundingClientRect().top - 10 * k;
+    const bottomOf = () => { let b = 0; for (const p of parts) for (const e of [p, ...p.querySelectorAll("*")]) { const cs = getComputedStyle(e); if (cs.position === "fixed" || cs.visibility === "hidden") continue;
+      const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()), box = cs.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(cs.borderBottomWidth) > 0;
+      if (!own && !box) continue; const r = e.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); } return b; };
+    const start = Math.min(...parts.map((p) => p.getBoundingClientRect().top));
+    let z = 1;
+    for (let i = 0; i < 4; i++) {
+      const b = bottomOf(); if (b <= limit) break;
+      z = Math.max(0.7, z * Math.min(0.97, (limit - start) / (b - start)));
+      parts.forEach((e) => { e.style.zoom = String(z); });
+      if (z === 0.7) break;
+    }
+    sl.dataset.fit = z < 1 ? z.toFixed(2) : "";
+  };
+  let fitT = 0; const queueFit = () => { clearTimeout(fitT); fitT = setTimeout(fitSlide, 60); };
+  new MutationObserver(queueFit).observe(host, { childList: true, subtree: true, characterData: true });
+  document.fonts?.ready.then(queueFit);
   $("#go").addEventListener("click", () => { SFX.ready(); SFX.play("open"); document.documentElement.requestFullscreen?.().catch(() => {}); $("#starter").remove(); });
   $("#dctl").addEventListener("click", (e) => {
     const c = e.target.closest("[data-c]")?.dataset.c;
