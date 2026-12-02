@@ -1743,6 +1743,9 @@ p,li,.txt,.case,.feedback,.sticky,.prompt,.lg-more,.p-q,.p-opts button{text-wrap
 .building .ph-s li.bx.shown:has(+ li.bx.shown)::after{content:"";position:absolute;inset-inline-start:29px;top:58px;bottom:-16px;width:4px;border-radius:4px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 35%,transparent));transform-origin:top;animation:linedraw .45s ease-out both;z-index:1}
 @keyframes linedraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.building .bx *,.building .bx::after,.building .phc *{animation:none!important}}
+.p-jn p{line-height:1.7}.p-jn-s{margin:4px 0 12px;padding-inline-start:22px;line-height:1.8;font-size:15px}.p-jn .p-proj{margin:0}
+.jn-days .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}.jn-days .p-chips button.on{background:var(--mag);border-color:var(--mag);color:#fff}
+.jny .jn-back{display:block;text-align:center;text-decoration:none;font-size:16px;min-height:auto;padding:12px;background:var(--mag)}
 </style>
 </head>
 <body class="m">
@@ -3401,10 +3404,10 @@ set("plan30", { kicker: "بعد الدورة: رحلة الثلاثين يومً
     { w: "الأسبوع 2 • الجلسات من 4 إلى 6", h: "أول مخرج", p: "مدخلات آمنة، وأمر بالعناصر السبعة، والمخرج الأول محفوظًا." },
     { w: "الأسبوع 3 • الجلسات من 7 إلى 9", h: "تحقّق وحسّن", p: "سجل تحقق من ثلاثة بنود، وجولة تحسين بتشخيص." },
     { w: "الأسبوع 4 • الجلسات من 10 إلى 12", h: "سلّم وحوّله إلى نظام", p: "المنتج مع التصريح، وقالب تعيد به المهمة، ثم التسليم." }],
-  banner: "<span>كيف تبدأ:</span> بعد الختام اضغط «ابدأ رحلة الثلاثين» على جوالك واحفظ رابطك — <b>والمدرب يرى تقدمك ويتابعك كل أسبوع حتى التسليم.</b>" });
+  banner: "<span>الآن على جوالك:</span> اضغط «افتح رحلتي واحفظ رابطي»، واختر أيامك الثلاثة — <b>والمدرب يرى تقدمك ويتابعك كل أسبوع حتى التسليم.</b>" });
 note("plan30", { goal: "خروج المتدرب بخطة تنفيذ واضحة لها رابط وموعد ومتابعة، لا بنية حسنة فقط.",
   say: "الجزء الذي أنجزتموه اليوم هو بداية الأسبوع الأول. كل جلسة على جوالك تقول لك: افعل كذا، واكتب ناتجك هنا. وفي الجلسة 12 تسلّم، وأصحّح ببطاقة من 100 درجة.",
-  how: "دقيقتان عمليتان: اطلب من الجميع فتح «ابدأ رحلة الثلاثين» الآن، وحفظ الرابط بزر «أرسله لنفسي واتساب»، ثم كتابة أيامهم الثلاثة في الأسبوع.",
+  how: "دقيقتان عمليتان: على هذه الشريحة يظهر لكل متدرب على جواله زر «افتح رحلتي واحفظ رابطي». اطلب منهم فتحه الآن، ثم «أرسله لنفسي واتساب»، ثم اختيار أيامهم الثلاثة من الصفحة نفسها. وبعد ختام الجلسة يبقى الزر نفسه في شاشة النهاية.",
   question: "أي ثلاثة أيام في الأسبوع ستعطيها 20 دقيقة؟",
   manage: "المتابعة من «تقرير الدفعة» ← «متابعة رحلة الثلاثين»: ترى من بدأ ومن تأخر ومن توقف، ولكل متدرب زر «رسالة واتساب برابطه». أرسل رسائل الأيام 1 و7 و15 و25 و30. ومن فقد رابطه أنشئ له «رابطًا جديدًا» وأرسله إليه. الإرسال يدوي من واتساب.",
   time: "4 دقائق", next: "هل أصبحت قادرًا على الإنجاز؟" });
@@ -4035,7 +4038,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v19";
+const MARK = "deck:ai-zero-to-done:v20";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
@@ -4891,6 +4894,11 @@ async function Join(rawCode) {
       const mine = s.cols.find((c) => c.role === role);
       return `<section class="p-card">${mod}<h2>${esc(plain(s.title))}</h2>${mine ? `<div class="p-mine" style="--c:${RD.roleOf(role).color}"><b>${RD.roleOf(role).icon} ${esc(mine.h)}</b><ul>${mine.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}<p class="p-soft">👀 تابع الشاشة للفئات الأخرى</p></section>`;
     }
+    if (it.kind === "content" && s.id === "plan30") {
+      return `<section class="p-card p-jn">${mod}<h2>رحلة الثلاثين يومًا تبدأ من هنا</h2><p>افتح رحلتك الآن، واحفظ رابطك الشخصي، واختر أيامك الثلاثة في الأسبوع.</p>
+        <ol class="p-jn-s"><li>اضغط الزر بالأسفل.</li><li>في صفحة الرحلة اضغط «أرسله لنفسي واتساب».</li><li>اختر أيامك الثلاثة.</li></ol>
+        <a class="p-proj" href="#/project/${code}"><span>🗓️</span><span><b>افتح رحلتي واحفظ رابطي</b><small>12 جلسة قصيرة تكمل بها مشروعك، من أي جهاز</small></span><i>←</i></a></section>`;
+    }
     if (it.kind === "content" && s.type !== "prompt" && !s.prompt) return watch(s);
     if (it.kind === "content") {
       return `<section class="p-card">${mod}<h2>${esc(plain(s.title))}</h2>${s.type === "prompt" ? `<p>البرومبت الكامل جاهز للنسخ:</p><button class="m-btn" data-copy="full">نسخ البرومبت</button>` : s.prompt ? `<div class="p-prompt">${esc(s.prompt)}</div><button class="m-btn alt" data-copy="p">نسخ</button>` : `<p class="p-soft">👀 تابع الشاشة</p>`}</section>`;
@@ -5145,7 +5153,7 @@ async function Project(rawCode) {
     return;
   }
   app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card"><p class="m-soft">جارٍ فتح رحلتك…</p></div></main>`);
-  try { const key = await call("journey_link", { p_token: saved.token }); store.set("st-journey", key); location.replace(`#/j/${key}`); }
+  try { const key = await call("journey_link", { p_token: saved.token }); store.set("st-journey", key); store.set("st-journey-code", code); location.replace(`#/j/${key}`); }
   catch (e) { app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card"><p class="m-err">${esc(msg(e))}</p></div></main>`); }
 }
 
@@ -5164,10 +5172,12 @@ async function Journey(rawKey) {
   const track = () => (d?.me?.track && d.me.track !== "unknown" ? d.me.track : "other");
   const TRL = { student: "طالب", teacher: "معلم", admin: "إداري", other: "عام" };
   const missing = () => P.steps.map((s, i) => [i + 1, s[0]]).filter(([i]) => !String(d.evidence?.[`s${i}`] || "").trim());
+  const DAYS = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  let days = [];
   const stepOwner = (k) => J.sessions.find((s) => s.fields.some((f) => f[0] === k))?.j;
 
   async function load() {
-    try { d = await call("journey_get", { p_key: key }); store.set("st-journey", key); url = d.sub?.product_url || ""; if (openJ === null) openJ = nextJ(); howOpen = !doneN(); }
+    try { d = await call("journey_get", { p_key: key }); store.set("st-journey", key); url = d.sub?.product_url || ""; days = String(d.evidence?.days || "").split("، ").filter((x) => DAYS.includes(x)); if (openJ === null) openJ = nextJ(); howOpen = !doneN(); }
     catch (e) { err = msg(e); d = null; }
     paint();
   }
@@ -5215,6 +5225,7 @@ async function Journey(rawKey) {
     const wa = `https://wa.me/?text=${encodeURIComponent(`رابط رحلتي في دورة «الذكاء الاصطناعي… من الصفر إلى الإنجاز» (30 يومًا):\n${link}`)}`;
     app.innerHTML = isolate(`<header class="p-top"><div><b>${esc(d.me.name)}</b></div><div class="p-pts">${esc(d.session.title)}</div></header>
       <main class="p-main jn-main">
+      ${d.session.status !== "ended" && store.get("st-journey-code") ? `<a class="m-btn jn-back" href="#/join/${encodeURIComponent(store.get("st-journey-code"))}">→ العودة إلى الجلسة المباشرة</a>` : ""}
       <section class="p-card jn-hero"><p class="m-kick">رحلة الثلاثين يومًا</p>
         <h2>${d.session.status === "ended" ? `اليوم <b class="ltr">${dn}</b> من 30 • الأسبوع ${cw.n}` : "تبدأ رحلتك بعد ختام الجلسة"}</h2>
         <div class="p-meter"><i style="width:${Math.round((n / 12) * 100)}%"></i><span><b class="ltr">${n}/12</b> جلسة</span></div>
@@ -5224,6 +5235,9 @@ async function Journey(rawKey) {
       <section class="p-card jn-link"><p class="m-kick">رابطك الشخصي</p><p class="p-soft">يفتح رحلتك ومشروعك من أي جهاز. احفظه الآن، ولا تشاركه مع غيرك.</p>
         <input readonly dir="ltr" value="${esc(link)}" aria-label="رابطك الشخصي">
         <div class="jn-act"><button class="m-btn alt" data-copy="link">نسخ الرابط</button><a class="m-btn alt" href="${wa}" target="_blank" rel="noopener">أرسله لنفسي واتساب</a></div></section>
+      <section class="p-card jn-days"><p class="m-kick">أيامي الثلاثة في الأسبوع</p><p class="p-soft">اختر ثلاثة أيام تعطي كل يوم منها 20 دقيقة؛ يراها المدرب ليتابعك.</p>
+        <div class="p-chips">${DAYS.map((x) => `<button data-day="${x}" class="${days.includes(x) ? "on" : ""}" ${d.can_edit && !busy ? "" : "disabled"}>${x}</button>`).join("")}</div>
+        ${days.length === 3 ? `<p class="p-ok">أيامك: ${esc(days.join("، "))}</p>` : `<p class="p-soft">اخترت ${days.length} من 3.</p>`}</section>
       <details class="p-card jn-how" ${howOpen ? "open" : ""}><summary><b>كيف تعمل الرحلة؟</b></summary><p class="jn-rh">${esc(J.rhythm)}</p><ol>${J.how.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>
       ${gradeBox(d.sub)}
       ${J.weeks.map((w) => { const ss = J.sessions.filter((s) => s.w === w.n), k = ss.filter((s) => isDone(s.j)).length, a = new Date(start.getTime() + (w.from - 1) * day), b = new Date(start.getTime() + (w.to - 1) * day);
@@ -5258,6 +5272,14 @@ async function Journey(rawKey) {
     if (b.dataset.copy) {
       const v = b.dataset.copy === "link" ? link : J.sessions.find((s) => `p${s.j}` === b.dataset.copy)?.prompt || "";
       try { await navigator.clipboard.writeText(v); b.textContent = "تم النسخ ✓"; } catch (er) { b.textContent = "تعذّر النسخ"; }
+      return;
+    }
+    if (b.dataset.day) {
+      const x = b.dataset.day, prev = days.slice();
+      days = days.includes(x) ? days.filter((y) => y !== x) : days.length < 3 ? [...days, x] : [...days.slice(1), x];
+      days.sort((p, q) => DAYS.indexOf(p) - DAYS.indexOf(q)); paint();
+      try { const r = await call("journey_save", { p_key: key, p_j: 0, p_fields: { days: days.join("، ") }, p_done: null }); d.evidence = r.evidence; }
+      catch (er) { days = prev; err = msg(er); paint(); }
       return;
     }
     if (b.dataset.save) return save(Number(b.dataset.save), true);
@@ -5601,7 +5623,7 @@ const RPT = (() => {
           <p class="muted">الرسالة الفردية لكل متدرب (بالأسفل) تحمل رابطه الشخصي. الإرسال يدوي من واتساب؛ المنصة لا ترسل رسائل تلقائيًا.</p></section>
         <div class="pg-tabs"><button data-f="need" class="${flt === "need" ? "on" : ""}">يحتاج متابعة <b class="ltr">${need.length}</b></button><button data-f="all" class="${flt === "all" ? "on" : ""}">الكل <b class="ltr">${items.length}</b></button><button data-f="done" class="${flt === "done" ? "on" : ""}">سلّموا <b class="ltr">${cnt("done")}</b></button></div>
         ${list.length ? list.map(([x, s]) => { const n = nDone(x), nx = J.sessions.find((q) => !x.done?.[`j${q.j}`]);
-          return `<section class="rp-card fl-row ${openId === x.member_id ? "open" : ""}"><div class="fl-h"><span><b>${esc(x.name)}</b><small>${TRK[x.track || "unknown"] || ""} • آخر نشاط: ${ago(x.last_at)}</small></span><em class="fl-st ${s[0]}">${esc(s[1])}</em></div>
+          return `<section class="rp-card fl-row ${openId === x.member_id ? "open" : ""}"><div class="fl-h"><span><b>${esc(x.name)}</b><small>${TRK[x.track || "unknown"] || ""} • آخر نشاط: ${ago(x.last_at)}${x.evidence?.days ? ` • أيامه: ${esc(x.evidence.days)}` : ""}</small></span><em class="fl-st ${s[0]}">${esc(s[1])}</em></div>
             <div class="p-meter fl-mt"><i style="width:${Math.round((n / 12) * 100)}%"></i><span><b class="ltr">${n}/12</b> ${nx && !x.submitted_at ? `• التالية: ${nx.j}. ${esc(nx.title)}` : ""}</span></div>
             <div class="fl-act"><a class="cp" href="https://wa.me/?text=${encodeURIComponent(fill(m.text, x))}" target="_blank" rel="noopener">رسالة واتساب برابطه</a><button class="cp" data-cl="${x.member_id}">نسخ رابطه</button><button class="cp" data-open="${x.member_id}">${openId === x.member_id ? "إخفاء ما كتبه" : "ما كتبه"}</button><button class="cp ghost" data-rk="${x.member_id}" ${busy ? "disabled" : ""}>رابط جديد</button></div>
             ${openId === x.member_id ? `<div class="pg-ev">${P.steps.map(([h], i) => `<div><b>${i + 1}. ${esc(h)}</b><p>${x.evidence?.[`s${i + 1}`] ? esc(x.evidence[`s${i + 1}`]) : '<span class="muted">— لم يكتب بعد</span>'}</p></div>`).join("")}<div><b>القالب</b><p>${x.evidence?.tpl ? esc(x.evidence.tpl) : '<span class="muted">— لم يكتب بعد</span>'}</p></div></div>` : ""}</section>`; }).join("")
