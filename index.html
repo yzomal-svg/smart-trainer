@@ -1641,6 +1641,55 @@ h3,.card h3,.step h3,.side .tag,.rhead h3,.lab h3{font-weight:600;letter-spacing
 /* ═══════════ التفاف الأسطر: عناوين متوازنة، وفقرات بلا كلمة يتيمة في آخرها ═══════════ */
 h1,h2,h3,.q,.kicker,.lead,.sec-sub,.cover-sub,.banner{text-wrap:balance}
 p,li,.txt,.case,.feedback,.sticky,.prompt,.lg-more,.p-q,.p-opts button{text-wrap:pretty}
+/* ═══════════ رحلة الثلاثين: صفحة المتدرب ═══════════ */
+.jn-main{gap:14px}
+.jn-hero h2{margin:4px 0 12px;font-size:22px}.jn-hero .m-btn{margin-top:12px}
+.jn-st{margin:10px 0 0;font-weight:700;font-size:15px}.jn-st.ok,.jn-st.done{color:#0f766e}.jn-st.late{color:#b45309}
+.jn-link input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;background:#f8fafc;color:var(--navy);margin:8px 0 10px}
+.jn-act{display:flex;gap:8px;flex-wrap:wrap}.jn-act>*{flex:1 1 140px;text-align:center;text-decoration:none}
+.jn-how summary{cursor:pointer;font-size:16px}.jn-how ol{margin:8px 0 0;padding-inline-start:22px;line-height:1.7;color:var(--ink)}.jn-rh{margin:10px 0 4px;font-weight:700;color:var(--navy)}
+.jn-week{display:grid;gap:10px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(11,31,75,.06);border:2px solid transparent}
+.jn-week.now{border-color:color-mix(in srgb,var(--mag) 45%,#fff)}
+.jn-week header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.jn-week h3{margin:0;font-size:18px;color:var(--navy)}.jn-week header small{color:var(--soft);font-size:13px}
+.jn-wn{background:var(--navy);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}.jn-week.now .jn-wn{background:var(--mag)}
+.jn-out{margin:0;font-size:14px;color:var(--soft);line-height:1.6}.jn-out b{color:var(--ink)}
+.jn-s{border:1.5px solid var(--line);border-radius:16px;background:#fbfcfe;overflow:hidden}
+.jn-s.cur{border-color:var(--mag);box-shadow:0 0 0 3px color-mix(in srgb,var(--mag) 14%,transparent)}
+.jn-s.done{background:#f3fbf8;border-color:#b9e4d6}
+.jn-s summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}.jn-s summary::-webkit-details-marker{display:none}
+.jn-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e9eefa;color:var(--navy);font-weight:700;font-family:var(--f-dis)}
+.jn-s.cur .jn-n{background:var(--mag);color:#fff}.jn-s.done .jn-n{background:#0f766e;color:#fff}
+.jn-t{display:grid;gap:2px}.jn-t b{font-size:16px;color:var(--ink)}.jn-t small{font-size:12.5px;color:var(--soft)}
+.jn-b{display:grid;gap:12px;padding:4px 14px 16px}
+.jn-h{margin:0;font-size:13px;font-weight:700;color:var(--mag)}
+.jn-do{margin:0;padding-inline-start:20px;line-height:1.75;font-size:15px}
+.jn-pr{display:grid;gap:8px}.jn-ex{background:#fff7ed;border-radius:12px;padding:10px 12px}.jn-ex p:last-child{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+.jn-f{display:grid;gap:4px}.jn-f b{font-size:15px;color:var(--navy)}.jn-f small{font-size:13px;color:var(--soft)}
+.jn-f textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;resize:vertical;background:#fff}
+.jn-f textarea:focus{outline:none;border-color:var(--mag)}
+.jn-stuck{margin:0;background:#eef6ff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.65}
+.jn-chk{list-style:none;margin:0;padding:0;display:grid;gap:6px}.jn-chk li{display:flex;align-items:center;gap:8px;font-size:14.5px;flex-wrap:wrap}
+.jn-chk li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#fde8e8;color:#b91c1c}.jn-chk li.y span{background:#dcf5ec;color:#0f766e}
+.jn-go{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;color:var(--navy);cursor:pointer}
+/* ═══════════ رحلة الثلاثين: لوحة متابعة المدرب ═══════════ */
+.fl .fl-k{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fl-k div{background:#111a42;border:1px solid #24306a;border-radius:16px;padding:12px;text-align:center;display:grid;gap:2px}
+.fl-k b{font-size:26px;font-family:var(--f-dis);color:#fff}.fl-k span{font-size:12.5px;color:#aeb8de}
+.fl-k .ok b{color:#5eead4}.fl-k .late b{color:#fbbf24}.fl-k .done b{color:#a5b4fc}
+.fl-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fl-act .cp{text-decoration:none;display:inline-flex;align-items:center}
+.cp.ghost{background:transparent}
+.fl-txt{white-space:pre-line;background:#0b1233;border-radius:12px;padding:12px;line-height:1.7;margin:8px 0 0;color:#e8eeff}
+.fl-msg details{margin-top:12px}.fl-msg summary{cursor:pointer;color:#c7d2fe}.fl-m{border-top:1px solid #24306a;padding:10px 0}.fl-m p{white-space:pre-line;margin:6px 0;line-height:1.7;color:#d8def5}
+.fl-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fl-h span{display:grid;gap:2px}.fl-h small{color:#aeb8de}
+.fl-st{font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.fl-st.ok{background:#134e4a;color:#5eead4}.fl-st.late{background:#4a3410;color:#fbbf24}.fl-st.stop{background:#4c1d1d;color:#fca5a5}.fl-st.done{background:#272f6b;color:#c7d2fe}.fl-st.wait{background:#1f2750;color:#aeb8de}
+.fl-mt{margin-top:10px;background:#1b2559}.fl-mt span{color:#e8eeff}
+@media (max-width:640px){.fl .fl-k{grid-template-columns:repeat(3,1fr)}}
+.jn-b .pj-url{display:grid;gap:4px}.jn-b .pj-url b{font-size:15px;line-height:1.4;color:var(--navy);font-family:var(--f-dis);font-weight:600}.jn-b .pj-url small{font-size:13px;color:var(--soft)}
+.jn-b .pj-url input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px}
+.jn-b .p-ok{font-size:14px}
+.jny .jn-act .m-btn,.jny .jn-hero .m-btn,.jny .jn-b>.m-btn{font-size:16px;min-height:50px;padding:10px 14px;line-height:1.35}
 </style>
 </head>
 <body class="m">
@@ -3261,17 +3310,25 @@ set("order-pipeline", { mod: 7 }); note("order-pipeline", { manage: "اختيا�
 set("ex-final", { mod: 7, title: "مهمتك الحقيقية الآن", method: "فردي — جزء واحد من مهمة حقيقية", time: 30,
   steps: ["اختر مهمتك من سحابة الافتتاح أو من عملك هذا الأسبوع.", "حدّد النتيجة ومعيار قبولها، واختر الأداة بالأسئلة الأربعة.", "طبّق الخطوات التسع على جزء واحد منها.", "أرسل المخرج، ثم املأ بطاقة الإنجاز."],
   success: "جزء منجز من مهمة حقيقية، مع تحقق موثّق وجولة تحسين.",
-  model: "الطالب: خطة مشروع تخرج بمصادر متحقق منها. المعلم: اختبار وحدة بمستويات ومفتاح إجابة. الإداري: تقرير شهري من بيانات مُخفاة ينتهي بقرار مطلوب. والمشروع الكامل يُسلَّم في الأسبوع الرابع من خطة الثلاثين." });
+  model: "الطالب: خطة مشروع تخرج بمصادر متحقق منها. المعلم: اختبار وحدة بمستويات ومفتاح إجابة. الإداري: تقرير شهري من بيانات مُخفاة ينتهي بقرار مطلوب. وهذا الجزء بداية أسبوعك الأول في رحلة الثلاثين يومًا." });
 note("ex-final", { manage: "ساعد من اختار مهمة أكبر من الوقت على اختيار جزء منها.", time: "30 دقيقة", next: "بطاقة الإنجاز." });
-set("achieve", { mod: 7, lead: "اختر ما أنجزته فعلًا. لكل بند 10 درجات، والاجتياز من 70، والبندان 4 و7 شرطان. والمشروع الكامل تسلّمه من جوالك خلال 30 يومًا." });
-note("achieve", { say: "بعد نهاية الجلسة يظهر على جوالك زر «سلّم مشروعك الكامل»، والصفحة مفتوحة 30 يومًا.", manage: "اقرأ البند الأقل «نعم»: هو أضعف مهارة في الدفعة. من غيّر جواله يسلّم بالبريد بنموذج الحقيبة." });
+set("achieve", { mod: 7, lead: "اختر ما أنجزته فعلًا. لكل بند 10 درجات، والاجتياز من 70، والبندان 4 و7 شرطان. وتكمل المشروع في رحلة الثلاثين يومًا من رابطك الشخصي." });
+note("achieve", { say: "بعد نهاية الجلسة يظهر على جوالك زر «ابدأ رحلة الثلاثين يومًا»، ومنه رابطك الشخصي الذي يعمل من أي جهاز.", manage: "اقرأ البند الأقل «نعم»: هو أضعف مهارة في الدفعة. من فقد رابطه تنشئ له رابطًا جديدًا من «متابعة رحلة الثلاثين»." });
 set("stance-sign", { mod: 7 }); note("stance-sign", { manage: "اختيارية.", time: "دقيقة" });
 set("disc-barrier", { mod: 7, title: "ما الذي قد يوقفك؟", time: 3 }); note("disc-barrier", { manage: "اختيارية: سؤال واحد ونقاش قصير.", time: "3 دقائق" });
-set("plan30", { title: "خطة 30 يومًا: مهمة يومية من 15 إلى 20 دقيقة",
-  lead: "من الجوال، والدليل يُحفظ في «دفتر الثلاثين».",
-  weeks: [{ w: "الأسبوع 1", h: "أداة واحدة", p: "الأمر، والسياق، والتشخيص، والتحقق، والإشارة الضوئية." }, { w: "الأسبوع 2", h: "الملفات والبيانات", p: "الفهم أولًا، ومطابقة الأرقام، والدفتر." },
-    { w: "الأسبوع 3", h: "القوالب", p: "ثلاث مهام متكررة تتحول إلى أوامر جاهزة." }, { w: "الأسبوع 4", h: "المشروع", p: "الخطوات التسع، والتسليم في اليوم الثلاثين." }],
-  banner: "<span>اليوم الثلاثون:</span> تسليم المشروع الكامل من صفحتك على المنصة — <b>ويصحّحه المدرب ببطاقة من 100 درجة.</b>" });
+set("plan30", { kicker: "بعد الدورة: رحلة الثلاثين يومًا", title: "من جزء أنجزته اليوم… إلى مشروع مكتمل",
+  lead: "ثلاث جلسات في الأسبوع، كل جلسة 20 دقيقة، من رابطك الشخصي. وكل جلسة تملأ خطوة من خطوات مشروعك التسع.",
+  weeks: [{ w: "الأسبوع 1 • الجلسات من 1 إلى 3", h: "حدّد وثبّت", p: "المشكلة، والنتيجة ومعيار قبولها، والأداة." },
+    { w: "الأسبوع 2 • الجلسات من 4 إلى 6", h: "أول مخرج", p: "مدخلات آمنة، وأمر بالعناصر السبعة، والمخرج الأول محفوظًا." },
+    { w: "الأسبوع 3 • الجلسات من 7 إلى 9", h: "تحقّق وحسّن", p: "سجل تحقق من ثلاثة بنود، وجولة تحسين بتشخيص." },
+    { w: "الأسبوع 4 • الجلسات من 10 إلى 12", h: "سلّم وحوّله إلى نظام", p: "المنتج مع التصريح، وقالب تعيد به المهمة، ثم التسليم." }],
+  banner: "<span>كيف تبدأ:</span> بعد الختام اضغط «ابدأ رحلة الثلاثين» على جوالك واحفظ رابطك — <b>والمدرب يرى تقدمك ويتابعك كل أسبوع حتى التسليم.</b>" });
+note("plan30", { goal: "خروج المتدرب بخطة تنفيذ واضحة لها رابط وموعد ومتابعة، لا بنية حسنة فقط.",
+  say: "الجزء الذي أنجزتموه اليوم هو بداية الأسبوع الأول. كل جلسة على جوالك تقول لك: افعل كذا، واكتب ناتجك هنا. وفي الجلسة 12 تسلّم، وأصحّح ببطاقة من 100 درجة.",
+  how: "دقيقتان عمليتان: اطلب من الجميع فتح «ابدأ رحلة الثلاثين» الآن، وحفظ الرابط بزر «أرسله لنفسي واتساب»، ثم كتابة أيامهم الثلاثة في الأسبوع.",
+  question: "أي ثلاثة أيام في الأسبوع ستعطيها 20 دقيقة؟",
+  manage: "المتابعة من «تقرير الدفعة» ← «متابعة رحلة الثلاثين»: ترى من بدأ ومن تأخر ومن توقف، ولكل متدرب زر «رسالة واتساب برابطه». أرسل رسائل الأيام 1 و7 و15 و25 و30. ومن فقد رابطه أنشئ له «رابطًا جديدًا» وأرسله إليه. الإرسال يدوي من واتساب.",
+  time: "4 دقائق", next: "هل أصبحت قادرًا على الإنجاز؟" });
 set("exit", { title: "هل أصبحت قادرًا على الإنجاز؟", lead: "ضع علامة على ما تستطيعه الآن فعلًا — النتيجة تظهر للقاعة بلا أسماء.",
   items: ["أكتب أمرًا بالعناصر السبعة", "أطلب الفهم قبل الإنتاج", "أطابق الأرقام مع مصدرها", "أتحقق من المصادر الخارجية", "أعمل من مصادري أنا",
     "أحوّل المحتوى إلى عرض ورسالة", "أحمي البيانات قبل الرفع", "أشخّص المخرج وأحسّنه", "أختار الأداة بالقدرة", "أنجز منتجًا قابلًا للتسليم"] });
@@ -3279,7 +3336,7 @@ note("exit", { goal: "قياس ذاتي بالمهارات العشر.", time: "
 set("teams-board", {}); note("teams-board", { manage: "اختيارية." });
 set("cloud-close", {}); note("cloud-close", { manage: "اختيارية." });
 set("closing", { title: "ليست غدًا…<br>بل أول مهمة بعد الدورة", sub: "الأداة تكتب، وأنت من يختار ويتحقق ويوقّع.", rule: ["المهمة أولًا", "ثم الأداة", "ثم التحقق", "ثم التوقيع"] });
-note("closing", { say: "هذا هو الفرق بين من يستخدم الذكاء الاصطناعي ومن يُنجز به.", manage: "أعلن رسالة اليوم الأول من خطة الثلاثين غدًا." });
+note("closing", { say: "هذا هو الفرق بين من يستخدم الذكاء الاصطناعي ومن يُنجز به.", manage: "غدًا أرسل رسالة اليوم 1 من «متابعة رحلة الثلاثين» في تقرير الدفعة." });
 
 /* ───────── الانتقالات والأزمنة بعد إعادة الترتيب ───────── */
 const NX = { pre6: "الوحدة 1: الطلب الاحترافي والتحسين.", "q-context": "كلّفه كما تكلّف موظفًا جديدًا.", "q-spot": "شخّص قبل أن تعيد الكتابة.", "order-claude": "أمر التقرير وبطاقة الجودة.",
@@ -3287,7 +3344,7 @@ const NX = { pre6: "الوحدة 1: الطلب الاحترافي والتحسي
   "ex-gpt": "الوحدة 4: مختبرات Google.", "ex-gemini": "الوحدة 5: Copilot في Office.", "q-title": "موقف: بريد للإدارة قبل الاجتماع.", "scen-email": "تمرين: من التقرير إلى عرض وبريد.",
   "copilot-word": "Copilot داخل Excel: اسأل جدولك.", "ex-copilot": "الوحدة 6: الاستخدام الآمن والمسؤول.", governance: "قواعد على مقاس دورك.", "roles-rules": "اضبط إعداد الخصوصية.",
   "privacy-set": "الإخفاء في ثلاث خطوات.", "scen-integrity": "موقف: كشف الدرجات.", "scen-privacy": "الخط الأحمر في جهتك.", "cap-2": "لعبة الترتيب: خط الإنتاج (اختيارية)، أو مهمتك الحقيقية الآن.",
-  "order-pipeline": "مهمتك الحقيقية الآن.", achieve: "أين تقف؟ (اختيارية)، أو خطة 30 يومًا.", "stance-sign": "ما الذي قد يوقفك؟ (اختيارية)", plan30: "قبل الدورة وبعدها.",
+  "order-pipeline": "مهمتك الحقيقية الآن.", achieve: "أين تقف؟ (اختيارية)، أو رحلة الثلاثين يومًا.", "stance-sign": "ما الذي قد يوقفك؟ (اختيارية)", plan30: "قبل الدورة وبعدها.",
   prepost: "هل أصبحت قادرًا على الإنجاز؟", exit: "نتائج الفرق (اختيارية)، أو الختام.", "teams-board": "سؤال الختام (اختيارية).", "copilot-apps": "Copilot في يوم عملك.",
   "copilot-plan": "Copilot داخل Word وExcel (لمن لديه ترخيص).", "gemini-ex": "المساعد: أمر تكتبه مرة واحدة.", "claude-flow": "لعبة الترتيب.", "q-skill": "النافذة بجانب المحادثة.",
   "gpt-ui": "«حلّل الجدول» ليس سؤالًا.", "gemini-ui": "الأداة تقرأ من رفّك أنت.", "claude-ui": "لماذا الفهم أولًا؟", "sec-base": "ثلاث حقائق قبل أن تكتب.", "sec-claude": "أين يبدأ المبتدئ؟",
@@ -3334,6 +3391,103 @@ S.splice(0, S.length, ...out);
 for (const [id, v] of Object.entries(NX2)) { const s = S.find((x) => x.id === id); if (s) s.notes = { ...(s.notes || {}), next: v }; }
 })();
 </script>
+<script>window.DECK.journey = {
+  "rhythm": "ثلاث جلسات في الأسبوع، كل جلسة 20 دقيقة. اختر أيامك الثلاثة الآن والتزم بها.",
+  "how": [
+    "افتح الجلسة الحالية واقرأ «افعل» ثم نفّذها في الأداة.",
+    "اكتب ناتجك في الخانة واضغط «حفظ وأنجزت». لا تحتاج أن يكون كاملًا.",
+    "كل جلسة تملأ خطوة من خطوات مشروعك التسع، وفي الجلسة 12 تسلّم المشروع ليصحّحه المدرب."
+  ],
+  "weeks": [
+    { "n": 1, "title": "حدّد وثبّت", "from": 1, "to": 7, "out": "بطاقة مشروع: المشكلة، والنتيجة ومعيارها، والأداة." },
+    { "n": 2, "title": "أول مخرج", "from": 8, "to": 14, "out": "مدخلات آمنة، وأمر بالعناصر السبعة، والمخرج الأول محفوظًا." },
+    { "n": 3, "title": "تحقّق وحسّن", "from": 15, "to": 21, "out": "سجل تحقق من ثلاثة بنود على الأقل، وجولة تحسين بتشخيص." },
+    { "n": 4, "title": "سلّم وحوّله إلى نظام", "from": 22, "to": 30, "out": "المنتج النهائي مع التصريح، وقالب تعيد به المهمة، والتسليم." }
+  ],
+  "sessions": [
+    { "j": 1, "w": 1, "title": "اختر مشكلتك وصِفها",
+      "do": ["اختر مهمة حقيقية تتكرر أو تأخذ وقتًا، ويمكن أن تكون مهمتك في الوحدة 7.", "صِفها في ثلاثة أسطر: ما المهمة؟ ولمن؟ وكم تأخذ من وقتك عادة؟", "إن كانت كبيرة فاختر منها جزءًا يُنجز في أربعة أسابيع."],
+      "fields": [["s1", "المشكلة في ثلاثة أسطر", "ما المهمة، ولمن، وكم تأخذ من وقتك عادة؟"]],
+      "ex": { "student": "أقضي 6 ساعات أسبوعيًا في تلخيص محاضرات مقرر الإحصاء، وملخصاتي لا تساعدني في المراجعة للاختبار.",
+              "teacher": "أعدّ اختبار كل وحدة من الصفر في 4 ساعات تقريبًا، ولا أضمن تنوع مستويات أسئلته.",
+              "admin": "التقرير الشهري لأداء الفروع يأخذ يومين من عملي، ويصل إلى المدير بلا قرار واضح مطلوب منه.",
+              "other": "أكتب منشورات الجهة يدويًا كل أسبوع في 3 ساعات، ولا يوجد أسلوب موحد بينها." },
+      "stuck": "لا تبحث عن مشروع مثالي: اختر أكثر مهمة أزعجتك هذا الأسبوع." },
+    { "j": 2, "w": 1, "title": "حدّد النتيجة ومعيار قبولها",
+      "do": ["اكتب الشيء الذي سيكون بيدك في اليوم الثلاثين: ملف، أو اختبار، أو تقرير، أو قالب.", "اكتب ثلاثة معايير تُقاس بنعم أو لا: للدقة، وللشكل، وللوقت.", "قدّر الوقت الذي ستوفره مقارنة بطريقتك الآن."],
+      "fields": [["s2", "النتيجة ومعايير قبولها", "المنتج المطلوب، وثلاثة معايير تُقاس بنعم أو لا."]],
+      "ex": { "student": "ملخص لكل محاضرة في صفحة، مع 10 أسئلة مراجعة. المعايير: كل معلومة لها موضع في المحاضرة، ولا يزيد على صفحة، ويُنجز في 45 دقيقة.",
+              "teacher": "اختبار وحدة من 15 سؤالًا بثلاثة مستويات مع مفتاح إجابة. المعايير: كل سؤال من الوحدة، و5 أسئلة لكل مستوى، ويُنجز في ساعة.",
+              "admin": "تقرير شهري في صفحتين ينتهي بقرار مطلوب. المعايير: كل رقم مطابق للمصدر، وقرار واحد واضح، ويُنجز في 3 ساعات بدل يومين.",
+              "other": "قالب منشور أسبوعي بأسلوب الجهة. المعايير: يطابق دليل الهوية، ولا يزيد على 80 كلمة، ويُنجز في 30 دقيقة." },
+      "stuck": "اسأل نفسك: كيف سيعرف شخص آخر أن العمل جيد؟ جوابك هو المعيار." },
+    { "j": 3, "w": 1, "title": "اختر الأداة بالأسئلة الأربعة",
+      "do": ["أجب عن الأسئلة الأربعة: مصادري فقط؟ معلومة حديثة؟ ملف طويل أو جدول؟ عرض أو رسالة؟", "اكتب اسم الأداة التي اخترتها وسبب اختيارها.", "اكتب بديلًا تلجأ إليه إن تعذرت الأداة."],
+      "fields": [["s3", "الأداة وسببها والبديل", "اسم الأداة، وسبب اختيارها، والبديل إن تعذرت."]],
+      "ex": { "student": "Gemini Notebook؛ لأن الجواب يجب أن يأتي من محاضراتي وحدها. البديل: مشروع في Claude أرفع إليه المحاضرات.",
+              "teacher": "Gemini Notebook بوثيقة المنهج؛ لأن الأسئلة يجب أن تكون منها وحدها. البديل: مشروع في Claude.",
+              "admin": "ChatGPT لتحليل الجدول وحساب النسب؛ لأن المهمة جدول. البديل: Copilot في Excel.",
+              "other": "Gemini مع Nano Banana للصورة، وClaude للنص. البديل: Pomelli إن كان للجهة موقع." },
+      "stuck": "إن لم تتوفر الأداة الأنسب فابحث عن أداة فيها القدرة نفسها؛ القدرة أهم من الاسم." },
+    { "j": 4, "w": 2, "title": "جهّز مدخلات آمنة",
+      "do": ["اجمع الملفات والبيانات التي ستحتاجها.", "صنّف كل مدخل: أخضر يُرفع، وأصفر يُرفع بعد الإخفاء، وأحمر لا يُرفع أبدًا.", "أخفِ الأصفر: احذف ما لا يحتاجه التحليل، واستبدل ما تحتاجه للتمييز برمز."],
+      "fields": [["s4", "المدخلات بلون كل منها، وما أخفيته", "مثال: كشف الدرجات (أصفر): حذفت الأسماء والهويات واستبدلتها بـ«طالب 1»."]],
+      "ex": { "student": "محاضرات المقرر (أخضر). ملاحظات المجموعة (أصفر): حذفت أسماء الزملاء.",
+              "teacher": "وثيقة المنهج (أخضر). نتائج الطلاب السابقة (أصفر): استبدلت الأسماء بـ«طالب 1، 2…».",
+              "admin": "جدول المبيعات (أصفر): حذفت أسماء الموظفين وأرقام العملاء، وأبقيت الفروع رموزًا. العقود (أحمر): لم تُرفع.",
+              "other": "دليل الهوية والشعار (أخضر). صور العملاء (أحمر): لم تُرفع." },
+      "stuck": "إن شككت في لون مدخل فعامله على أنه أصفر وأخفِه." },
+    { "j": 5, "w": 2, "title": "اكتب الأمر بالعناصر السبعة",
+      "do": ["اكتب أمرك بالعناصر السبعة: الدور، والمهمة، والسياق، والمدخلات، والشكل، والقيود، والمعيار.", "اختم الأمر بطلب: «اسألني حتى ثلاثة أسئلة إن كان شيء ناقصًا».", "احفظ نص الأمر كما هو؛ ستعود إليه في التحسين والقالب."],
+      "fields": [["s5", "نص أمرك الأول", "الصق الأمر كما كتبته."]],
+      "prompt": "أنت [الدور]. مهمتك [المهمة] لـ[من سيقرأ أو يستخدم]. السياق: [لماذا نحتاجها ومتى]. اعتمد فقط على الملف المرفق. الشكل: [جدول أو نقاط أو صفحة]. القيود: لا تضف معلومة من خارج الملف، واكتب (غير موجود) إن لم تجد. المعيار: [معيار القبول من الجلسة 2]. قبل أن تبدأ: اسألني حتى ثلاثة أسئلة إن كان شيء ناقصًا.",
+      "stuck": "ابدأ بالقالب الجاهز واملأ ما بين القوسين فقط." },
+    { "j": 6, "w": 2, "title": "اطلب الفهم ثم المخرج الأول",
+      "do": ["ارفع الملف بعد الإخفاء، واطلب الفهم أولًا قبل أي إنتاج.", "صحّح ما فهمته الأداة خطأ، ثم شغّل أمرك.", "احفظ المخرج الأول كما خرج دون تعديل، في ملف خارج الأداة."],
+      "fields": [["s6", "المخرج الأول كما خرج", "الصقه، أو اذكر مكانه (اسم الملف أو الرابط)."]],
+      "prompt": "قبل أن تكتب أي شيء: اشرح في خمس نقاط ما فهمته من الملف المرفق، ثم توقف حتى أؤكد لك.",
+      "stuck": "إن خرج المخرج ضعيفًا فاحفظه كما هو: ضعفه مادة الأسبوع القادم." },
+    { "j": 7, "w": 3, "title": "طابق كل رقم مع مصدره",
+      "do": ["حدّد في المخرج كل رقم واسم وتاريخ.", "اطلب من الأداة استخراجها مع موضع كل منها في الملف.", "افتح الملف بنفسك وطابق ثلاثة منها على الأقل، وسجّل النتيجة."],
+      "fields": [["s7", "سجل التحقق", "لكل بند: ما فحصته، وأين، والنتيجة. وأي خطأ اكتشفته وصحّحته."]],
+      "prompt": "استخرج من هذا النص كل رقم واسم وتاريخ، في جدول: المعلومة | موضعها في الملف المرفق | مطابقة؟ واكتب (غير موجود) لما لا تجده في الملف.",
+      "stuck": "ثلاثة بنود تكفي للبداية؛ المهم أن تفتح المصدر بنفسك ولا تكتفي بكلام الأداة." },
+    { "j": 8, "w": 3, "title": "تحقّق من المصادر الخارجية",
+      "do": ["إن استعنت بمعلومة من خارج ملفاتك فافتح رابطها وتأكد أنها موجودة فعلًا.", "تحقق بطريقة مختلفة عن الجلسة السابقة: مرجع، أو حساب يدوي، أو سؤال صاحب الشأن.", "أضف ما وجدته إلى سجل التحقق."],
+      "fields": [["s7", "سجل التحقق (أضف إليه)", "البند الجديد: ما فحصته، وأين، والنتيجة."]],
+      "stuck": "إن لم تستخدم مصادر خارجية فاحسب رقمًا واحدًا بنفسك، أو اعرض معلومة على صاحب الشأن." },
+    { "j": 9, "w": 3, "title": "شخّص وحسّن جولة واحدة",
+      "do": ["قارن المخرج بمعاييرك الثلاثة: أي معيار لم يتحقق؟", "سمِّ العيب، وارجعه إلى عنصر من العناصر السبعة.", "اكتب جملة تحسين واحدة محددة، وشغّلها، وقارن قبل وبعد."],
+      "fields": [["s8", "التحسين", "العيب الذي سمّيته، وجملة التحسين، وما تغيّر."]],
+      "prompt": "قيّم هذا المخرج بمعايير القبول التالية: [المعايير]. حدّد أضعف نقطة واحدة، وأعد كتابة الجزء المرتبط بها فقط.",
+      "stuck": "لا تطلب «حسّنه»؛ قل ما العيب تحديدًا: طويل، أو ناقص، أو بلا رقم، أو بلا قرار." },
+    { "j": 10, "w": 4, "title": "المنتج النهائي والتصريح",
+      "do": ["اعرض المنتج على شخص سيستخدمه، ونفّذ ملاحظة واحدة منه.", "عدّل بيدك ما يلزم حتى يصلح دون تعديل آخر.", "أضف جملة التصريح، وسلّم المنتج لمن هو له."],
+      "fields": [["s9", "المنتج النهائي", "وصف المنتج، وجملة التصريح بالاستخدام، وهل سلّمته لمن هو له."]],
+      "ex": { "student": "ملخصات أربع محاضرات بأسئلة مراجعة. التصريح: «أُعدّ بمساعدة Gemini Notebook من محاضرات المقرر، وراجعته بنفسي». وفق سياسة المقرر.",
+              "teacher": "اختبار الوحدة الثالثة بمفتاح إجابة، طبّقته على شعبتين. التصريح: «أُعدّ بمساعدة أداة ذكاء اصطناعي وراجعه المعلم».",
+              "admin": "تقرير نوفمبر في صفحتين، سلّمته للمدير. التصريح: «أُعدّ بمساعدة ChatGPT من بيانات مُخفاة، وطابقتُ أرقامه مع النظام».",
+              "other": "أربعة منشورات نُشرت فعلًا. التصريح: «صُمّم بمساعدة الذكاء الاصطناعي وراجعه الفريق»." },
+      "stuck": "المنتج الجيد ليس الكامل؛ هو الذي يستخدمه صاحبه غدًا دون أن يعيد كتابته." },
+    { "j": 11, "w": 4, "title": "حوّل أمرك إلى قالب",
+      "do": ["خذ أمرك بعد التحسين، وضع المتغيرات بين قوسين مربعين.", "احفظه حيث ستجده: مشروع في Claude، أو مهارة في Gemini، أو ملف أوامرك.", "اكتب متى تستخدمه، وكم وقتًا يوفّر عليك."],
+      "fields": [["tpl", "القالب ومكان حفظه", "نص القالب، وأين حفظته، ومتى تستخدمه، والوقت الذي يوفّره."]],
+      "prompt": "حوّل هذا الأمر إلى قالب أعيد استخدامه: ضع كل ما يتغير بين قوسين مربعين، وأضف في أوله سطرًا يشرح متى أستخدمه.",
+      "stuck": "القالب الناجح هو الذي تستخدمه مرة ثانية؛ جرّبه على مهمة جديدة هذا الأسبوع." },
+    { "j": 12, "w": 4, "title": "سلّم مشروعك",
+      "do": ["راجع الخطوات التسع: كل خانة فيها دليلها.", "أضف رابط المنتج بعد إخفاء أي بيانات أشخاص (اختياري).", "اضغط «سلّم المشروع» قبل اليوم الثلاثين؛ يصحّحه المدرب ببطاقة من 100 درجة وتصلك النتيجة هنا."],
+      "fields": [],
+      "stuck": "إن بقيت خانة ناقصة فاكتب فيها ما أنجزته فعلًا؛ التسليم الناقص أفضل من عدم التسليم." }
+  ],
+  "messages": [
+    { "day": 1, "title": "اليوم 1: البداية", "text": "مرحبًا {name}، تبدأ اليوم رحلة الثلاثين يومًا. افتح رابطك الشخصي وابدأ الجلسة 1 (20 دقيقة): اختر مشكلتك وصِفها.\n{link}" },
+    { "day": 7, "title": "اليوم 7: بطاقة المشروع", "text": "{name}، انتهى الأسبوع الأول. المطلوب الآن بطاقة مشروعك: المشكلة، والنتيجة ومعيارها، والأداة (الجلسات 1 إلى 3). إن تعثرت فصغّر المهمة ولا تؤجلها.\n{link}" },
+    { "day": 15, "title": "اليوم 15: منتصف الرحلة", "text": "{name}، نحن في منتصف الرحلة. المطلوب حتى الآن: المخرج الأول محفوظًا كما خرج (الجلسة 6). هذا الأسبوع: التحقق والتحسين.\n{link}" },
+    { "day": 25, "title": "اليوم 25: خمسة أيام متبقية", "text": "{name}، بقيت خمسة أيام. أكمل المنتج النهائي والقالب، ثم سلّم من الجلسة 12 قبل {until}.\n{link}" },
+    { "day": 30, "title": "اليوم 30: آخر يوم للتسليم", "text": "{name}، اليوم آخر يوم لتسليم مشروعك. التسليم الناقص أفضل من عدمه: اكتب ما أنجزته فعلًا واضغط «سلّم المشروع».\n{link}" }
+  ]
+}
+;</script>
 <script>/* عارض الشرائح لشاشة العرض: الشرائح الثابتة + طبقة الأنشطة الحية. */
 window.RD = (() => {
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -3800,7 +3954,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v17";
+const MARK = "deck:ai-zero-to-done:v18";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
@@ -3869,7 +4023,8 @@ function msg(e) {
     ["invalid_text", "النص فارغ أو طويل جدًا."], ["forbidden", "لا صلاحية لك على هذه الجلسة."], ["invalid_state", "لا يمكن تنفيذ هذا الآن."], ["not_trainer", "هذا الحساب ليس حساب مدرب."],
     ["Invalid login", "البريد أو كلمة المرور غير صحيحة."], ["invalid_display_key", "انتهت صلاحية رابط الشاشة؛ اختر الجلسة من جديد."], ["Failed to fetch", "لا يوجد اتصال بالإنترنت…"],
     ["project_closed", "انتهت مدة التسليم (30 يومًا من نهاية الجلسة)."], ["project_graded", "صُحّح مشروعك؛ لا يمكن تعديله الآن."], ["invalid_evidence", "اكتب دليل خطوة واحدة على الأقل (حتى 1500 حرف لكل خطوة)."],
-    ["invalid_url", "الرابط يجب أن يبدأ بـ https://"], ["invalid_scores", "درجات غير صحيحة؛ راجع حدود كل معيار."], ["invalid_track", "اختر فئة صحيحة."], ["team_done", "أرسل زميل من فريقك إجابة الفريق بالفعل."]];
+    ["invalid_url", "الرابط يجب أن يبدأ بـ https://"], ["invalid_scores", "درجات غير صحيحة؛ راجع حدود كل معيار."], ["invalid_track", "اختر فئة صحيحة."], ["team_done", "أرسل زميل من فريقك إجابة الفريق بالفعل."],
+    ["invalid_key", "هذا الرابط لم يعد صالحًا؛ اطلب رابطك الجديد من المدرب."], ["steps_missing", "أكمل الخطوات التسع قبل التسليم."], ["invalid_step", "جلسة غير صحيحة."]];
   for (const [k, v] of map) if (m.includes(k)) return v;
   return "حدث خطأ غير متوقع. حاول مرة أخرى.";
 }
@@ -4642,7 +4797,7 @@ async function Join(rawCode) {
   function body(it, s, st) {
     if (kitOpen && KIT && g.session.status === "ended") return kitCard("");
     if (g.session.status === "ended") {
-      return `<a class="p-proj" href="#/project/${code}"><span>📦</span><span><b>سلّم مشروعك الكامل</b><small>الصفحة مفتوحة 30 يومًا من نهاية الجلسة</small></span><i>←</i></a>${waBlock()}<section class="p-card center"><div class="p-tr c">${RD.portrait()}<div><small>شكرًا لحضورك</small><b>د. ياسر زمل</b></div></div><h2>انتهت الجلسة 🎉</h2><p class="p-big">مجموعك <b class="ltr">${g.me.points}</b> نقطة — ترتيبك <b class="ltr">${g.me.rank}</b></p>
+      return `<a class="p-proj" href="#/project/${code}"><span>🗓️</span><span><b>ابدأ رحلة الثلاثين يومًا</b><small>12 جلسة قصيرة تكمل بها مشروعك، ورابطك الشخصي لأي جهاز</small></span><i>←</i></a>${waBlock()}<section class="p-card center"><div class="p-tr c">${RD.portrait()}<div><small>شكرًا لحضورك</small><b>د. ياسر زمل</b></div></div><h2>انتهت الجلسة 🎉</h2><p class="p-big">مجموعك <b class="ltr">${g.me.points}</b> نقطة — ترتيبك <b class="ltr">${g.me.rank}</b></p>
         ${g.feedback_given ? `<p class="p-ok">وصل تقييمك. شكرًا لك.</p>` : `<p>كيف تقيّم التجربة؟</p><div class="stars">${[1, 2, 3, 4, 5].map((n) => `<button data-star="${n}" class="${n <= feedback ? "on" : ""}" aria-label="${n} من 5">★</button>`).join("")}</div>
         <textarea name="fc" rows="3" maxlength="1000" placeholder="ملاحظة (اختياري)">${esc(text)}</textarea><button class="m-btn" data-send="fb" ${!feedback || sending ? "disabled" : ""}>إرسال التقييم</button>`}</section>`;
     }
@@ -4898,23 +5053,50 @@ async function Join(rawCode) {
   }
 }
 
-/* ═══════════ تسليم المشروع بعد الجلسة (30 يومًا) ═══════════ */
+/* ═══════════ رحلة الثلاثين يومًا: رابط شخصي يعمل من أي جهاز ═══════════ */
+// الدخول من جوال الجلسة: نحوّل رمز المتدرب إلى رابطه الشخصي ثم نفتح الرحلة
 async function Project(rawCode) {
   document.body.className = "m join proj";
   const code = String(decodeURIComponent(rawCode || "")).toUpperCase();
-  const saved = store.get(`st-guest-${code}`), P = DECK.project;
+  const saved = store.get(`st-guest-${code}`);
   if (!saved?.token) {
-    app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card"><p class="m-kick">تسليم المشروع</p><h1>افتح الصفحة من جوالك نفسه</h1><p class="m-soft">تعمل هذه الصفحة من الجوال الذي دخلت به الجلسة <b class="ltr">${esc(code)}</b>. إن غيّرت جوالك أو مسحت بيانات المتصفح، أرسل مشروعك للمدرب بنموذج بطاقة الإنجاز في الحقيبة.</p>${waLink()}</div></main>`);
+    app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card"><p class="m-kick">رحلة الثلاثين يومًا</p><h1>افتح رابطك الشخصي</h1><p class="m-soft">هذه الصفحة تعمل من الجوال الذي دخلت به الجلسة. إن غيّرت جهازك فافتح رابطك الشخصي الذي حفظته، أو اطلبه من المدرب عبر واتساب.</p><a class="m-btn" href="https://wa.me/966557798618" target="_blank" rel="noopener">اطلب رابطك من المدرب</a></div></main>`);
     return;
   }
-  const token = saved.token;
-  let d = null, ev = {}, url = "", err = "", ok = "", busy = false, dirty = false;
+  app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card"><p class="m-soft">جارٍ فتح رحلتك…</p></div></main>`);
+  try { const key = await call("journey_link", { p_token: saved.token }); store.set("st-journey", key); location.replace(`#/j/${key}`); }
+  catch (e) { app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card"><p class="m-err">${esc(msg(e))}</p></div></main>`); }
+}
+
+async function Journey(rawKey) {
+  document.body.className = "m join proj jny";
+  const key = String(decodeURIComponent(rawKey || "")).toLowerCase(), J = DECK.journey, P = DECK.project;
+  const link = `${location.origin}${location.pathname}#/j/${key}`;
+  let d = null, err = "", okMsg = "", busy = 0, draft = {}, dirty = false, openJ = null, url = "", howOpen = false;
+  const day = 864e5;
+  const fmt = (t, o = { day: "numeric", month: "long" }) => new Date(t).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", o);
+  const isDone = (j) => !!d?.done?.[`j${j}`];
+  const doneN = () => J.sessions.filter((s) => isDone(s.j)).length;
+  const nextJ = () => (J.sessions.find((s) => !isDone(s.j)) || J.sessions[J.sessions.length - 1]).j;
+  const val = (k) => (k in draft ? draft[k] : d?.evidence?.[k] || "");
+  const dayN = () => Math.max(1, Math.min(30, Math.floor((new Date(d.server_now) - new Date(d.start)) / day) + 1));
+  const track = () => (d?.me?.track && d.me.track !== "unknown" ? d.me.track : "other");
+  const TRL = { student: "طالب", teacher: "معلم", admin: "إداري", other: "عام" };
+  const missing = () => P.steps.map((s, i) => [i + 1, s[0]]).filter(([i]) => !String(d.evidence?.[`s${i}`] || "").trim());
+  const stepOwner = (k) => J.sessions.find((s) => s.fields.some((f) => f[0] === k))?.j;
+
   async function load() {
-    try { d = await call("guest_project", { p_token: token }); ev = { ...(d.sub?.evidence || {}) }; url = d.sub?.product_url || ""; dirty = false; }
-    catch (e) { err = msg(e); if (String(e.message).includes("invalid_token")) d = null; }
+    try { d = await call("journey_get", { p_key: key }); store.set("st-journey", key); url = d.sub?.product_url || ""; if (openJ === null) openJ = nextJ(); howOpen = !doneN(); }
+    catch (e) { err = msg(e); d = null; }
     paint();
   }
-  const filledN = () => P.steps.filter((_, i) => (ev[`s${i + 1}`] || "").trim()).length;
+  function status() {
+    if (d.sub?.graded_at) return ["done", "صُحّح مشروعك"];
+    if (d.sub) return ["done", "سلّمت مشروعك؛ بانتظار التصحيح"];
+    const exp = Math.min(12, Math.floor((dayN() * 12) / 30)), n = doneN();
+    if (n >= exp) return ["ok", "أنت على المسار"];
+    return ["late", `متأخر ${exp - n} ${exp - n === 1 ? "جلسة" : "جلسات"} عن المسار`];
+  }
   function gradeBox(sub) {
     if (!sub?.graded_at) return "";
     const L = P.levels[sub.grade_level] || ["—", ""];
@@ -4923,43 +5105,92 @@ async function Project(rawCode) {
       <ul class="pj-rub">${P.rubric.map((r, i) => `<li><span>${esc(r[0])}</span><b class="ltr">${sub.grade?.[`c${i + 1}`] ?? "—"}/${r[1]}</b></li>`).join("")}</ul>
       ${sub.grade_note ? `<p class="pj-note"><b>ملاحظة المدرب:</b> ${esc(sub.grade_note)}</p>` : ""}</section>`;
   }
+  function session(s) {
+    const done = isDone(s.j), can = d.can_edit, ex = s.ex?.[track()];
+    const fields = s.fields.map(([k, lab, hint]) => `<label class="jn-f"><b>${esc(lab)}</b><small>${esc(hint)}</small><textarea name="f-${k}" rows="${k === "s5" || k === "s6" || k === "tpl" ? 6 : 4}" maxlength="1500" ${can ? "" : "readonly"}>${esc(val(k))}</textarea></label>`).join("");
+    let foot = "";
+    if (s.j === 12) {
+      const miss = missing();
+      foot = `<ul class="jn-chk">${P.steps.map((st, i) => { const has = String(d.evidence?.[`s${i + 1}`] || "").trim(); return `<li class="${has ? "y" : "n"}"><span>${has ? "✓" : "—"}</span>${i + 1}. ${esc(st[0])}${has ? "" : ` <button class="jn-go" data-go="${stepOwner(`s${i + 1}`)}">الجلسة ${stepOwner(`s${i + 1}`)}</button>`}</li>`; }).join("")}</ul>
+        <label class="pj-url"><b>رابط المنتج (اختياري)</b><small>Google Drive أو OneDrive أو أي رابط مشاركة، بعد إخفاء بيانات الأشخاص.</small><input name="url" type="url" dir="ltr" inputmode="url" maxlength="500" value="${esc(url)}" ${can ? "" : "readonly"}></label>
+        ${d.sub ? `<p class="p-ok">سُلّم في ${fmt(d.sub.submitted_at)}${d.sub.updated_at && d.sub.updated_at !== d.sub.submitted_at ? ` • آخر تحديث ${fmt(d.sub.updated_at)}` : ""}${d.sub.graded_at ? " • صُحّح" : " • بانتظار التصحيح"}</p>` : ""}
+        ${can ? `<button class="m-btn" data-submit ${busy || miss.length ? "disabled" : ""}>${d.sub ? "تحديث التسليم" : "سلّم المشروع"}</button>${miss.length ? `<p class="p-soft">بقي ${miss.length} من 9 خطوات قبل التسليم.</p>` : `<p class="p-soft">يمكنك التحديث حتى يصحّحه المدرب.</p>`}` : ""}`;
+    } else if (can) {
+      foot = `<div class="jn-act"><button class="m-btn" data-save="${s.j}" ${busy ? "disabled" : ""}>${done ? "حفظ التعديل" : "حفظ وأنجزت ✓"}</button>${done ? `<button class="m-btn alt" data-undo="${s.j}" ${busy ? "disabled" : ""}>لم أنجزها بعد</button>` : `<button class="m-btn alt" data-draft="${s.j}" ${busy ? "disabled" : ""}>حفظ دون إنجاز</button>`}</div>`;
+    }
+    return `<details class="jn-s ${done ? "done" : ""} ${s.j === nextJ() && !done ? "cur" : ""}" data-j="${s.j}" ${openJ === s.j ? "open" : ""}>
+      <summary><span class="jn-n ltr">${done ? "✓" : s.j}</span><span class="jn-t"><b>${esc(s.title)}</b><small>الجلسة ${s.j} • ${s.j === 12 ? "10 دقائق" : "20 دقيقة"}${done ? ` • أنجزتها ${fmt(d.done[`j${s.j}`])}` : ""}</small></span></summary>
+      <div class="jn-b"><p class="jn-h">افعل</p><ol class="jn-do">${s.do.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        ${s.prompt ? `<div class="jn-pr"><p class="jn-h">أمر جاهز: انسخه واملأ ما بين القوسين</p><div class="p-prompt">${esc(s.prompt)}</div><button class="m-btn alt" data-copy="p${s.j}">نسخ الأمر</button></div>` : ""}
+        ${ex ? `<div class="jn-ex"><p class="jn-h">مثال (${TRL[track()]})</p><p>${esc(ex)}</p></div>` : ""}
+        ${fields}
+        <p class="jn-stuck"><b>إن تعثرت:</b> ${esc(s.stuck)}</p>${foot}</div></details>`;
+  }
   function paint() {
-    if (!d) { app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card">${err ? `<p class="m-err">${esc(err)}</p>` : `<p class="m-soft">جارٍ التحميل…</p>`}</div></main>`); return; }
-    const until = d.open_until ? new Date(d.open_until) : null, left = until ? Math.max(0, Math.ceil((until - new Date(d.server_now)) / 86400000)) : null;
-    const can = d.can_edit, n = filledN();
-    const ae = document.activeElement?.name, caret = document.activeElement?.selectionStart, y = window.scrollY;
+    if (!d) { app.innerHTML = isolate(`<main class="m-wrap"><div class="m-card">${err ? `<p class="m-kick">رحلة الثلاثين يومًا</p><h1>الرابط غير صالح</h1><p class="m-err">${esc(err.includes("غير") ? err : err)}</p><p class="m-soft">ربما أنشأ المدرب لك رابطًا جديدًا. اطلبه عبر واتساب.</p><a class="m-btn" href="https://wa.me/966557798618" target="_blank" rel="noopener">تواصل مع المدرب</a>` : `<p class="m-soft">جارٍ التحميل…</p>`}</div></main>`); return; }
+    const y = window.scrollY, ae = document.activeElement?.name, caret = document.activeElement?.selectionStart;
+    const n = doneN(), dn = dayN(), [stc, stt] = status(), start = new Date(d.start), until = d.open_until ? new Date(d.open_until) : new Date(start.getTime() + 30 * day);
+    const cw = J.weeks.find((w) => dn >= w.from && dn <= w.to) || J.weeks[3], nx = J.sessions.find((s) => s.j === nextJ());
+    const wa = `https://wa.me/?text=${encodeURIComponent(`رابط رحلتي في دورة «الذكاء الاصطناعي… من الصفر إلى الإنجاز» (30 يومًا):\n${link}`)}`;
     app.innerHTML = isolate(`<header class="p-top"><div><b>${esc(d.me.name)}</b></div><div class="p-pts">${esc(d.session.title)}</div></header>
-      <main class="p-main"><section class="p-card"><p class="m-kick">المشروع الختامي</p><h2>سلّم مشروعك: دليل الخطوات التسع</h2>
-        <p class="p-soft">${!d.is_open ? "انتهت مدة التسليم." : until ? `متبقٍ <b class="ltr">${left}</b> يومًا (حتى ${until.toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long" })}).` : "الجلسة جارية؛ تبقى الصفحة مفتوحة 30 يومًا بعد نهايتها."} أخفِ أي بيانات أشخاص قبل اللصق أو الرفع.</p>
-        <div class="p-meter"><i style="width:${Math.round((n / 9) * 100)}%"></i><span><b class="ltr">${n}/9</b> خطوات</span></div>
-        ${d.sub ? `<p class="p-ok">آخر حفظ: ${new Date(d.sub.updated_at).toLocaleString("ar-SA-u-ca-gregory", { dateStyle: "medium", timeStyle: "short" })}${d.sub.graded_at ? " • صُحّح" : " • بانتظار التصحيح"}</p>` : ""}</section>
+      <main class="p-main jn-main">
+      <section class="p-card jn-hero"><p class="m-kick">رحلة الثلاثين يومًا</p>
+        <h2>${d.session.status === "ended" ? `اليوم <b class="ltr">${dn}</b> من 30 • الأسبوع ${cw.n}` : "تبدأ رحلتك بعد ختام الجلسة"}</h2>
+        <div class="p-meter"><i style="width:${Math.round((n / 12) * 100)}%"></i><span><b class="ltr">${n}/12</b> جلسة</span></div>
+        <p class="jn-st ${stc}">${esc(stt)}</p>
+        ${!d.sub && d.is_open ? `<button class="m-btn" data-go="${nx.j}">ابدأ جلستك التالية: ${nx.j}. ${esc(nx.title)}</button>` : ""}
+        <p class="p-soft">${d.is_open ? `آخر موعد للتسليم: <b>${fmt(until, { weekday: "long", day: "numeric", month: "long" })}</b>` : "انتهت مدة الرحلة والتسليم."}</p></section>
+      <section class="p-card jn-link"><p class="m-kick">رابطك الشخصي</p><p class="p-soft">يفتح رحلتك ومشروعك من أي جهاز. احفظه الآن، ولا تشاركه مع غيرك.</p>
+        <input readonly dir="ltr" value="${esc(link)}" aria-label="رابطك الشخصي">
+        <div class="jn-act"><button class="m-btn alt" data-copy="link">نسخ الرابط</button><a class="m-btn alt" href="${wa}" target="_blank" rel="noopener">أرسله لنفسي واتساب</a></div></section>
+      <details class="p-card jn-how" ${howOpen ? "open" : ""}><summary><b>كيف تعمل الرحلة؟</b></summary><p class="jn-rh">${esc(J.rhythm)}</p><ol>${J.how.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></details>
       ${gradeBox(d.sub)}
-      ${P.steps.map(([h, hint], i) => `<section class="p-card pj-step ${(ev[`s${i + 1}`] || "").trim() ? "ok" : ""}"><label><span class="pj-n ltr">${i + 1}</span><b>${esc(h)}</b><small>${esc(hint)}</small>
-        <textarea name="s${i + 1}" rows="${i === 4 || i === 5 ? 5 : 3}" maxlength="1500" ${can ? "" : "readonly"}>${esc(ev[`s${i + 1}`] || "")}</textarea></label></section>`).join("")}
-      <section class="p-card"><label class="pj-url"><b>رابط المنتج (اختياري)</b><small>Google Drive أو OneDrive أو أي رابط مشاركة، بعد الإخفاء.</small><input name="url" type="url" dir="ltr" inputmode="url" maxlength="500" placeholder="https://" value="${esc(url)}" ${can ? "" : "readonly"}></label>
-        ${err ? `<p class="m-err">${esc(err)}</p>` : ""}${ok ? `<p class="p-ok">${esc(ok)}</p>` : ""}
-        ${can ? `<button class="m-btn" data-save ${busy || !n ? "disabled" : ""}>${busy ? "جارٍ الحفظ…" : d.sub ? "حفظ التعديلات" : "تسليم المشروع"}</button><p class="p-soft">${n ? "يمكنك التعديل حتى يصحّح المدرب." : "اكتب دليل خطوة واحدة على الأقل لتفعيل الحفظ."}</p>` : `<p class="p-soft">${d.is_open ? "صُحّح المشروع، فأُقفل التعديل." : "انتهت مدة التسليم."}</p>`}</section>
-      ${waLink()}</main>`);
+      ${J.weeks.map((w) => { const ss = J.sessions.filter((s) => s.w === w.n), k = ss.filter((s) => isDone(s.j)).length, a = new Date(start.getTime() + (w.from - 1) * day), b = new Date(start.getTime() + (w.to - 1) * day);
+        return `<section class="jn-week ${w === cw && d.session.status === "ended" ? "now" : ""}"><header><span class="jn-wn">الأسبوع ${w.n}</span><h3>${esc(w.title)}</h3><small>${d.session.status === "ended" ? `${fmt(a, { day: "numeric", month: "short" })} – ${fmt(b, { day: "numeric", month: "short" })} • ` : ""}<b class="ltr">${k}/${ss.length}</b></small></header>
+          <p class="jn-out"><b>تخرج منه بـ:</b> ${esc(w.out)}</p>${ss.map(session).join("")}</section>`; }).join("")}
+      ${err ? `<p class="m-err">${esc(err)}</p>` : ""}${okMsg ? `<p class="p-ok">${esc(okMsg)}</p>` : ""}
+      <a class="wa" href="https://wa.me/966557798618?text=${encodeURIComponent("السلام عليكم د. ياسر، عندي سؤال عن مشروع الثلاثين يومًا: ")}" target="_blank" rel="noopener"><span><b>تعثرت أو عندك سؤال؟ تواصل مع المدرب</b><small class="ltr">0557798618</small></span></a></main>`);
     window.scrollTo(0, y);
     if (ae) { const el = app.querySelector(`[name="${ae}"]`); if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(caret, caret); } catch (e) { /* */ } } }
-    app.querySelectorAll("textarea[name^=s]").forEach((el) => el.addEventListener("input", () => {
-      const before = filledN(); ev[el.name] = el.value; dirty = true; ok = "";
-      el.closest(".pj-step").classList.toggle("ok", !!el.value.trim());
-      if (!before !== !filledN()) paint(); else { const m = app.querySelector(".p-meter"); m.querySelector("i").style.width = Math.round((filledN() / 9) * 100) + "%"; m.querySelector("b").textContent = `${filledN()}/9`; }
-    }));
-    app.querySelector("[name=url]")?.addEventListener("input", (e) => { url = e.target.value; dirty = true; ok = ""; });
   }
-  function waLink() { return `<a class="wa" href="https://wa.me/966557798618" target="_blank" rel="noopener"><span><b>سؤال عن المشروع؟ تواصل عبر واتساب</b><small class="ltr">0557798618</small></span></a>`; }
+  app.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.name?.startsWith("f-")) { const k = el.name.slice(2); draft[k] = el.value; dirty = true; okMsg = ""; app.querySelectorAll(`[name="f-${k}"]`).forEach((x) => { if (x !== el) x.value = el.value; }); }
+    else if (el.name === "url") { url = el.value; dirty = true; }
+  });
+  app.addEventListener("toggle", (e) => { const t = e.target; if (t.matches?.("details.jn-s") && t.open) openJ = Number(t.dataset.j); else if (t.matches?.("details.jn-how")) howOpen = t.open; }, true);
+  async function save(j, doneFlag) {
+    const s = J.sessions.find((x) => x.j === j), fields = Object.fromEntries(s.fields.map(([k]) => [k, String(val(k))]));
+    busy++; err = ""; paint(); FEEL.tap();
+    try {
+      const r = await call("journey_save", { p_key: key, p_j: j, p_fields: fields, p_done: doneFlag });
+      d.evidence = r.evidence; d.done = r.done; s.fields.forEach(([k]) => delete draft[k]); dirty = Object.keys(draft).length > 0;
+      if (doneFlag === true) { FEEL.success(); flashSent(`أنجزت الجلسة ${j}`); okMsg = ""; openJ = nextJ(); }
+      else okMsg = doneFlag === false ? `أُعيدت الجلسة ${j} إلى غير منجزة.` : "حُفظت المسودة ✓";
+    } catch (er) { err = msg(er); }
+    busy--; paint();
+    if (doneFlag === true) app.querySelector(`details[data-j="${openJ}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   app.onclick = async (e) => {
-    const b = e.target.closest("[data-save]"); if (!b || b.disabled || busy) return;
-    const evidence = Object.fromEntries(P.steps.map((_, i) => [`s${i + 1}`, String(ev[`s${i + 1}`] || "")]));
-    const u = url.trim();
-    if (u && !/^https?:\/\/\S+$/i.test(u)) { err = "الرابط يجب أن يبدأ بـ https://"; paint(); return; }
-    busy = true; err = ""; paint();
-    FEEL.tap();
-    try { await call("guest_project_save", { p_token: token, p_evidence: evidence, p_url: u || null }); ok = "تم الحفظ ✓"; FEEL.success(); flashSent("تم حفظ مشروعك"); await load(); }
-    catch (er) { err = msg(er); }
-    busy = false; paint();
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    if (b.dataset.go) { e.preventDefault(); openJ = Number(b.dataset.go); paint(); app.querySelector(`details[data-j="${openJ}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (b.dataset.copy) {
+      const v = b.dataset.copy === "link" ? link : J.sessions.find((s) => `p${s.j}` === b.dataset.copy)?.prompt || "";
+      try { await navigator.clipboard.writeText(v); b.textContent = "تم النسخ ✓"; } catch (er) { b.textContent = "تعذّر النسخ"; }
+      return;
+    }
+    if (b.dataset.save) return save(Number(b.dataset.save), true);
+    if (b.dataset.draft) return save(Number(b.dataset.draft), null);
+    if (b.dataset.undo) return save(Number(b.dataset.undo), false);
+    if (b.dataset.submit !== undefined) {
+      const u = url.trim();
+      if (u && !/^https?:\/\/\S+$/i.test(u)) { err = "الرابط يجب أن يبدأ بـ https://"; paint(); return; }
+      if (Object.keys(draft).length) { err = "احفظ الجلسات التي عدّلتها أولًا، ثم سلّم."; paint(); return; }
+      busy++; err = ""; paint(); FEEL.tap();
+      try { await call("journey_submit", { p_key: key, p_url: u || null }); FEEL.success(); flashSent("سُلّم مشروعك"); dirty = false; await load(); }
+      catch (er) { err = msg(er); }
+      busy--; paint();
+    }
   };
   window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
   load();
@@ -5184,7 +5415,7 @@ const RPT = (() => {
         <div class="rp-card"><h2>🏅 بطاقة الإنجاز ${a && a.n ? `<small>${a.n} • اجتاز ${a.passed}</small>` : ""}</h2>${achRows}${a && a.n ? `<p class="muted">الاجتياز: 7 بنود فأكثر منها البندان 4 و7. أضعف بند هو أضعف مهارة في الدفعة.</p>` : ""}</div>
         <div class="rp-card"><h2>📦 المشاريع بعد الدورة <small>30 يومًا</small></h2>
           <div class="pjs"><div><b class="ltr">${p.n || 0}</b><span>سُلّم من ${r.n}</span></div><div><b class="ltr">${p.graded || 0}</b><span>صُحّح</span></div><div><b class="ltr">${p.avg ?? "—"}</b><span>متوسط /100</span></div><div><b class="ltr">${(p.mastery || 0) + (p.pass || 0)}</b><span>متقن أو مجتاز</span></div></div>
-          <button class="cp" data-r="projects">📝 فتح المشاريع وتصحيحها</button></div>
+          <div class="fl-act"><button class="cp" data-r="follow">🗓️ متابعة رحلة الثلاثين</button><button class="cp" data-r="projects">📝 فتح المشاريع وتصحيحها</button></div></div>
       </section>`;
   }
 
@@ -5241,6 +5472,76 @@ const RPT = (() => {
         try { await call("project_grade", { p_session: sid, p_member: id, p_scores: scores, p_excl: dr.ex.slice().sort(), p_note: dr.note || null }); delete draft[id]; openId = null; await load(); }
         catch (er) { err = msg(er); }
         busy = false; paint();
+      }
+    };
+    load();
+  }
+
+  /* ───── متابعة رحلة الثلاثين: من بدأ، ومن تأخر، ومن توقف، ورابط كل متدرب ───── */
+  async function Follow(sid) {
+    document.body.className = "m remote rep";
+    await gate("متابعة الثلاثين");
+    const J = DECK.journey, P = DECK.project, day = 864e5;
+    let d = null, err = "", flt = "need", openId = null, busy = false;
+    const base = `${location.origin}${location.pathname}`;
+    const linkOf = (x) => `${base}#/j/${x.key}`;
+    const fmt = (t) => new Date(t).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long" });
+    async function load() { try { d = await call("journey_list", { p_session: sid }); } catch (e) { err = msg(e); } paint(); }
+    const dayN = () => (d.session.ended_at ? Math.max(1, Math.min(30, Math.floor((new Date(d.server_now) - new Date(d.session.ended_at)) / day) + 1)) : 0);
+    const nDone = (x) => J.sessions.filter((s) => x.done?.[`j${s.j}`]).length;
+    const ago = (t) => { if (!t) return "لا نشاط بعد"; const n = Math.floor((new Date(d.server_now) - new Date(t)) / day); return n <= 0 ? "اليوم" : n === 1 ? "أمس" : `منذ ${n} أيام`; };
+    function st(x) {
+      if (x.graded_at) return ["done", `صُحّح ${x.grade_total}/100`];
+      if (x.submitted_at) return ["done", "سلّم"];
+      const dn = dayN(), n = nDone(x), idle = x.last_at ? (new Date(d.server_now) - new Date(x.last_at)) / day : dn;
+      if (!dn) return ["wait", "قبل البداية"];
+      if (!n && !x.last_at) return [dn > 3 ? "stop" : "wait", "لم يبدأ"];
+      if (idle >= 7) return ["stop", "متوقف"];
+      if (n < Math.floor((dn * 12) / 30) - 1) return ["late", "متأخر"];
+      return ["ok", "على المسار"];
+    }
+    const stage = () => [...J.messages].reverse().find((m) => m.day <= Math.max(1, dayN())) || J.messages[0];
+    const until = () => (d.session.open_until ? fmt(d.session.open_until) : "");
+    const fill = (t, x) => t.replace("{name}", x ? x.name : "زملائي الكرام").replace("{until}", until() || "اليوم الثلاثين").replace("{link}", x ? linkOf(x) : "(رابطك الشخصي في صفحتك على المنصة، أو اطلبه مني)");
+    function paint() {
+      const y = window.scrollY;
+      const items = d?.items || [], S = items.map((x) => [x, st(x)]);
+      const cnt = (k) => S.filter(([, s]) => s[0] === k).length, need = S.filter(([, s]) => ["late", "stop"].includes(s[0]) || s[1] === "لم يبدأ");
+      const list = flt === "need" ? need : flt === "done" ? S.filter(([, s]) => s[0] === "done") : S;
+      const m = d && stage();
+      app.innerHTML = isolate(`<header class="r-top rp-top"><button class="r-btn ghost" data-r="back">→ تقرير الدفعة</button><b>🗓️ متابعة الثلاثين</b></header><main class="rp fl">
+        ${err ? `<p class="m-err">${esc(err)}</p>` : ""}
+        ${!d ? `<p class="m-soft rp-load">جارٍ التحميل…</p>` : `<section class="rp-hero"><div class="rp-id"><p class="rp-kick">${esc(d.session.title)}</p>
+          <h1>${dayN() ? `اليوم ${dayN()} من 30` : "تبدأ الرحلة عند إنهاء الجلسة"}</h1><p>${until() ? `آخر موعد للتسليم: ${until()}` : ""}</p></div></section>
+        <div class="fl-k"><div><b class="ltr">${items.length}</b><span>متدرب</span></div><div><b class="ltr">${items.filter((x) => nDone(x) || x.last_at).length}</b><span>بدأوا</span></div><div class="ok"><b class="ltr">${cnt("ok")}</b><span>على المسار</span></div><div class="late"><b class="ltr">${cnt("late") + cnt("stop")}</b><span>متأخر أو متوقف</span></div><div class="done"><b class="ltr">${cnt("done")}</b><span>سلّموا</span></div></div>
+        <section class="rp-card fl-msg"><h2>💬 رسالة اليوم المقترحة <small>${esc(m.title)}</small></h2><p class="fl-txt">${esc(fill(m.text, null))}</p>
+          <div class="fl-act"><button class="cp" data-cp="group">نسخ للمجموعة</button><a class="cp" href="https://wa.me/?text=${encodeURIComponent(fill(m.text, null))}" target="_blank" rel="noopener">إرسال عبر واتساب</a></div>
+          <details><summary>كل رسائل المتابعة (الأيام 1، 7، 15، 25، 30)</summary>${J.messages.map((x, i) => `<div class="fl-m"><b>${esc(x.title)}</b><p>${esc(fill(x.text, null))}</p><button class="cp" data-cp="m${i}">نسخ</button></div>`).join("")}</details>
+          <p class="muted">الرسالة الفردية لكل متدرب (بالأسفل) تحمل رابطه الشخصي. الإرسال يدوي من واتساب؛ المنصة لا ترسل رسائل تلقائيًا.</p></section>
+        <div class="pg-tabs"><button data-f="need" class="${flt === "need" ? "on" : ""}">يحتاج متابعة <b class="ltr">${need.length}</b></button><button data-f="all" class="${flt === "all" ? "on" : ""}">الكل <b class="ltr">${items.length}</b></button><button data-f="done" class="${flt === "done" ? "on" : ""}">سلّموا <b class="ltr">${cnt("done")}</b></button></div>
+        ${list.length ? list.map(([x, s]) => { const n = nDone(x), nx = J.sessions.find((q) => !x.done?.[`j${q.j}`]);
+          return `<section class="rp-card fl-row ${openId === x.member_id ? "open" : ""}"><div class="fl-h"><span><b>${esc(x.name)}</b><small>${TRK[x.track || "unknown"] || ""} • آخر نشاط: ${ago(x.last_at)}</small></span><em class="fl-st ${s[0]}">${esc(s[1])}</em></div>
+            <div class="p-meter fl-mt"><i style="width:${Math.round((n / 12) * 100)}%"></i><span><b class="ltr">${n}/12</b> ${nx && !x.submitted_at ? `• التالية: ${nx.j}. ${esc(nx.title)}` : ""}</span></div>
+            <div class="fl-act"><a class="cp" href="https://wa.me/?text=${encodeURIComponent(fill(m.text, x))}" target="_blank" rel="noopener">رسالة واتساب برابطه</a><button class="cp" data-cl="${x.member_id}">نسخ رابطه</button><button class="cp" data-open="${x.member_id}">${openId === x.member_id ? "إخفاء ما كتبه" : "ما كتبه"}</button><button class="cp ghost" data-rk="${x.member_id}" ${busy ? "disabled" : ""}>رابط جديد</button></div>
+            ${openId === x.member_id ? `<div class="pg-ev">${P.steps.map(([h], i) => `<div><b>${i + 1}. ${esc(h)}</b><p>${x.evidence?.[`s${i + 1}`] ? esc(x.evidence[`s${i + 1}`]) : '<span class="muted">— لم يكتب بعد</span>'}</p></div>`).join("")}<div><b>القالب</b><p>${x.evidence?.tpl ? esc(x.evidence.tpl) : '<span class="muted">— لم يكتب بعد</span>'}</p></div></div>` : ""}</section>`; }).join("")
+          : `<p class="m-soft">${flt === "need" ? "لا أحد يحتاج متابعة الآن." : flt === "done" ? "لم يسلّم أحد بعد." : "لا متدربين في هذه الجلسة."}</p>`}`}</main>`);
+      window.scrollTo(0, y);
+    }
+    const copy = async (b, v) => { try { await navigator.clipboard.writeText(v); b.textContent = "تم النسخ ✓"; } catch (er) { b.textContent = "تعذّر النسخ"; } };
+    app.onclick = async (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.dataset.r === "back") { location.hash = `#/reports/${sid}`; return; }
+      if (b.dataset.f) { flt = b.dataset.f; openId = null; paint(); return; }
+      if (b.dataset.open) { openId = openId === b.dataset.open ? null : b.dataset.open; paint(); return; }
+      if (b.dataset.cp) { const t = b.dataset.cp === "group" ? stage().text : J.messages[Number(b.dataset.cp.slice(1))].text; return copy(b, fill(t, null)); }
+      if (b.dataset.cl) { const x = d.items.find((i) => i.member_id === b.dataset.cl); return copy(b, linkOf(x)); }
+      if (b.dataset.rk) {
+        const x = d.items.find((i) => i.member_id === b.dataset.rk);
+        if (!confirm(`إنشاء رابط جديد لـ${x.name}؟ سيتوقف رابطه القديم، وتبقى بياناته كما هي.`)) return;
+        busy = true; paint();
+        try { x.key = await call("journey_rekey", { p_session: sid, p_member: x.member_id }); err = ""; } catch (er) { err = msg(er); }
+        busy = false; paint();
+        const nb = app.querySelector(`[data-cl="${x.member_id}"]`); if (nb) copy(nb, linkOf(x));
       }
     };
     load();
@@ -5342,6 +5643,7 @@ const RPT = (() => {
       if (d.r === "refresh" && cur) { openOne(cur.sid); return; }
       if (d.r === "csv" && cur) { csv(cur); return; }
       if (d.r === "projects" && cur) { location.hash = `#/projects/${cur.sid}`; return; }
+      if (d.r === "follow" && cur) { location.hash = `#/follow/${cur.sid}`; return; }
       if (d.r === "rename" && cur) { rename(cur.sid, cur.title); return; }
       if (d.r === "copy") { const ta = b.parentElement.querySelector("textarea"); try { await navigator.clipboard.writeText(ta.value); b.textContent = "تم النسخ ✓"; } catch (er) { ta.select(); b.textContent = "حدّد النص وانسخه"; } return; }
       if (d.open) { location.hash = `#/reports/${d.open}`; return; }
@@ -5358,17 +5660,19 @@ const RPT = (() => {
     try { await loadList(); } catch (e) { err = msg(e); }
     if (sidArg) openOne(sidArg); else paint();
   }
-  return { Page, Projects, build, insights, health };
+  return { Page, Projects, Follow, build, insights, health };
 })();
 
 function route() {
   const h = location.hash || "#/";
   if (h.startsWith("#/reports")) return RPT.Page(h.split("/")[2] || null);
   if (h.startsWith("#/projects")) return RPT.Projects(h.split("/")[2] || null);
+  if (h.startsWith("#/follow")) return RPT.Follow(h.split("/")[2] || null);
   if (h.startsWith("#/display")) Display();
   else if (h.startsWith("#/remote")) Remote();
   else if (h.startsWith("#/join")) Join(h.split("/")[2]);
   else if (h.startsWith("#/project")) Project(h.split("/")[2]);
+  else if (h.startsWith("#/j/")) Journey(h.split("/")[2]);
   else Home();
 }
 window.addEventListener("hashchange", () => location.reload());
