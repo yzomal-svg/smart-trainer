@@ -1690,6 +1690,21 @@ p,li,.txt,.case,.feedback,.sticky,.prompt,.lg-more,.p-q,.p-opts button{text-wrap
 .jn-b .pj-url input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px}
 .jn-b .p-ok{font-size:14px}
 .jny .jn-act .m-btn,.jny .jn-hero .m-btn,.jny .jn-b>.m-btn{font-size:16px;min-height:50px;padding:10px 14px;line-height:1.35}
+/* ═══════════ مراحل المشروع: ثلاثة أعمدة بخطواتها ═══════════ */
+.phz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.phc{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(11,31,75,.35)}
+.ph-h{background:color-mix(in srgb,var(--c) 10%,#fff);border-bottom:3px solid var(--c);padding:20px 28px 16px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+.ph-k{grid-row:span 2;background:var(--c);color:#fff;border-radius:999px;padding:6px 16px;font-family:var(--f-dis);font-weight:600;font-size:22px}
+.ph-h h3{margin:0;font-size:40px;color:var(--navy);font-weight:700}.ph-h small{font-size:21px;color:var(--soft);font-family:var(--f-dis)}
+.ph-s{list-style:none;margin:0;padding:14px 22px 20px;display:grid;gap:6px}
+.ph-s li{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:14px;padding:12px 8px;border-radius:16px}
+.ph-s li+li{border-top:1px dashed var(--line)}
+.ph-s li.hl{background:color-mix(in srgb,var(--c) 12%,#fff);border-top-color:transparent}
+.ph-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-family:var(--f-dis);font-size:24px;font-weight:700}
+.ph-s li.hl .ph-n{background:var(--c);color:#fff}
+.ph-s strong{display:block;font-family:var(--f-dis);font-weight:600;font-size:31px;color:var(--ink);line-height:1.3}
+.ph-s span{display:block;font-size:24px;color:var(--soft);line-height:1.5;margin-top:2px;text-wrap:pretty}
+.ph-s em{font-style:normal;font-family:var(--f-dis);font-size:17px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:999px;padding:4px 12px;white-space:nowrap;margin-top:6px}
 </style>
 </head>
 <body class="m">
@@ -3297,10 +3312,36 @@ note("disc-redline", { manage: "سؤال مفتوح قصير للقاعة، لا
 set("sec-project", { mod: 7, num: "07", kicker: "الوحدة 7 — 45 دقيقة، منها 35 تطبيق", title: "المهمة<br>الحقيقية", sub: "اختر مهمتك من سحابة الافتتاح، وأنجزها بالمسار الكامل مختصرًا.",
   objs: ["يختار الأداة بأربعة أسئلة عن القدرة", "يطبّق الخطوات التسع على جزء من مهمة حقيقية", "يقيّم مشروعه ببطاقة الإنجاز", "يقيس تقدمه ويخرج بخطة 30 يومًا"] });
 note("sec-project", { how: "اعرض سحابة الافتتاح من جديد: «اختر مهمتك من هنا».", time: "دقيقتان" });
-set("pipeline", { mod: 7, kicker: "الأداة تتغير… والطريقة تبقى", title: "أربعة أسئلة للأداة، وتسع خطوات للمهمة",
-  lead: "مصادري فقط؟ ← دفتر • معلومة حديثة؟ ← بحث بروابط • ملف طويل أو جدول؟ ← أداة تقرأ الملف أو تحسب • عرض أو رسالة؟ ← أداة تكتب الهيكل",
-  steps: [{ h: "مشكلة حقيقية" }, { h: "النتيجة ومعيارها" }, { h: "الأداة بالأسئلة الأربعة" }, { h: "مدخلات مسموحة" }, { h: "الأمر بالعناصر السبعة" }, { h: "المسودة الأولى" }, { h: "التحقق", hl: true }, { h: "التحسين" }, { h: "التسليم والتصريح" }] });
-note("pipeline", { goal: "المسار الكامل الذي يبقى بعد تغيّر الأدوات.", say: "إن لم تتوفر الأداة الأنسب، ابحث عن أخرى فيها القدرة نفسها.", time: "4 دقائق", next: "أي أداة أفتح الآن؟" });
+set("pipeline", { mod: 7, type: "phases", kicker: "خريطة مشروعك الختامي", title: "مهمتك الحقيقية في تسع خطوات",
+  lead: "كل ما تدربنا عليه اليوم في طريق واحد: جهّز قبل أن تفتح الأداة، ثم أنتج، ثم تحقّق وسلّم.",
+  phases: [{ k: "قبل الأداة", h: "جهّز", sub: "الخطوات من 1 إلى 4", c: "#2563eb", steps: [
+      { n: 1, h: "مشكلة حقيقية", p: "مهمة من عملك: لمن؟ وكم تأخذ من وقتك؟" },
+      { n: 2, h: "النتيجة ومعيارها", p: "ماذا ستسلّم؟ وكيف تعرف أنه جيد؟" },
+      { n: 3, h: "الأداة بالقدرة", p: "أربعة أسئلة تختار بها، في الشريحة التالية." },
+      { n: 4, h: "مدخلات آمنة", p: "الإشارة الضوئية، وأخفِ قبل أن ترفع.", u: "الوحدة 6" }] },
+    { k: "مع الأداة", h: "أنتج", sub: "الخطوتان الخامسة والسادسة", c: "#7c3aed", steps: [
+      { n: 5, h: "الأمر بالعناصر السبعة", p: "الدور والمهمة والسياق والمدخلات والشكل والقيود والمعيار.", u: "الوحدة 1" },
+      { n: 6, h: "المخرج الأول", p: "اطلب الفهم أولًا، واحفظ المخرج كما خرج.", u: "الوحدة 2" }] },
+    { k: "بعد الأداة", h: "تحقّق وسلّم", sub: "الخطوات من 7 إلى 9", c: "#16a34a", steps: [
+      { n: 7, h: "التحقق", p: "طابق كل رقم ومصدر بنفسك؛ عليه ربع الدرجة.", u: "الوحدة 3", hl: true },
+      { n: 8, h: "التحسين", p: "سمِّ العيب، وحسّنه بجملة واحدة.", u: "الوحدة 1" },
+      { n: 9, h: "التسليم والتصريح", p: "منتج يُستخدم دون تعديل، مع جملة التصريح." }] }],
+  banner: "<span>هذه خريطة مشروعك:</span> تطبّقها الآن على جزء من مهمتك، وتكملها في رحلة الثلاثين — <b>ولكل خطوة درجتها في بطاقة الـ100.</b>" });
+note("pipeline", { goal: "ربط الوحدات السابقة بمسار واحد يطبّقه المتدرب في مشروعه، بدل أدوات منفصلة.",
+  say: "لم نتعلم اليوم أدوات متفرقة؛ تعلمنا تسع خطوات، وكل وحدة كانت خطوة أو اثنتين منها. الأداة تتغير، والخطوات تبقى.",
+  how: "اكشف الأعمدة الثلاثة واحدًا واحدًا. عند كل عمود اسأل: في أي وحدة تدربنا على هذا؟ ودع القاعة تجيب قبل أن تشير إلى الوسم.",
+  question: "أي خطوة يتجاوزها أكثر الناس حين يستعجلون؟", answer: "التحقق (الخطوة 7)، ولذلك عليه 25 درجة من 100.",
+  time: "4 دقائق", next: "الخطوة 3: كيف تختار الأداة؟" });
+const toolq = N({ id: "tool-q", type: "cards", mod: 7, kicker: "الخطوة 3 من مشروعك", title: "اختر الأداة بالقدرة: أربعة أسئلة", cols: 4, numbered: true,
+  lead: "لا تبدأ باسم الأداة. اسأل: ماذا تحتاج المهمة أن تفعله الأداة؟",
+  cards: [{ h: "من ملفاتي فقط؟", p: "أداة تجيب من ملفات ترفعها، وتحيل إلى موضع الإجابة.", ex: "Gemini Notebook، أو مشروع في Claude" },
+    { h: "معلومة حديثة؟", p: "بحث حي في الويب، مع روابط تفتحها وتتحقق منها.", ex: "ChatGPT أو Gemini أو Claude مع البحث" },
+    { h: "جدول أو أرقام؟", p: "تحليل بيانات: حساب فعلي على الجدول، ورسم.", ex: "ChatGPT بتحليل الملف، أو Copilot في Excel" },
+    { h: "نص أو عرض أو رسالة؟", p: "كتابة وتحرير وبناء هيكل بنبرة مناسبة.", ex: "أي أداة محادثة، أو Copilot في Word أو PowerPoint" }],
+  banner: "<span>القاعدة:</span> حدّد القدرة أولًا، ثم افتح <b>أي أداة متاحة لك فيها هذه القدرة</b>. والآن جرّبها على موقفين.",
+  notes: { goal: "تحويل اختيار الأداة من حفظ أسماء إلى قرار بالقدرة.", say: "أسماء الأدوات وميزاتها تتغير كل شهر، والسؤال عن القدرة لا يتغير.",
+    how: "اقرأ السؤال، واطلب من القاعة مثالًا من عملها على كل سؤال قبل كشف الأداة.", question: "مهمة تجمع سؤالين، مثل جدول من ملفاتك: بأيهما تبدأ؟",
+    answer: "بالقيد الأشد: «من ملفاتي فقط» يحدد الأداة، ثم تطلب منها الحساب، وتراجع الأرقام بنفسك.", time: "3 دقائق", next: "أي أداة أفتح الآن؟ الموقف الأول." } });
 // «أي أداة؟»: جولتان في 3 دقائق بدل خمس جولات
 set("cap-1", { mod: 7, badge: "🧭 أي أداة أفتح الآن؟ 1/2" });
 note("cap-1", { how: "تحدي فرق: اختر القدرة لا اسم الأداة. 30 ثانية، ثم أغلق واكشف، واطلب تعليلًا بجملة (+5 للتعليل المقنع).", next: "الجولة الثانية." });
@@ -3363,7 +3404,7 @@ const NX2 = { tracks: "ثمانية أشياء ستعرفها بنهاية ال�
   "design-post": "سؤال: أي أداة من المختبر؟", traffic: "ماذا تقول الجهات الرسمية؟", "sa-refs": "قواعد على مقاس دورك.", plan30: "الاختبار البعدي: ستة مواقف." };
 
 /* ═══════════ الترتيب المعتمد ═══════════ */
-const NEW = { "copilot-roles": croles, "gem-vs-nb": gvn, "labs-map": lmap, "labs-roles": lroles, "q-labtool": qtool, "research-connect": rconnect, "research-libs": rlibs, seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook,
+const NEW = { "tool-q": toolq, "copilot-roles": croles, "gem-vs-nb": gvn, "labs-map": lmap, "labs-roles": lroles, "q-labtool": qtool, "research-connect": rconnect, "research-libs": rlibs, seven, levels, "ex-improve": improve, "challenge-90": ninety, "why-understand": why, "ask-question": ask, "chart-answer": chart, shelf, "notebook-what": nbook,
   "copilot-free": free, "deck-structure": struct, "image-ip": image, "design-post": designPost, "sec-safe": secSafe };
 const ORDER = [
   // الافتتاح
@@ -3374,7 +3415,7 @@ const ORDER = [
   [4, "sec-gemini", "labs", "gem-vs-nb", "labs-map", "notebook-what", "q-sources", "image-ip", "design-post", "q-labtool", "ex-gemini"],
   [5, "sec-copilot", "copilot-free", "copilot-apps", "copilot-word", "copilot-excel", "deck-structure", "q-title", "scen-email", "ex-copilot"],
   [6, "sec-safe", "traffic", "sa-refs", "roles-rules", "privacy-set", "masking", "scen-integrity", "scen-privacy", "disc-redline"],
-  [7, "sec-project", "pipeline", "cap-1", "cap-2", "order-pipeline", "ex-final", "achieve", "stance-sign", "disc-barrier", "plan30",
+  [7, "sec-project", "pipeline", "tool-q", "cap-1", "cap-2", "order-pipeline", "ex-final", "achieve", "stance-sign", "disc-barrier", "plan30",
     "post1", "post2", "post3", "post4", "post5", "post6", "prepost", "exit", "teams-board", "cloud-close", "closing", "eval"],
 ];
 const OPTIONAL = new Set(["challenge-90", "order-pipeline", "stance-sign", "disc-barrier", "teams-board", "cloud-close"]);
@@ -3636,7 +3677,7 @@ const LABVIS = {
 const PAL = ["#e0115f", "#2563eb", "#7c3aed", "#0d9488", "#ea580c", "#0891b2", "#16a34a"];
 const bx = (k) => ` data-b="${k}" style="--c:${PAL[k % PAL.length]}"`;
 const ring = '<i class="bxr" aria-hidden="true"></i>';
-const buildCount = (s) => (s.type === "steps" ? s.steps.length : s.type === "weeks" ? s.weeks.length : s.type === "cards" && !s.live ? s.cards.length : s.type === "examples" ? s.ex.length : s.type === "compare" ? 2 : s.type === "roles" ? s.cols.length + (s.also ? 1 : 0) : s.type === "labs" ? s.items.length : 0);
+const buildCount = (s) => (s.type === "steps" ? s.steps.length : s.type === "weeks" ? s.weeks.length : s.type === "cards" && !s.live ? s.cards.length : s.type === "examples" ? s.ex.length : s.type === "compare" ? 2 : s.type === "roles" ? s.cols.length + (s.also ? 1 : 0) : s.type === "labs" ? s.items.length : s.type === "phases" ? s.phases.length : 0);
 const roleOf = (id) => (D.roles || []).find((r) => r.id === id) || { id, label: id, icon: "", color: "#0b1f4b" };
 const rbx = (k, r) => ` data-b="${k}" style="--c:${r.color}"`;
 
@@ -3667,6 +3708,8 @@ const R = {
     <div><ol class="legend">${s.legend.map((l, k) => `<li class="hot ${ui.pin === k ? "on" : ""}" data-pin="${k}"><span class="pin ltr">${k + 1}</span><div><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div></li>`).join("")}</ol><p class="note-sm">${esc(s.foot)} • اضغط أي عنصر لعرض شرحه.</p></div></div>`,
   examples: (s) => `${head(s)}<div class="examples">${s.ex.map((e, k) => `<div class="exm bx"${bx(k)}>${ring}<span class="who">${esc(e.who)}</span><h3>${esc(e.h)}</h3><dl>${e.rows.map((r, k) => `<div><dt>${esc(r[0])}</dt><dd class="${k === e.rows.length - 1 && s.lastRefine ? "refine" : ""}">${esc(r[1])}</dd></div>`).join("")}</dl></div>`).join("")}</div>${banner(s)}`,
   flips: (s, ui) => `${head(s)}<div class="flips">${s.cards.map((c, k) => `<button class="flip ${ui.flip?.[k] ? "on" : ""}" data-flip="${k}"><div class="in"><div class="f"><div>${esc(c.q)}<small>ما الأداة الأنسب؟</small></div></div><div class="b">${esc(c.a)}</div></div></button>`).join("")}</div>${banner(s)}`,
+  phases: (s) => `${head(s)}<div class="body"><div class="phz">${s.phases.map((p, k) => `<div class="phc bx" data-b="${k}" style="--c:${p.c}">${ring}<div class="ph-h"><span class="ph-k">${esc(p.k)}</span><h3>${esc(p.h)}</h3><small>${esc(p.sub)}</small></div>
+      <ol class="ph-s">${p.steps.map((x) => `<li class="${x.hl ? "hl" : ""}"><b class="ph-n ltr">${x.n}</b><div><strong>${esc(x.h)}</strong><span>${esc(x.p)}</span></div>${x.u ? `<em>${esc(x.u)}</em>` : ""}</li>`).join("")}</ol></div>`).join("")}</div></div>${banner(s)}`,
   weeks: (s) => `${head(s)}<div class="body"><div class="weeks">${s.weeks.map((w, k) => `<div class="week bx"${bx(k)}>${ring}<small>${esc(w.w)}</small><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p></div>`).join("")}</div></div>${banner(s)}`,
   artifact: (s) => `${head(s)}<div class="mockwrap" style="grid-template-columns:1fr 1.2fr"><div class="mock chatlog">${s.chat.map((m, i) => `<div class="msg ${m.me ? "me" : ""}" style="animation-delay:${0.4 + i * 0.9}s">${esc(m.t)}</div>`).join("")}</div>
     <div class="mock board"><div class="board-h"><span>النافذة المستقلة</span><span>نسخة ٣ · مشاركة · تنزيل</span></div><div class="board-b"><b>${esc(s.board)}</b>
@@ -3954,7 +3997,7 @@ const sb = (window.__SB_FACTORY__ || window.supabase.createClient)(CFG.url, CFG.
 const { esc, isolate, plain, KEYS } = RD;
 const SL = DECK.slides;
 const byId = Object.fromEntries(SL.map((s) => [s.id, s]));
-const MARK = "deck:ai-zero-to-done:v18";
+const MARK = "deck:ai-zero-to-done:v19";
 const app = document.getElementById("app");
 /* خط STC لا يضبط مواضع الحركات؛ تُحذف الحركات من النصوص المعروضة به فقط */
 const MARKS = /[\u064B-\u0652]/g;
